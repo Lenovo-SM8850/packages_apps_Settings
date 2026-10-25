@@ -432,6 +432,8 @@
     <string name="blur_rim_light_angle_title">Light angle</string>
     <string name="ethernet_dns_label">DNS</string>
     <string name="ethernet_port_name">Port name</string>
+    <string name="bluetooth_development_general">General</string>
+    <string name="bluetooth_development_audio">Audio</string>
 
     <!-- Clipboard auto clear -->
     <string name="clipboard_auto_clear_timeout_title">Clipboard auto clear timeout</string>
