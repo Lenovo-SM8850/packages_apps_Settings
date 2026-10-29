@@ -17,5 +17,12 @@ fun Modifier.scrollbar(state: ScrollIndicatorState?, orientation: Orientation): 
     if (state == null) {
         this
     } else {
-        nonInteractiveScrollbar(state = state, orientation = orientation)
+        // Material 3 clamps the thumb between its minimum length and this fraction of the track, but
+        // only checks that the track fits the minimum. Below 1, a track just above the minimum
+        // gives coerceIn an empty range, which throws.
+        nonInteractiveScrollbar(
+            state = state,
+            orientation = orientation,
+            thumbMaxLengthFraction = 1f,
+        )
     }
