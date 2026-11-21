@@ -254,6 +254,7 @@ import com.android.settings.wifi.tether.WifiTetherSettings;
 
 import org.synkaeon.settings.SynkaeonSettings;
 import org.synkaeon.settings.display.refreshrate.ScreenRefreshRateFragment;
+import org.synkaeon.settings.fragments.miscellaneous.CloneManagerFragment;
 import org.synkaeon.settings.fragments.miscellaneous.SmartPixels;
 
 public class SettingsGateway {
@@ -490,6 +491,7 @@ public class SettingsGateway {
         SmartPixels.class.getName(),
         RunningServices.class.getName(),
         ScreenRefreshRateFragment.class.getName(),
+        CloneManagerFragment.class.getName(),
         AudioStreamsDashboardFragment.class.getName(),
         SystemHighlightPreferenceFragment.class.getName(),
         AppLockFragment.class.getName(),
