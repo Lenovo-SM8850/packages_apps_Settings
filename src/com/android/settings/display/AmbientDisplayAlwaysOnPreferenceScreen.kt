@@ -22,7 +22,9 @@ import android.hardware.display.AmbientDisplayConfiguration
 import android.os.SystemProperties
 import android.os.UserHandle
 import android.os.UserManager
+import android.provider.Settings.Secure.DOZE_ALWAYS_ON
 import androidx.fragment.app.Fragment
+import androidx.preference.Preference
 import com.android.internal.R.bool.config_dozeSupportsAodInactivityDetection
 import com.android.internal.R.bool.config_dozeSupportsAodWallpaper
 import com.android.settings.CatalystFragment
@@ -46,6 +48,7 @@ import com.android.settingslib.datastore.HandlerExecutor
 import com.android.settingslib.datastore.KeyValueStore
 import com.android.settingslib.datastore.KeyedObserver
 import com.android.settingslib.datastore.SettingsSecureStore
+import com.android.settingslib.datastore.SettingsSystemStore
 import com.android.settingslib.metadata.BooleanValuePreference
 import com.android.settingslib.metadata.PreferenceAvailabilityProvider
 import com.android.settingslib.metadata.PreferenceCategory as Category
@@ -56,11 +59,14 @@ import com.android.settingslib.metadata.PreferenceSummaryProvider
 import com.android.settingslib.metadata.ProvidePreferenceScreen
 import com.android.settingslib.metadata.ReadWritePermit
 import com.android.settingslib.metadata.SensitivityLevel
+import com.android.settingslib.metadata.SwitchPreference
 import com.android.settingslib.metadata.preferenceHierarchy
 import com.android.settingslib.metadata.preferencesapi.PreferencesApiScreen.Companion.APP_FUNCTION_UNCATEGORIZED
 import com.android.settingslib.metadata.preferencesapi.Stability
+import com.android.settingslib.preference.PreferenceBinding
 import com.android.systemui.shared.Flags.aodInactivityDetection
 import kotlinx.coroutines.CoroutineScope
+import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
 
 // LINT.IfChange
 /**
@@ -172,6 +178,11 @@ open class AmbientDisplayAlwaysOnPreferenceScreen(context: Context) :
             +AmbientDisplayTopIntroPreference()
             +AmbientDisplayIllustration(context)
             +AmbientDisplayMainSwitchPreference()
+            +AmbientDisplaySchedulePreference(context)
+            +AmbientDisplayChargingPreference()
+            +AmbientDisplayBrightnessPreference(context)
+            +AmbientDisplayBrightnessPreference(context, "pulse_brightness")
+            +AmbientDisplayForceBrightnessPreference()
             if (context.isAmbientInactivityDetectionAvailable) {
                 +AmbientInactivityDetectionPreference(context)
             }
@@ -228,5 +239,115 @@ class AmbientDisplayAlwaysOnActivity :
 class AmbientPreferenceFragment : CatalystFragment() {
     override fun getPreferenceScreenBindingKey(context: Context): String {
         return AmbientDisplayAlwaysOnPreferenceScreen.KEY
+    }
+}
+
+/** Greys the controls that only apply to the always-on display while its main switch is off. */
+private fun Context.isAlwaysOnEnabled() = AmbientDisplayStorage(this).getBoolean(DOZE_ALWAYS_ON) == true
+
+private const val ALWAYS_ON_REQUIRED = "Always-on display must be enabled."
+
+class AmbientDisplaySchedulePreference(context: Context) :
+    PreferenceMetadata, PreferenceBinding, PreferenceSummaryProvider, PreferenceLifecycleProvider {
+    private val controller = AODSchedulePreferenceController(context, key)
+
+    override val key: String
+        get() = "always_on_display_schedule"
+
+    override val purpose: Int
+        get() = title
+
+    override val title: Int
+        get() = R.string.always_on_display_schedule_title
+
+    override fun dependencies(context: Context) = arrayOf(AmbientDisplayMainSwitchPreference.KEY)
+
+    override fun getEnabledDescription(): String = ALWAYS_ON_REQUIRED
+
+    override fun getEnabledStability() = Stability.UNSTABLE
+
+    override fun isEnabled(context: Context) = context.isAlwaysOnEnabled()
+
+    override fun getSummary(context: Context): CharSequence = controller.getSummary()
+
+    override fun bind(preference: Preference, metadata: PreferenceMetadata) {
+        super.bind(preference, metadata)
+        preference.fragment = AODSchedule::class.java.name
+    }
+
+    override fun onResume(context: PreferenceLifecycleContext) {
+        context.notifyPreferenceChange(key)
+    }
+}
+
+class AmbientDisplayChargingPreference :
+    SwitchPreference(
+        key = "doze_on_charge",
+        purpose = R.string.doze_on_charge_summary,
+        title = R.string.doze_on_charge_title,
+        summary = R.string.doze_on_charge_summary,
+    ) {
+    override fun storage(context: Context) =
+        SettingsSecureStore.get(context).apply { setDefaultValue(key, false) }
+}
+
+class AmbientDisplayForceBrightnessPreference :
+    SwitchPreference(
+        key = "doze_brightness_force",
+        purpose = R.string.doze_brightness_force_summary,
+        title = R.string.doze_brightness_force_title,
+        summary = R.string.doze_brightness_force_summary,
+    ) {
+    override fun storage(context: Context) =
+        SettingsSystemStore.get(context).apply { setDefaultValue(key, false) }
+}
+
+class AmbientDisplayBrightnessPreference(
+    context: Context,
+    override val key: String = "doze_brightness",
+) :
+    PreferenceMetadata, PreferenceBinding, PreferenceAvailabilityProvider, PreferenceLifecycleProvider {
+    private val controller = DozeBrightnessPreferenceController(context, key)
+
+    override val purpose: Int
+        get() = title
+
+    override val title: Int
+        get() = if (key == "pulse_brightness") R.string.ambient_pulse_brightness_title
+            else R.string.ambient_doze_brightness_title
+
+    override val availabilityDescription =
+        "The device must support always-on display and the corresponding brightness control."
+
+    override fun getAvailabilityStability() = Stability.UNSTABLE
+
+    override fun isAvailable(context: Context) = controller.isAvailable
+
+    // The pulse brightness applies to ambient display wake-ups, not only to always-on.
+    override fun dependencies(context: Context) =
+        if (key == "pulse_brightness") arrayOf() else arrayOf(AmbientDisplayMainSwitchPreference.KEY)
+
+    override fun getEnabledDescription(): String? =
+        if (key == "pulse_brightness") null else ALWAYS_ON_REQUIRED
+
+    override fun getEnabledStability() = Stability.UNSTABLE
+
+    override fun isEnabled(context: Context) = key == "pulse_brightness" || context.isAlwaysOnEnabled()
+
+    override fun createWidget(context: Context) =
+        SystemSettingSeekBarPreference(context).apply {
+            min = -1
+            max = 255
+        }
+
+    override fun bind(preference: Preference, metadata: PreferenceMetadata) {
+        super.bind(preference, metadata)
+        preference.isPersistent = false
+        preference.onPreferenceChangeListener = controller
+        controller.updateState(preference)
+    }
+
+    override fun onResume(context: PreferenceLifecycleContext) {
+        context.notifyPreferenceChange(key)
     }
 }

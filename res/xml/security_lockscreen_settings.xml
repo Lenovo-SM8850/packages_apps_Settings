@@ -110,18 +110,6 @@
         android:order="1000">
 
         <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
-            android:key="doze_on_charge"
-            android:title="@string/doze_on_charge_title"
-            android:summary="@string/doze_on_charge_summary"
-            android:defaultValue="false" />
-
-        <Preference
-            android:key="always_on_display_schedule"
-            android:title="@string/always_on_display_schedule_title"
-            android:fragment="com.android.settings.display.AODSchedule"
-            settings:controller="com.android.settings.display.AODSchedulePreferenceController" />
-
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
             android:key="pulse_on_new_tracks"
             android:title="@string/pulse_on_new_tracks_title"
             android:summary="@string/pulse_on_new_tracks_summary"
@@ -153,28 +141,6 @@
             android:title="@string/doze_title"
             android:summary="@string/doze_summary"
             settings:controller="com.android.settings.display.AmbientDisplayNotificationsPreferenceController" />
-
-        <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
-            android:key="doze_brightness"
-            android:title="@string/ambient_doze_brightness_title"
-            android:max="255"
-            settings:min="-1"
-            android:persistent="false"
-            settings:controller="com.android.settings.display.DozeBrightnessPreferenceController" />
-
-        <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
-            android:key="pulse_brightness"
-            android:title="@string/ambient_pulse_brightness_title"
-            android:max="255"
-            settings:min="-1"
-            android:persistent="false"
-            settings:controller="com.android.settings.display.DozeBrightnessPreferenceController" />
-
-        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
-            android:key="doze_brightness_force"
-            android:title="@string/doze_brightness_force_title"
-            android:summary="@string/doze_brightness_force_summary"
-            android:defaultValue="false" />
 
         <com.android.settingslib.PrimarySwitchPreference
             android:key="doze_device_settings"
