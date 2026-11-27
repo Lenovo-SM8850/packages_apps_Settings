@@ -52,6 +52,7 @@ import com.android.settingslib.core.lifecycle.events.OnStop;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -67,6 +68,7 @@ public class BlockingPrefWithSliceController extends BasePreferenceController im
     @VisibleForTesting
     LiveData<Slice> mLiveData;
     private Uri mUri;
+    private boolean mStarted;
     @VisibleForTesting
     PreferenceCategory mPreferenceCategory;
     private List<Preference> mCurrentPreferencesList = new ArrayList<>();
@@ -103,17 +105,27 @@ public class BlockingPrefWithSliceController extends BasePreferenceController im
 
     /** Sets Slice uri for the preference. */
     public void setSliceUri(@Nullable Uri uri) {
+        if (Objects.equals(uri, mUri)) {
+            return;
+        }
+        removeSliceObserver();
+        removePreferenceListFromPreferenceCategory();
         mUri = uri;
-        mLiveData = SliceLiveData.fromUri(mContext, mUri, (int type, Throwable source) -> {
-            Log.w(TAG, "Slice may be null. uri = " + uri + ", error = " + type);
+        mLiveData = uri == null ? null : SliceLiveData.fromUri(mContext, uri, (type, error) -> {
+            Log.w(TAG, "Could not load device settings slice, error = " + type);
         });
-
-        //TODO(b/120803703): figure out why we need to remove observer first
-        mLiveData.removeObserver(this);
+        if (mStarted) {
+            observeSlice();
+        }
     }
 
     @Override
     public void onStart() {
+        mStarted = true;
+        observeSlice();
+    }
+
+    private void observeSlice() {
         if (mLiveData == null) {
             return;
         }
@@ -127,6 +139,11 @@ public class BlockingPrefWithSliceController extends BasePreferenceController im
 
     @Override
     public void onStop() {
+        mStarted = false;
+        removeSliceObserver();
+    }
+
+    private void removeSliceObserver() {
         if (mLiveData == null) {
             return;
         }
@@ -148,7 +165,7 @@ public class BlockingPrefWithSliceController extends BasePreferenceController im
 
     @VisibleForTesting
     void updatePreferenceFromSlice(Slice slice) {
-        if (TextUtils.isEmpty(mSliceIntentAction)
+        if (mPreferenceCategory == null || TextUtils.isEmpty(mSliceIntentAction)
                 || TextUtils.isEmpty(mExtraIntent)
                 || TextUtils.isEmpty(mSlicePendingIntentAction)
                 || TextUtils.isEmpty(mExtraPendingIntent)) {
@@ -244,8 +261,10 @@ public class BlockingPrefWithSliceController extends BasePreferenceController im
     }
 
     private void removePreferenceListFromPreferenceCategory() {
-        mCurrentPreferencesList.stream()
-                .forEach(p -> mPreferenceCategory.removePreference(p));
+        if (mPreferenceCategory != null) {
+            mCurrentPreferencesList.forEach(mPreferenceCategory::removePreference);
+            mPreferenceCategory.setVisible(false);
+        }
         mCurrentPreferencesList.clear();
     }
 
@@ -259,6 +278,7 @@ public class BlockingPrefWithSliceController extends BasePreferenceController im
         removedItemList.stream()
                 .forEach(p -> mPreferenceCategory.removePreference(p));
         mCurrentPreferencesList = newPreferenceList;
+        mPreferenceCategory.setVisible(!newPreferenceList.isEmpty());
     }
 
     private Optional<CharSequence> extractTitleFromSlice(Slice slice) {
