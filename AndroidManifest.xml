@@ -162,6 +162,10 @@
     <uses-permission android:name="android.permission.KILL_UID" />
     <uses-permission android:name="android.permission.UPDATE_FONTS" />
 
+    <queries>
+        <provider android:authorities="com.android.bluetooth.bthelper.buds.spatial" />
+    </queries>
+
     <application
             android:name=".SettingsApplication"
             android:label="@string/settings_label"
