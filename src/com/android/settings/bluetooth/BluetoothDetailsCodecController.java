@@ -270,8 +270,15 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
                 continue;
             }
             Log.d(TAG, "onPreferenceChange: selecting " + codecType.getCodecName());
+            BluetoothDevice device = mCachedDevice.getDevice();
+            // The HD audio switch stores whether optional codecs are used; keep it in step.
+            boolean optional = !config.isMandatoryCodec();
+            if (a2dpProfile.supportsHighQualityAudio(device)
+                    && a2dpProfile.isHighQualityAudioEnabled(device) != optional) {
+                a2dpProfile.setHighQualityAudioEnabled(device, optional);
+            }
             a2dpProfile.setCodecConfigPreference(
-                    mCachedDevice.getDevice(),
+                    device,
                     new BluetoothCodecConfig.Builder()
                             .setExtendedCodecType(codecType)
                             .setCodecPriority(BluetoothCodecConfig.CODEC_PRIORITY_HIGHEST)
