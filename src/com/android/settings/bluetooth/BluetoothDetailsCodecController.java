@@ -58,6 +58,9 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
             "bluetooth_audio_device_type_group";
     private static final String KEY_BT_AUDIO_CODEC = "bluetooth_audio_codec";
 
+    /** Codec ID of SSC (company 0x0075, codec 0x0103); the framework constant is hidden. */
+    private static final long CODEC_ID_SSC = 0x0103_0075_ffL;
+
     /** Codec LE Audio streams with; shown instead of the A2DP codec while LE Audio is on. */
     private static final String LE_AUDIO_CODEC_NAME = "LC3";
 
@@ -128,6 +131,22 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
         return leAudioProfile.isEnabled(mCachedDevice.getDevice());
     }
 
+    /**
+     * Whether the device has A2DP connected and the codec it uses is SSC. The codec status of a
+     * disconnected device is stale, so it does not count.
+     */
+    static boolean isSscInUse(
+            @Nullable A2dpProfile a2dpProfile, @Nullable BluetoothDevice device) {
+        if (a2dpProfile == null
+                || device == null
+                || a2dpProfile.getConnectionStatus(device) != BluetoothProfile.STATE_CONNECTED) {
+            return false;
+        }
+        BluetoothCodecStatus codecStatus = a2dpProfile.getCodecStatus(device);
+        BluetoothCodecConfig current = codecStatus == null ? null : codecStatus.getCodecConfig();
+        return current != null && isSsc(current);
+    }
+
     @Override
     public void onResume() {
         super.onResume();
@@ -172,6 +191,11 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
         mCodecPreference.setVisible(isAvailable());
         boolean leAudioEnabled = isLeAudioEnabled();
         updateCodecPreference(mCodecPreference, leAudioEnabled);
+    }
+
+    private static boolean isSsc(BluetoothCodecConfig config) {
+        BluetoothCodecType codecType = config.getExtendedCodecType();
+        return codecType != null && codecType.getCodecId() == CODEC_ID_SSC;
     }
 
     private void updateCodecPreference(ListPreference codecPreference, boolean leAudioEnabled) {
