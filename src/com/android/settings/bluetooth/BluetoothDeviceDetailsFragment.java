@@ -21,6 +21,7 @@ import static android.bluetooth.BluetoothDevice.BOND_NONE;
 import android.app.Activity;
 import android.app.settings.SettingsEnums;
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothDevice;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.TypedArray;
@@ -91,6 +92,14 @@ public class BluetoothDeviceDetailsFragment extends BluetoothDetailsConfigurable
     InputDevice mInputDevice;
 
     private UserManager mUserManager;
+    private boolean mSettingsSliceListenerRegistered;
+    private final BluetoothAdapter.OnMetadataChangedListener mSettingsSliceListener =
+            (device, key, value) -> {
+                if (mSettingsSliceListenerRegistered
+                        && key == BluetoothDevice.METADATA_ENHANCED_SETTINGS_UI_URI) {
+                    refreshSettingsSlice();
+                }
+            };
 
     private final BluetoothCallback mBluetoothCallback =
             new BluetoothCallback() {
@@ -187,15 +196,7 @@ public class BluetoothDeviceDetailsFragment extends BluetoothDetailsConfigurable
                 KeyboardSettingsPreferenceController.class,
                 controller -> controller.init(cachedDevice));
 
-        final BluetoothFeatureProvider featureProvider =
-                FeatureFactory.getFeatureFactory().getBluetoothFeatureProvider();
-
-        getController(
-                BlockingPrefWithSliceController.class,
-                controller ->
-                        controller.setSliceUri(
-                                featureProvider.getBluetoothDeviceSettingsUri(
-                                        cachedDevice.getDevice())));
+        refreshSettingsSlice();
 
         localBluetoothManager.getEventManager().registerCallback(mBluetoothCallback);
 
@@ -254,6 +255,29 @@ public class BluetoothDeviceDetailsFragment extends BluetoothDetailsConfigurable
         super.onResume();
         setTitleForInputDevice();
         finishFragmentIfNecessary();
+        if (cachedDevice != null && mBluetoothAdapter != null) {
+            mSettingsSliceListenerRegistered = mBluetoothAdapter.addOnMetadataChangedListener(
+                    cachedDevice.getDevice(), requireContext().getMainExecutor(),
+                    mSettingsSliceListener);
+            refreshSettingsSlice();
+        }
+    }
+
+    @Override
+    public void onPause() {
+        if (mSettingsSliceListenerRegistered) {
+            mSettingsSliceListenerRegistered = false;
+            mBluetoothAdapter.removeOnMetadataChangedListener(
+                    cachedDevice.getDevice(), mSettingsSliceListener);
+        }
+        super.onPause();
+    }
+
+    private void refreshSettingsSlice() {
+        getController(BlockingPrefWithSliceController.class,
+                controller -> controller.setSliceUri(
+                        mBluetoothFeatureProvider.getBluetoothDeviceSettingsUri(
+                                cachedDevice.getDevice())));
     }
 
     @VisibleForTesting
