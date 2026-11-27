@@ -65,6 +65,8 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
 
     private final AudioManager mAudioManager;
     private final Spatializer mSpatializer;
+    private final Spatializer.OnHeadTrackerAvailableListener mTrackerListener =
+            (spatializer, available) -> refresh();
 
     @VisibleForTesting
     PreferenceGroup mProfilesContainer;
@@ -99,6 +101,7 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
 
     @Override
     public void onResume() {
+        mSpatializer.addOnHeadTrackerAvailableListener(mContext.getMainExecutor(), mTrackerListener);
         super.onResume();
         IntentFilter filter = new IntentFilter(BluetoothA2dp.ACTION_CODEC_CONFIG_CHANGED);
         filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED);
@@ -108,6 +111,7 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
     @Override
     public void onPause() {
         super.onPause();
+        mSpatializer.removeOnHeadTrackerAvailableListener(mTrackerListener);
         mContext.unregisterReceiver(mCodecReceiver);
     }
 
