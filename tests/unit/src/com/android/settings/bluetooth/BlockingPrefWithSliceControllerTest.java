@@ -22,6 +22,7 @@ import static com.google.common.truth.Truth.assertThat;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 
@@ -104,6 +105,25 @@ public class BlockingPrefWithSliceControllerTest {
         mController.setSliceUri(mUri);
 
         assertThat(mController.isAvailable()).isTrue();
+    }
+
+    @Test
+    @UiThreadTest
+    public void setSliceUri_removed_detachesObserverAndHidesPreference() {
+        mController.mLiveData = null;
+        mController.setSliceUri(mUri);
+        mController.mLiveData = mLiveData;
+        mController.onStart();
+        mController.onChanged(buildTestSlice());
+        verify(mPreferenceCategory).setVisible(true);
+
+        mController.setSliceUri(null);
+
+        verify(mLiveData).removeObserver(mController);
+        verify(mPreferenceCategory).removePreference(any());
+        // One call during initialization and another when metadata is removed.
+        verify(mPreferenceCategory, times(2)).setVisible(false);
+        assertThat(mController.isAvailable()).isFalse();
     }
 
     @Test
