@@ -19,7 +19,11 @@ package com.android.settings.bluetooth;
 import static android.media.Spatializer.SPATIALIZER_IMMERSIVE_LEVEL_NONE;
 
 import android.app.settings.SettingsEnums;
+import android.bluetooth.BluetoothA2dp;
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.media.AudioDeviceAttributes;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
@@ -38,8 +42,10 @@ import androidx.preference.TwoStatePreference;
 
 import com.android.settings.R;
 import com.android.settings.overlay.FeatureFactory;
+import com.android.settingslib.bluetooth.A2dpProfile;
 import com.android.settingslib.bluetooth.BluetoothUtils;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
+import com.android.settingslib.bluetooth.LocalBluetoothProfile;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.flags.Flags;
 import com.android.settingslib.utils.ThreadUtils;
@@ -67,6 +73,14 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
     AtomicBoolean mHasHeadTracker = new AtomicBoolean(false);
     AtomicBoolean mInitialRefresh = new AtomicBoolean(true);
 
+    private final BroadcastReceiver mCodecReceiver =
+            new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    refresh();
+                }
+            };
+
     public BluetoothDetailsSpatialAudioController(
             Context context,
             PreferenceFragmentCompat fragment,
@@ -81,6 +95,31 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
     @Override
     public boolean isAvailable() {
         return mSpatializer.getImmersiveAudioLevel() != SPATIALIZER_IMMERSIVE_LEVEL_NONE;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        IntentFilter filter = new IntentFilter(BluetoothA2dp.ACTION_CODEC_CONFIG_CHANGED);
+        filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED);
+        mContext.registerReceiver(mCodecReceiver, filter);
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        mContext.unregisterReceiver(mCodecReceiver);
+    }
+
+    /** SSC does not go through the spatializer output, so the switches have no effect on it. */
+    private boolean isSscInUse() {
+        for (LocalBluetoothProfile profile : mCachedDevice.getProfiles()) {
+            if (profile instanceof A2dpProfile) {
+                return BluetoothDetailsCodecController.isSscInUse(
+                        (A2dpProfile) profile, mCachedDevice.getDevice());
+            }
+        }
+        return false;
     }
 
     @Override
@@ -164,23 +203,31 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
 
     private void refreshUi() {
         TwoStatePreference spatialAudioPref = mProfilesContainer.findPreference(KEY_SPATIAL_AUDIO);
+        if (isSscInUse()) {
+            removeSpatialAudioPreferences(spatialAudioPref);
+            return;
+        }
         if (spatialAudioPref == null && mAudioDevice != null) {
             spatialAudioPref = createSpatialAudioPreference(mProfilesContainer.getContext());
             mProfilesContainer.addPreference(spatialAudioPref);
         } else if (mAudioDevice == null || !mSpatializer.isAvailableForDevice(mAudioDevice)) {
-            if (spatialAudioPref != null) {
-                mProfilesContainer.removePreference(spatialAudioPref);
-            }
-            final TwoStatePreference headTrackingPref =
-                    mProfilesContainer.findPreference(KEY_HEAD_TRACKING);
-            if (headTrackingPref != null) {
-                mProfilesContainer.removePreference(headTrackingPref);
-            }
+            removeSpatialAudioPreferences(spatialAudioPref);
             mAudioDevice = null;
             return;
         }
 
         refreshSpatialAudioEnabled(spatialAudioPref);
+    }
+
+    private void removeSpatialAudioPreferences(@Nullable TwoStatePreference spatialAudioPref) {
+        if (spatialAudioPref != null) {
+            mProfilesContainer.removePreference(spatialAudioPref);
+        }
+        final TwoStatePreference headTrackingPref =
+                mProfilesContainer.findPreference(KEY_HEAD_TRACKING);
+        if (headTrackingPref != null) {
+            mProfilesContainer.removePreference(headTrackingPref);
+        }
     }
 
     private void refreshSpatialAudioEnabled(
