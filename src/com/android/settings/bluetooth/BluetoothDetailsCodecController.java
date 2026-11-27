@@ -21,6 +21,7 @@ import android.bluetooth.BluetoothCodecConfig;
 import android.bluetooth.BluetoothCodecStatus;
 import android.bluetooth.BluetoothCodecType;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothLeAudio;
 import android.bluetooth.BluetoothProfile;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -39,7 +40,9 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.R;
 import com.android.settingslib.bluetooth.A2dpProfile;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
+import com.android.settingslib.bluetooth.LeAudioProfile;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
+import com.android.settingslib.bluetooth.LocalBluetoothProfile;
 import com.android.settingslib.bluetooth.LocalBluetoothProfileManager;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 
@@ -55,6 +58,10 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
             "bluetooth_audio_device_type_group";
     private static final String KEY_BT_AUDIO_CODEC = "bluetooth_audio_codec";
 
+    /** Codec LE Audio streams with; shown instead of the A2DP codec while LE Audio is on. */
+    private static final String LE_AUDIO_CODEC_NAME = "LC3";
+
+    private final LocalBluetoothManager mManager;
     private final LocalBluetoothProfileManager mProfileManager;
 
     @VisibleForTesting PreferenceGroup mCodecContainer;
@@ -76,13 +83,49 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
             CachedBluetoothDevice device,
             Lifecycle lifecycle) {
         super(context, fragment, device, lifecycle);
+        mManager = manager;
         mProfileManager = manager.getProfileManager();
     }
 
     @Override
     public boolean isAvailable() {
         A2dpProfile a2dpProfile = mProfileManager.getA2dpProfile();
-        return a2dpProfile != null && a2dpProfile.isEnabled(mCachedDevice.getDevice());
+        if (a2dpProfile != null && a2dpProfile.isEnabled(mCachedDevice.getDevice())) {
+            return true;
+        }
+        // Turning LE Audio on disables A2DP on a dual-mode device; the selector stays to show LC3.
+        return isLeAudioEnabled();
+    }
+
+    /**
+     * Whether the CSIP group of the device, as the profile list aggregates it, supports both
+     * classic A2DP and LE Audio.
+     */
+    private boolean isDualModeDevice() {
+        A2dpProfile a2dpProfile = mProfileManager.getA2dpProfile();
+        LeAudioProfile leAudioProfile = mProfileManager.getLeAudioProfile();
+        if (a2dpProfile == null || leAudioProfile == null) {
+            return false;
+        }
+        boolean a2dpSupported = false;
+        boolean leAudioSupported = false;
+        for (CachedBluetoothDevice item :
+                Utils.findAllCachedBluetoothDevicesByGroupId(mManager, mCachedDevice)) {
+            List<LocalBluetoothProfile> profiles = item.getUiAccessibleProfiles();
+            a2dpSupported |= profiles.contains(a2dpProfile);
+            leAudioSupported |= profiles.contains(leAudioProfile);
+        }
+        return a2dpSupported && leAudioSupported;
+    }
+
+    /** Whether LE Audio is enabled on a dual-mode device, as the LE Audio toggle shows it. */
+    private boolean isLeAudioEnabled() {
+        LeAudioProfile leAudioProfile = mProfileManager.getLeAudioProfile();
+        if (leAudioProfile == null || !isDualModeDevice()) {
+            return false;
+        }
+        // The LE Audio toggle shows the policy of this device, so the codec selector follows it too.
+        return leAudioProfile.isEnabled(mCachedDevice.getDevice());
     }
 
     @Override
@@ -91,6 +134,8 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
         IntentFilter filter = new IntentFilter(BluetoothA2dp.ACTION_CODEC_CONFIG_CHANGED);
         filter.addAction(BluetoothA2dp.ACTION_ACTIVE_DEVICE_CHANGED);
         filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED);
+        filter.addAction(BluetoothLeAudio.ACTION_LE_AUDIO_CONNECTION_STATE_CHANGED);
+        filter.addAction(BluetoothLeAudio.ACTION_LE_AUDIO_ACTIVE_DEVICE_CHANGED);
         mContext.registerReceiver(mCodecConfigReceiver, filter);
     }
 
@@ -102,12 +147,12 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
 
     @Override
     public String getPreferenceKey() {
-        return KEY_BT_AUDIO_DEVICE_TYPE_GROUP;
+        return KEY_BT_AUDIO_CODEC;
     }
 
     @Override
     protected void init(PreferenceScreen screen) {
-        mCodecContainer = screen.findPreference(getPreferenceKey());
+        mCodecContainer = screen.findPreference(KEY_BT_AUDIO_DEVICE_TYPE_GROUP);
         refresh();
     }
 
@@ -124,10 +169,18 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
             mCodecPreference.setOnPreferenceChangeListener(this);
             mCodecContainer.addPreference(mCodecPreference);
         }
-        updateCodecPreference(mCodecPreference);
+        mCodecPreference.setVisible(isAvailable());
+        boolean leAudioEnabled = isLeAudioEnabled();
+        updateCodecPreference(mCodecPreference, leAudioEnabled);
     }
 
-    private void updateCodecPreference(ListPreference codecPreference) {
+    private void updateCodecPreference(ListPreference codecPreference, boolean leAudioEnabled) {
+        if (leAudioEnabled) {
+            // The codec can only be changed while LE Audio is off.
+            codecPreference.setEnabled(false);
+            codecPreference.setSummary(LE_AUDIO_CODEC_NAME);
+            return;
+        }
         BluetoothCodecStatus codecStatus = getCodecStatus();
         if (codecStatus == null) {
             codecPreference.setEnabled(false);
@@ -169,6 +222,12 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
+        if (isLeAudioEnabled()) {
+            // LE Audio was turned on since the preference was last refreshed.
+            Log.d(TAG, "onPreferenceChange: ignored, LE Audio is enabled");
+            refresh();
+            return false;
+        }
         if (!(preference instanceof ListPreference) || !(newValue instanceof String)) {
             return false;
         }
