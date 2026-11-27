@@ -171,6 +171,10 @@
     <uses-permission android:name="android.permission.UPDATE_FONTS" />
     <uses-permission android:name="android.permission.READ_CELL_BROADCASTS" />
 
+    <queries>
+        <provider android:authorities="com.android.bluetooth.bthelper.buds.spatial" />
+    </queries>
+
     <application
             android:name=".SettingsApplication"
             android:label="@string/settings_label"

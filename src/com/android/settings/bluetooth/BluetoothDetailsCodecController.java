@@ -137,7 +137,7 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
         return getConnectedCodecId(a2dpProfile, device) == CODEC_ID_SSC;
     }
 
-    static boolean usesA2dpOutputWithoutSpatializer(
+    static boolean usesSoftwareA2dpCodec(
             @Nullable A2dpProfile a2dpProfile, @Nullable BluetoothDevice device) {
         long codecId = getConnectedCodecId(a2dpProfile, device);
         return codecId == CODEC_ID_SSC || codecId == CODEC_ID_AAC_ELD;
