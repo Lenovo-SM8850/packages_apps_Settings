@@ -20,6 +20,8 @@ import android.bluetooth.BluetoothA2dp;
 import android.bluetooth.BluetoothCodecConfig;
 import android.bluetooth.BluetoothCodecStatus;
 import android.bluetooth.BluetoothCodecType;
+import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothProfile;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -88,6 +90,7 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
         super.onResume();
         IntentFilter filter = new IntentFilter(BluetoothA2dp.ACTION_CODEC_CONFIG_CHANGED);
         filter.addAction(BluetoothA2dp.ACTION_ACTIVE_DEVICE_CHANGED);
+        filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED);
         mContext.registerReceiver(mCodecConfigReceiver, filter);
     }
 
@@ -199,7 +202,13 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
     @Nullable
     private BluetoothCodecStatus getCodecStatus() {
         A2dpProfile a2dpProfile = mProfileManager.getA2dpProfile();
-        return a2dpProfile == null ? null : a2dpProfile.getCodecStatus(mCachedDevice.getDevice());
+        BluetoothDevice device = mCachedDevice.getDevice();
+        // The codec status of a disconnected device is the one of its last link.
+        if (a2dpProfile == null
+                || a2dpProfile.getConnectionStatus(device) != BluetoothProfile.STATE_CONNECTED) {
+            return null;
+        }
+        return a2dpProfile.getCodecStatus(device);
     }
 
     @VisibleForTesting
