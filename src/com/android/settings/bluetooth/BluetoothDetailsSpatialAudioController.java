@@ -111,11 +111,10 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
         mContext.unregisterReceiver(mCodecReceiver);
     }
 
-    /** SSC does not go through the spatializer output, so the switches have no effect on it. */
-    private boolean isSscInUse() {
+    private boolean usesA2dpOutputWithoutSpatializer() {
         for (LocalBluetoothProfile profile : mCachedDevice.getProfiles()) {
             if (profile instanceof A2dpProfile) {
-                return BluetoothDetailsCodecController.isSscInUse(
+                return BluetoothDetailsCodecController.usesA2dpOutputWithoutSpatializer(
                         (A2dpProfile) profile, mCachedDevice.getDevice());
             }
         }
@@ -203,7 +202,7 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
 
     private void refreshUi() {
         TwoStatePreference spatialAudioPref = mProfilesContainer.findPreference(KEY_SPATIAL_AUDIO);
-        if (isSscInUse()) {
+        if (usesA2dpOutputWithoutSpatializer()) {
             removeSpatialAudioPreferences(spatialAudioPref);
             return;
         }
