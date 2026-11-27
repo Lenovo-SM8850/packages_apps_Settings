@@ -427,6 +427,7 @@ public class BluetoothDetailsProfilesController extends BluetoothDetailsControll
                 SettingsEnums.ACTION_BLUETOOTH_PROFILE_LE_AUDIO_OFF,
                 isCurrentDeviceInOrByPassAllowList());
         Utils.setLeAudioEnabled(mManager, List.copyOf(mCachedDeviceGroup), false);
+        refreshCodecController();
     }
 
     /**
@@ -445,6 +446,18 @@ public class BluetoothDetailsProfilesController extends BluetoothDetailsControll
                 SettingsEnums.ACTION_BLUETOOTH_PROFILE_LE_AUDIO_ON,
                 isCurrentDeviceInOrByPassAllowList());
         Utils.setLeAudioEnabled(mManager, List.copyOf(mCachedDeviceGroup), true);
+        refreshCodecController();
+    }
+
+    /**
+     * Refreshes the codec selector, which shows LC3 while LE Audio is on. Changing the LE Audio
+     * policy of a device that is not connected sends no broadcast to refresh it.
+     */
+    private void refreshCodecController() {
+        if (mFragment instanceof BluetoothDeviceDetailsFragment) {
+            ((BluetoothDeviceDetailsFragment) mFragment)
+                    .getController(BluetoothDetailsCodecController.class, c -> c.refresh());
+        }
     }
 
     /**
