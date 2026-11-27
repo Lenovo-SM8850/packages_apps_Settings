@@ -24,10 +24,18 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.database.ContentObserver;
+import android.media.AudioAttributes;
 import android.media.AudioDeviceAttributes;
 import android.media.AudioDeviceInfo;
+import android.media.AudioFormat;
 import android.media.AudioManager;
+import android.media.AudioSystem;
 import android.media.Spatializer;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -62,11 +70,34 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
     private static final String KEY_SPATIAL_AUDIO_GROUP = "spatial_audio_group";
     private static final String KEY_SPATIAL_AUDIO = "spatial_audio";
     private static final String KEY_HEAD_TRACKING = "head_tracking";
+    private static final Uri BUDS_SPATIAL_URI =
+            Uri.parse("content://com.android.bluetooth.bthelper.buds.spatial");
+
+    private static final AudioAttributes MEDIA_ATTRIBUTES = new AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .build();
+    private static final AudioFormat MULTICHANNEL_MEDIA_FORMAT = new AudioFormat.Builder()
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .setSampleRate(48000)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_5POINT1)
+            .build();
 
     private final AudioManager mAudioManager;
     private final Spatializer mSpatializer;
     private final Spatializer.OnHeadTrackerAvailableListener mTrackerListener =
             (spatializer, available) -> refresh();
+    private final ContentObserver mBudsStateObserver =
+            new ContentObserver(new Handler(Looper.getMainLooper())) {
+                @Override
+                public void onChange(boolean selfChange) {
+                    refresh();
+                }
+            };
+    @Nullable private Bundle mBudsState;
+    private boolean mObservingBudsState;
+    private boolean mSendingBudsRequest;
+    private boolean mHasOutputProfile = true;
+    private int mRefreshGeneration;
 
     @VisibleForTesting
     PreferenceGroup mProfilesContainer;
@@ -102,6 +133,13 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
     @Override
     public void onResume() {
         mSpatializer.addOnHeadTrackerAvailableListener(mContext.getMainExecutor(), mTrackerListener);
+        try {
+            mContext.getContentResolver().registerContentObserver(
+                    BUDS_SPATIAL_URI, false, mBudsStateObserver);
+            mObservingBudsState = true;
+        } catch (IllegalArgumentException | SecurityException e) {
+            Log.d(TAG, "Buds spatial audio provider unavailable", e);
+        }
         super.onResume();
         IntentFilter filter = new IntentFilter(BluetoothA2dp.ACTION_CODEC_CONFIG_CHANGED);
         filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED);
@@ -113,12 +151,16 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
         super.onPause();
         mSpatializer.removeOnHeadTrackerAvailableListener(mTrackerListener);
         mContext.unregisterReceiver(mCodecReceiver);
+        if (mObservingBudsState) {
+            mContext.getContentResolver().unregisterContentObserver(mBudsStateObserver);
+            mObservingBudsState = false;
+        }
     }
 
-    private boolean usesA2dpOutputWithoutSpatializer() {
+    private boolean usesSoftwareA2dpCodec() {
         for (LocalBluetoothProfile profile : mCachedDevice.getProfiles()) {
             if (profile instanceof A2dpProfile) {
-                return BluetoothDetailsCodecController.usesA2dpOutputWithoutSpatializer(
+                return BluetoothDetailsCodecController.usesSoftwareA2dpCodec(
                         (A2dpProfile) profile, mCachedDevice.getDevice());
             }
         }
@@ -134,26 +176,57 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
                     mContext,
                     SettingsEnums.ACTION_BLUETOOTH_DEVICE_DETAILS_SPATIAL_AUDIO_TOGGLE_CLICKED,
                     switchPreference.isChecked());
-            updateSpatializerEnabled(switchPreference.isChecked());
-            ThreadUtils.postOnBackgroundThread(
-                    () -> {
-                        mHasHeadTracker.set(
-                                mAudioDevice != null && mSpatializer.hasHeadTracker(mAudioDevice));
-                        mContext.getMainExecutor()
-                                .execute(() -> refreshSpatialAudioEnabled(switchPreference));
-                    });
+            if (mBudsState != null) {
+                requestBudsState(false, switchPreference.isChecked());
+            } else {
+                updateSpatializerEnabled(switchPreference.isChecked());
+                refresh();
+            }
             return true;
         } else if (TextUtils.equals(key, KEY_HEAD_TRACKING)) {
             mMetricsFeatureProvider.action(
                     mContext,
                     SettingsEnums.ACTION_BLUETOOTH_DEVICE_DETAILS_HEAD_TRACKING_TOGGLE_CLICKED,
                     switchPreference.isChecked());
-            updateSpatializerHeadTracking(switchPreference.isChecked());
+            if (mBudsState != null) {
+                requestBudsState(true, switchPreference.isChecked());
+            } else {
+                updateSpatializerHeadTracking(switchPreference.isChecked());
+            }
             return true;
         } else {
             Log.w(TAG, "invalid key name.");
             return false;
         }
+    }
+
+    @Nullable
+    private Bundle callBudsProvider(String method, @Nullable Bundle extras) {
+        try {
+            return mContext.getContentResolver().call(
+                    BUDS_SPATIAL_URI, method, mCachedDevice.getAddress(), extras);
+        } catch (IllegalArgumentException | SecurityException e) {
+            return null;
+        }
+    }
+
+    private void requestBudsState(boolean tracking, boolean enabled) {
+        if (mSendingBudsRequest || !mBudsState.getBoolean("ready")
+                || (tracking && !mBudsState.getBoolean("spatial"))) {
+            refreshUi();
+            return;
+        }
+        mSendingBudsRequest = true;
+        refreshUi();
+        final Bundle extras = new Bundle();
+        extras.putBoolean("enabled", enabled);
+        ThreadUtils.postOnBackgroundThread(() -> {
+            callBudsProvider(tracking ? "setTracking" : "setSpatial", extras);
+            mContext.getMainExecutor().execute(() -> {
+                mSendingBudsRequest = false;
+                refresh();
+            });
+        });
     }
 
     private void updateSpatializerEnabled(boolean enabled)  {
@@ -196,27 +269,46 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
                 getAvailableDevice();
             }
         }
-        ThreadUtils.postOnBackgroundThread(
-                () -> {
-                    mHasHeadTracker.set(
-                            mAudioDevice != null && mSpatializer.hasHeadTracker(mAudioDevice));
-                    mContext.getMainExecutor().execute(this::refreshUi);
-                });
+        final int generation = ++mRefreshGeneration;
+        final AudioDeviceAttributes audioDevice = mAudioDevice;
+        ThreadUtils.postOnBackgroundThread(() -> {
+            final Bundle budsState = callBudsProvider("getState", null);
+            final boolean hasOutputProfile = !usesSoftwareA2dpCodec()
+                    || (audioDevice != null
+                            && AudioSystem.canBeSpatialized(MEDIA_ATTRIBUTES,
+                                    MULTICHANNEL_MEDIA_FORMAT,
+                                    new AudioDeviceAttributes[] {audioDevice}));
+            final boolean hasHeadTracker = budsState != null
+                    || (audioDevice != null && mSpatializer.hasHeadTracker(audioDevice));
+            mContext.getMainExecutor().execute(() -> {
+                if (generation == mRefreshGeneration) {
+                    mBudsState = budsState;
+                    mHasOutputProfile = hasOutputProfile;
+                    mHasHeadTracker.set(hasHeadTracker);
+                    refreshUi();
+                }
+            });
+        });
     }
 
     private void refreshUi() {
+        if (mProfilesContainer == null) {
+            return;
+        }
         TwoStatePreference spatialAudioPref = mProfilesContainer.findPreference(KEY_SPATIAL_AUDIO);
-        if (usesA2dpOutputWithoutSpatializer()) {
+        if (mBudsState == null && !mHasOutputProfile) {
             removeSpatialAudioPreferences(spatialAudioPref);
             return;
         }
-        if (spatialAudioPref == null && mAudioDevice != null) {
-            spatialAudioPref = createSpatialAudioPreference(mProfilesContainer.getContext());
-            mProfilesContainer.addPreference(spatialAudioPref);
-        } else if (mAudioDevice == null || !mSpatializer.isAvailableForDevice(mAudioDevice)) {
+        if (mBudsState == null && (mAudioDevice == null
+                || !mSpatializer.isAvailableForDevice(mAudioDevice))) {
             removeSpatialAudioPreferences(spatialAudioPref);
             mAudioDevice = null;
             return;
+        }
+        if (spatialAudioPref == null) {
+            spatialAudioPref = createSpatialAudioPreference(mProfilesContainer.getContext());
+            mProfilesContainer.addPreference(spatialAudioPref);
         }
 
         refreshSpatialAudioEnabled(spatialAudioPref);
@@ -235,9 +327,12 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
 
     private void refreshSpatialAudioEnabled(
             TwoStatePreference spatialAudioPref) {
-        boolean isSpatialAudioOn = mSpatializer.getCompatibleAudioDevices().contains(mAudioDevice);
+        boolean isSpatialAudioOn = mBudsState != null ? mBudsState.getBoolean("spatial")
+                : mSpatializer.getCompatibleAudioDevices().contains(mAudioDevice);
         Log.d(TAG, "refresh() isSpatialAudioOn : " + isSpatialAudioOn);
         spatialAudioPref.setChecked(isSpatialAudioOn);
+        spatialAudioPref.setEnabled(mBudsState == null
+                || (mBudsState.getBoolean("ready") && !mSendingBudsRequest));
 
         TwoStatePreference headTrackingPref = mProfilesContainer.findPreference(KEY_HEAD_TRACKING);
         if (headTrackingPref == null) {
@@ -249,10 +344,14 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
 
     private void refreshHeadTracking(TwoStatePreference spatialAudioPref,
             TwoStatePreference headTrackingPref) {
-        boolean isHeadTrackingAvailable = spatialAudioPref.isChecked() && mHasHeadTracker.get();
+        boolean isHeadTrackingAvailable = spatialAudioPref.isChecked()
+                && (mBudsState != null || mHasHeadTracker.get());
         Log.d(TAG, "refresh() has head tracker : " + mHasHeadTracker.get());
         headTrackingPref.setVisible(isHeadTrackingAvailable);
-        if (isHeadTrackingAvailable) {
+        headTrackingPref.setEnabled(isHeadTrackingAvailable && spatialAudioPref.isEnabled());
+        if (mBudsState != null) {
+            headTrackingPref.setChecked(mBudsState.getBoolean("tracking"));
+        } else if (isHeadTrackingAvailable) {
             headTrackingPref.setChecked(mSpatializer.isHeadTrackerEnabled(mAudioDevice));
         }
 
