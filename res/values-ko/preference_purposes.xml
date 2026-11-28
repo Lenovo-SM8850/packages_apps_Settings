@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (C) 2025 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="installed_app_detail_settings_screen_purpose">설치된 앱의 권한, 저장공간, 알림, 상태 등 상세 정보와 관리 옵션을 제공합니다.</string>
+    <string name="installed_app_detail_unused_apps_switch_purpose">사용 설정하면 오랫동안 사용하지 않는 앱의 권한과 임시 파일을 삭제하고, 알림을 중단한 뒤 앱을 보관 처리합니다.</string>
+    <string name="installed_app_detail_manage_app_unused_precondition_disabled_globally">현재 기기 설정에서 \'사용하지 않는 앱 관리\' 기능이 사용 중지되어 있습니다.</string>
+    <string name="installed_app_detail_manage_app_unused_precondition_archived_app">보관 처리된 앱은 미사용 앱으로 관리할 수 없습니다.</string>
+    <string name="installed_app_detail_manage_app_unused_precondition_exempt_app">필수 시스템 앱이므로 \'사용하지 않는 앱 관리\' 대상에서 제외됩니다.</string>
+    <string name="installed_app_detail_manage_app_unused_precondition_null_app">지정한 앱을 기기에서 찾을 수 없습니다.</string>
+    <string name="non_carrier_app_data_usage_screen_purpose">앱의 모바일 데이터 및 Wi-Fi 데이터 사용량을 표시합니다.</string>
+</resources>
