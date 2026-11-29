@@ -409,6 +409,9 @@
     <string name="bluetooth_details_audio_codec_uhq_summary">Get professional-level audio playback with up to a 96 kHz sample rate. Sound response may lag in some apps.</string>
     <!-- Title for the Bluetooth device details switch that makes an SSC headset stream at 96 kHz. [CHAR LIMIT=40] -->
     <string name="bluetooth_details_audio_codec_uhq">Ultra high quality (UHQ) audio</string>
+    <!-- Title for the Bluetooth device details switch that turns Device ID compatibility on for a paired device. [CHAR LIMIT=40] -->
+    <string name="device_id_override_title">Device ID compatibility</string>
+
     <!-- Lock screen display timeout -->
     <string name="lockscreen_display_timeout_title">Lock screen timeout</string>
     <string name="lockscreen_display_timeout_10s">10 seconds (default)</string>
