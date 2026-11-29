@@ -404,6 +404,10 @@
     <string name="bluetooth_details_audio_codec_title">Audio codec</string>
     <!-- Summary shown when the audio codec of a paired device cannot be read or chosen. [CHAR LIMIT=40] -->
     <string name="bluetooth_details_audio_codec_unavailable">Not available</string>
+    <!-- Summary of the Bluetooth device details switch that makes an SSC headset stream at 96 kHz. -->
+    <string name="bluetooth_details_audio_codec_uhq_summary">Get professional-level audio playback with up to a 96 kHz sample rate. Sound response may lag in some apps.</string>
+    <!-- Title for the Bluetooth device details switch that makes an SSC headset stream at 96 kHz. [CHAR LIMIT=40] -->
+    <string name="bluetooth_details_audio_codec_uhq">Ultra high quality (UHQ) audio</string>
 
     <!-- Clipboard auto clear -->
     <string name="clipboard_auto_clear_timeout_title">Clipboard auto clear timeout</string>
