@@ -132,6 +132,11 @@ public class BluetoothDetailsCodecController extends BluetoothDetailsController
         return leAudioProfile.isEnabled(mCachedDevice.getDevice());
     }
 
+    static boolean isSsc(@Nullable BluetoothCodecConfig config) {
+        BluetoothCodecType type = config == null ? null : config.getExtendedCodecType();
+        return type != null && type.getCodecId() == CODEC_ID_SSC;
+    }
+
     static boolean isSscInUse(
             @Nullable A2dpProfile a2dpProfile, @Nullable BluetoothDevice device) {
         return getConnectedCodecId(a2dpProfile, device) == CODEC_ID_SSC;
