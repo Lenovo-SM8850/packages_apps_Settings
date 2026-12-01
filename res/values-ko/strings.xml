@@ -843,7 +843,7 @@
     <string name="unlock_set_unlock_mode_pattern" msgid="1926480143883094896">"패턴"</string>
     <string name="unlock_set_unlock_mode_pin" msgid="9028659554829888373">"PIN"</string>
     <string name="unlock_set_unlock_mode_password" msgid="8810609692771987513">"비밀번호"</string>
-    <string name="unlock_disable_frp_warning_title" msgid="3046246176796242924">"화면 잠금을 삭제하시겠어요?"</string>
+    <string name="unlock_disable_frp_warning_title">화면 잠금을 삭제하시겠습니까?</string>
     <string name="unlock_disable_warning_content_screen_lock" msgid="8534589430106176774">"화면 잠금을 삭제하면 다른 사람이 내 데이터에 더 쉽게 액세스할 수 있게 됩니다.\n\n인증이 필요한 기능과 앱이 제대로 작동하지 않을 수 있습니다. 여기에는 도난 방지, 월렛, 비접촉 결제가 포함될 수 있습니다."</string>
     <string name="unlock_disable_warning_content_face" msgid="9029239202673647070">"화면 잠금을 삭제하면 얼굴 인식 잠금 해제가 사용 중지됩니다. 다른 사람이 내 데이터에 더 쉽게 액세스할 수 있게 됩니다.\n\n도난 방지, 월렛, 비접촉 결제와 같이 인증이 필요한 기능과 앱이 제대로 작동하지 않을 수 있습니다."</string>
     <string name="unlock_disable_warning_content_fingerprint" msgid="8342084937771346033">"화면 잠금을 삭제하면 지문 잠금 해제가 사용 중지됩니다. 다른 사람이 내 데이터에 더 쉽게 액세스할 수 있게 됩니다.\n\n도난 방지, 월렛, 비접촉 결제와 같이 인증이 필요한 기능과 앱이 제대로 작동하지 않을 수 있습니다."</string>
@@ -992,8 +992,8 @@
     <string name="builtin_display_settings_universal_cursor_description" msgid="4209129904885332824">"디스플레이 간에 마우스 이동"</string>
     <string name="external_display_use_title" msgid="8198257340836261386">"외부 디스플레이 사용"</string>
     <string name="external_display_resolution_settings_title" msgid="2446784716488289268">"디스플레이 해상도"</string>
-    <string name="external_display_resolution_refresh_rate_settings_title" msgid="4331709890849304277">"해상도 및 화면 재생 빈도"</string>
-    <string name="external_display_refresh_rate_title" msgid="6326813722241312213">"화면 재생 빈도"</string>
+    <string name="external_display_resolution_refresh_rate_settings_title">해상도 및 화면 주사율</string>
+    <string name="external_display_refresh_rate_title">화면 주사율</string>
     <string name="external_display_resolution_title" msgid="124681567143280861">"해상도"</string>
     <string name="external_display_connection_preference" msgid="3337612335495542718">"기본 연결 동작"</string>
     <string name="external_display_connection_preference_desktop" msgid="1132935527002697518">"별도 디스플레이로 사용"</string>
@@ -1065,8 +1065,8 @@
     <string name="wifi_ask_disable" msgid="1663208096020309639">"<xliff:g id="REQUESTER">%s</xliff:g>에서 Wi-Fi를 사용 중지하려고 합니다."</string>
     <string name="art_verifier_for_debuggable_title" msgid="1926445785190030479">"디버깅 가능한 앱의 바이트 코드 확인"</string>
     <string name="art_verifier_for_debuggable_summary" msgid="4802875841862652879">"ART가 디버깅 가능한 앱의 바이트 코드를 확인하도록 허용"</string>
-    <string name="show_refresh_rate" msgid="5742688821872354973">"새로고침 빈도 보기"</string>
-    <string name="show_refresh_rate_summary" msgid="3558118122374609663">"현재 화면 새로고침 빈도 보기"</string>
+    <string name="show_refresh_rate">화면 주사율 표시</string>
+    <string name="show_refresh_rate_summary">현재 화면 주사율 표시</string>
     <string name="show_hdr_sdr_ratio" msgid="4188007289024955585">"HDR/SDR 비율 표시"</string>
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"현재 HDR/SDR 비율 표시"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"NFC"</string>
@@ -1430,9 +1430,9 @@
     <string name="disable_game_default_frame_rate_title" msgid="3712908601744143753">"게임 기본 프레임 속도 사용 중지"</string>
     <string name="disable_game_default_frame_rate_summary" msgid="4436762704707434225">"게임 최대 프레임 속도 <xliff:g id="FRAME_RATE">%1$d</xliff:g>Hz 제한을 사용 중지합니다."</string>
     <string name="peak_refresh_rate_title" msgid="2056355754210341011">"스무스 디스플레이"</string>
-    <string name="peak_refresh_rate_summary" msgid="3212309985294885790">"일부 콘텐츠의 화면 재생 빈도를 자동으로 최대 <xliff:g id="ID_1">%1$d</xliff:g>Hz까지 높임(배터리 사용량이 증가함)"</string>
-    <string name="force_high_refresh_rate_toggle" msgid="3325789621928312050">"가장 높은 새로고침 빈도 강제 적용"</string>
-    <string name="force_high_refresh_rate_desc" msgid="7794566420873814875">"향상된 터치 반응 속도 및 애니메이션 품질에 맞는 가장 높은 새로고침 빈도입니다. 배터리 사용량이 증가합니다."</string>
+    <string name="peak_refresh_rate_summary">일부 콘텐츠에서 화면 주사율을 자동으로 최대 <xliff:g name="refresh_rate" example="120">%1$d</xliff:g>Hz까지 높입니다. 배터리 사용량이 증가합니다.</string>
+    <string name="force_high_refresh_rate_toggle">최고 주사율 강제 적용</string>
+    <string name="force_high_refresh_rate_desc">터치 반응 속도와 애니메이션 품질을 높이기 위해 최고 주사율을 유지합니다. 배터리 사용량이 증가합니다.</string>
     <string name="adaptive_sleep_title" msgid="2987961991423539233">"화면 시선 감지"</string>
     <string name="adaptive_sleep_title_no_permission" msgid="1719759921214237016">"카메라 액세스 권한 필요"</string>
     <string name="adaptive_sleep_summary_no_permission" msgid="5822591289468803691">"화면 시선 감지를 사용하려면 카메라 액세스 권한이 필요합니다. 탭하여 기기 맞춤설정 서비스의 권한을 관리하세요"</string>
@@ -1595,8 +1595,8 @@
     <string name="sim_platform_managed_pin_failure" msgid="7724058239107026471">"PIN을 가져올 수 없음"</string>
     <string name="sim_view_platform_managed_pin_title" msgid="7449044626945965511">"<xliff:g id="CARRIER_NAME">%1$s</xliff:g> SIM PIN"</string>
     <string name="sim_view_platform_managed_pin_value" msgid="6270178189032283303">"PIN: <xliff:g id="GENERATED_SIM_PIN">%1$s</xliff:g>\n\n이 PIN을 누구에게도 공유하지 마세요."</string>
-    <string name="sim_choose_protection_mode_title" msgid="6184872905506263064">"SIM 사용 시 PIN이 필요하지 않습니다."</string>
-    <string name="sim_protection_mode_protected_by_platform" msgid="4479807827497267922">"SIM을 잠금 해제하려면 기기를 잠금 해제하세요"</string>
+    <string name="sim_choose_protection_mode_title">SIM 사용 시 PIN 필요 없음</string>
+    <string name="sim_protection_mode_protected_by_platform">SIM을 잠금 해제하려면 기기를 잠금 해제하세요.</string>
     <string name="sim_protection_mode_manually_managed" msgid="6774782359656371322">"SIM을 잠금 해제하려면 PIN을 입력하세요."</string>
     <string name="provide_current_sim_pin_title" msgid="974974294931331911">"SIM 보호를 사용 설정하려면 PIN 입력"</string>
     <string name="where_to_find_sim_pin" msgid="935824044156940500"><a href="https://support.google.com/android?p=protect_sim">"SIM PIN을 찾을 수 있는 위치"</a></string>
@@ -1831,7 +1831,7 @@
     <string name="main_clear_short_title" msgid="4752094765533020696">"모든 데이터 삭제(초기화)"</string>
     <string name="main_clear_desc_also_erases_external" msgid="3687911419628956693"><li>"음악"</li>\n<li>"사진"</li>\n<li>"기타 사용자 데이터"</li></string>
     <string name="main_clear_desc_also_erases_esim" msgid="4553469876411831729"><li>"eSIM"</li></string>
-    <string name="main_clear_desc_no_cancel_mobile_plan" msgid="369883568059127035">\n\n"모바일 서비스 요금제는 취소되지 않습니다."</string>
+    <string name="main_clear_desc_no_cancel_mobile_plan">\n\n모바일 서비스 요금제는 해지되지 않습니다.</string>
     <string name="main_clear_final_desc" msgid="5800877928569039580">"모든 개인 정보와 다운로드한 앱이 삭제됩니다. 이 작업은 실행취소할 수 없습니다."</string>
     <string name="main_clear_final_desc_esim" msgid="6592404057237813989">"다운로드한 앱 및 eSIM을 포함한 모든 개인 정보가 삭제됩니다. 이 작업은 실행취소할 수 없습니다."</string>
     <string name="main_clear_confirm_title" msgid="6577071819657853713">"모든 데이터를 삭제하시겠습니까?"</string>
@@ -2442,6 +2442,7 @@
     <string name="user_dict_settings_all_languages" msgid="8563387437755363526">"모든 언어로 설정"</string>
     <string name="user_dict_settings_more_languages" msgid="5378870726809672319">"다른 언어"</string>
     <string name="testing" msgid="6294172343766732037">"테스트 중"</string>
+    <string name="testing_sim_toolkit">SIM 툴킷</string>
     <string name="keyboard_settings_summary" msgid="5513613701144979051">"키보드 앱, 도구"</string>
     <string name="keyboard_settings_with_physical_keyboard_summary" msgid="449934856451727476">"키보드 앱, 물리적 키보드, 도구"</string>
     <string name="physical_keyboards_list_title" msgid="2062417895303139252">"물리적 키보드"</string>
@@ -3120,6 +3121,11 @@
     <string name="power_bluetooth" msgid="5085900180846238196">"블루투스"</string>
     <string name="power_cell" msgid="7793805106954398186">"모바일 네트워크"</string>
     <string name="power_phone" msgid="2768396619208561670">"음성 통화"</string>
+    <string name="power_audio">오디오</string>
+    <string name="power_video">동영상</string>
+    <string name="power_sensors">센서</string>
+    <string name="power_memory">메모리</string>
+    <string name="power_idle">휴대전화 유휴 상태</string>
     <string name="battery_screen_usage" msgid="90008745183187461">"화면 사용 시간: <xliff:g id="TIME">^1</xliff:g>"</string>
     <string name="battery_used_by" msgid="6457305178016189330">"<xliff:g id="APP">%2$s</xliff:g>에서 <xliff:g id="PERCENT">%1$s</xliff:g> 사용"</string>
     <string name="battery_overall_usage" msgid="8940140259734182014">"전체 배터리 사용량의 <xliff:g id="PERCENT">%1$s</xliff:g>"</string>
@@ -3270,7 +3276,7 @@
     <string name="cellular_security_notifications" msgid="5788068169040491186">"알림 및 보안"</string>
     <string name="cellular_security_notifications_controller_title" msgid="4853056963523277847">"네트워크 알림"</string>
     <string name="cellular_security_notifications_controller_summary" msgid="8339863845393759958">"기기가 암호화되지 않은 네트워크에 연결되거나 네트워크가 고유 기기 또는 SIM ID를 기록하면 알림을 받습니다."</string>
-    <string name="cellular_security_2G_network_generation_header" msgid="4567150840947599522">"네트워크 생성"</string>
+    <string name="cellular_security_2G_network_generation_header">네트워크 세대</string>
     <string name="cellular_security_2G_network_generation_summary" msgid="4041699962072749477">"2G 네트워크 보호는 보안 수준이 낮은 2G 네트워크를 사용하지 않습니다. 이로 인해 일부 지역에서 연결이 제한될 수 있습니다. 긴급 전화의 경우 2G가 항상 허용되지만, 국제 로밍 중인 경우 통화가 연결되지 않을 수 있습니다."</string>
     <string name="cellular_security_2G_network_generation_title" msgid="706766676947606951">"2G 네트워크 보호"</string>
     <string name="cellular_security_information_item_summary" msgid="8413962576606891572">"SIM %1$s"</string>
@@ -3362,7 +3368,7 @@
     <string name="today" msgid="4745902324209127449">"오늘"</string>
     <string name="yesterday" msgid="1333394122332676491">"어제"</string>
     <string name="cellular_security_settings_encryption_title" msgid="4013084091666375780">"암호화"</string>
-    <string name="cellular_security_network_generations_title" msgid="2343026988833783854">"네트워크 생성"</string>
+    <string name="cellular_security_network_generations_title">"네트워크 세대"</string>
     <string name="cellular_security_network_generations_summary" msgid="139087814553929402">"설치된 각 SIM 카드를 3G, 4G, 5G를 지원하는 네트워크에만 연결하도록 구성할 수 있습니다. 해당 SIM은 오래되고 안전하지 않은 2G 네트워크에 연결되지 않습니다. 이 설정으로 인해 사용할 수 있는 네트워크가 2G뿐인 경우 연결이 제한될 수 있습니다. 응급 상황에서는 2G가 사용될 수 있습니다."</string>
     <string name="credentials_title" msgid="7535942196886123656">"사용자 인증 정보 저장소"</string>
     <string name="credentials_install" msgid="3933218407598415827">"인증서 설치"</string>
@@ -3435,7 +3441,6 @@
     <string name="device_admin_add_title" msgid="6087481040932322289">"기기 관리자"</string>
     <string name="device_admin_warning" msgid="1889160106787280321">"이 관리자 앱을 활성화하면 <xliff:g id="APP_NAME">%1$s</xliff:g> 앱에서 다음 작업을 처리할 수 있습니다."</string>
     <string name="supervision_role_holder_warning" msgid="167724047638694522">"이 기기는 <xliff:g id="APP_NAME_0">%1$s</xliff:g>에서 관리하고 모니터링합니다. \n\n<xliff:g id="APP_NAME_1">%1$s</xliff:g>님이 앱 차단 및 콘텐츠 제한과 같은 자녀 보호 기능 설정을 관리할 수 있게 됩니다."</string>
-    <string name="supervision_role_holder_warning" android:featureFlag="android.app.supervision.flags.enable_supervision_full_screen_consent" msgid="3874206318381860881">"<xliff:g id="APP_NAME">%1$s</xliff:g> 앱은 이 기기를 관리하는 것을 돕고, 앱 및 기기 사용량, 앱 차단, 콘텐츠 제한과 같은 자녀 보호 기능 설정에 액세스할 수 있습니다."</string>
     <string name="device_admin_warning_simplified" msgid="2715756519899116115">"이 기기는 <xliff:g id="APP_NAME">%1$s</xliff:g>에서 관리하고 모니터링합니다."</string>
     <string name="device_admin_status" msgid="6332571781623084064">"이 관리자 앱은 활성 상태로, <xliff:g id="APP_NAME">%1$s</xliff:g> 앱에서 다음 작업을 처리할 수 있도록 합니다."</string>
     <string name="profile_owner_add_title" msgid="2774489881662331549">"프로필 관리자를 활성화하시겠습니까?"</string>
@@ -3666,7 +3671,7 @@
     <string name="switch_to_dock_user_when_docked" msgid="2324395443311905635">"도킹 시 관리자로 전환"</string>
     <string name="user_deleted_confirmation_toast" msgid="3688607113581096800">"사용자가 삭제됨"</string>
     <string name="user_confirm_remove_self_title" msgid="926265330805361832">"본인을 삭제하시겠습니까?"</string>
-    <string name="user_confirm_remove_title" msgid="2451438397598327243">"사용자를 삭제하시겠어요?"</string>
+    <string name="user_confirm_remove_title">사용자를 삭제하시겠습니까?</string>
     <string name="user_profile_confirm_remove_title" msgid="3131574314149375354">"프로필을 삭제할까요?"</string>
     <string name="work_profile_confirm_remove_title" msgid="6229618888167176036">"직장 프로필을 삭제하시겠습니까?"</string>
     <string name="user_confirm_remove_message" msgid="5736520363045559017">"모든 앱과 데이터가 영구적으로 삭제됩니다"</string>
@@ -3977,7 +3982,7 @@
     <string name="keywords_always_show_time_info" msgid="1066752498285497595">"화면 보호 모드 상시 사용 설정(AOD)"</string>
     <string name="keywords_change_nfc_tag_apps_state" msgid="9032287964590554366">"nfc, 태그, 리더"</string>
     <string name="keywords_keyboard_vibration" msgid="4593346054959518208">"키보드, 햅틱, 진동, 입력, 피드백"</string>
-    <string name="keywords_external_display_settings" msgid="4717990369488386495">"외부 디스플레이, 연결된 디스플레이, 확장 디스플레이, 두 번째 디스플레이, 내장 디스플레이, 디스플레이 정렬, 미러링, 디스플레이 크기, 회전, 해상도, 화면 재생 빈도"</string>
+    <string name="keywords_external_display_settings">외부 디스플레이, 연결된 디스플레이, 확장 디스플레이, 두 번째 디스플레이, 내장 디스플레이, 디스플레이 정렬, 미러링, 디스플레이 크기, 회전, 해상도, 화면 주사율</string>
     <string name="keywords_text_cursor_blink_rate" msgid="7682963763334011148">"캐럿, 텍스트 캐럿, 텍스트 커서, 커서, 깜박임, 깜박임 간격, 깜박임 속도, 애니메이션, 애니메이션 줄이기, 애니메이션 삭제"</string>
     <string name="sound_dashboard_summary" msgid="8254699132423665654">"볼륨 및 진동"</string>
     <string name="media_volume_option_title" msgid="5966569685119475630">"미디어 볼륨"</string>
@@ -4067,7 +4072,7 @@
     <string name="zen_mode_schedule_delete" msgid="5383420576833765114">"삭제"</string>
     <string name="zen_mode_menu_rename_mode" msgid="4681802125016390837">"이름 변경"</string>
     <string name="zen_mode_menu_delete_mode" msgid="5380084696402157428">"삭제"</string>
-    <string name="zen_mode_delete_mode_confirmation" msgid="8548737939142408335">"\'<xliff:g id="MODE">%1$s</xliff:g>\'을(를) 삭제하시겠습니까?"</string>
+    <string name="zen_mode_delete_mode_confirmation">\'<xliff:g id="mode" example="My Schedule">%1$s</xliff:g>\' 항목을 삭제하시겠습니까?</string>
     <string name="zen_mode_rule_name_edit" msgid="1053237022416700481">"수정"</string>
     <string name="zen_mode_automation_settings_page_title" msgid="6217433860514433311">"예약"</string>
     <string name="zen_mode_automatic_rule_settings_page_title" msgid="5264835276518295033">"예약"</string>
@@ -4647,7 +4652,7 @@
     <string name="memtag_learn_more" msgid="1596145970669119776">"고급 메모리 보호에 대해 자세히 알아봅니다."</string>
     <string name="binary_transparency_title" msgid="3431998402074002481">"Android OS 확인"</string>
     <string name="binary_transparency_summary" msgid="4266308932196309959">"기기 빌드 번호 및 빌드 상태의 보안 확인"</string>
-    <string name="keywords_binary_transparency" msgid="666546412238634712">"인증, 투명성, 바이너리, 보안, 빌드"</string>
+    <string name="keywords_binary_transparency">확인, 투명성, 바이너리, 보안, 빌드</string>
     <string name="abt_about_app" msgid="3992467552225931416">"Android OS 확인은 기기가 안전한 공식 Android 버전을 실행 중인지 확인합니다.\n\n보안을 강화하기 위해, 신뢰할 수 있는 다른 기기를 사용하여 추가 확인 작업을 진행할 수 있습니다."</string>
     <string name="abt_device_no_information_available" msgid="5375777991381545858">"사용할 수 있는 정보가 없습니다."</string>
     <string name="abt_official_certified_android_build_title" msgid="5827010316508799430">"Play 프로텍트 인증"</string>
@@ -4932,7 +4937,7 @@
     <string name="memory_usage" msgid="5594133403819880617">"메모리 사용량"</string>
     <string name="app_list_memory_use" msgid="3178720339027577869">"앱 사용"</string>
     <string name="memory_details" msgid="6133226869214421347">"세부정보"</string>
-    <string name="memory_use_summary" msgid="3915964794146424142">"지난 3시간 동안 평균 메모리 사용량: <xliff:g id="SIZE">%1$s</xliff:g>"</string>
+    <string name="memory_use_summary">최근 3시간 평균 메모리 사용량: <xliff:g id="size" example="30MB">%1$s</xliff:g></string>
     <string name="no_memory_use_summary" msgid="6708111974923274436">"지난 3시간 동안 메모리 사용량: 없음"</string>
     <string name="sort_avg_use" msgid="4416841047669186903">"평균 사용량 기준 정렬"</string>
     <string name="sort_max_use" msgid="3370552820889448484">"최대 사용량 기준 정렬"</string>
@@ -5014,7 +5019,7 @@
     <string name="computer_control_automation_agents_allowed_flag_per_app_consent_v2" msgid="1591576960356574827">"{count,plural, =1{디지털 어시스턴트 1개}other{디지털 어시스턴트 #개}}"</string>
     <string name="computer_control_automation_no_apps_allowed" msgid="3160253742711397898">"항상 허용되는 앱 없음"</string>
     <string name="computer_control_automation_no_agents_allowed" msgid="2325494696019481624">"디지털 어시스턴트 없음"</string>
-    <string name="computer_control_automation_target_list_header" msgid="8956761814111029312">"앱이 기본 디지털 어시스턴트로 설정되면 작업을 완료할 수 있도록 돕기 위해 <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>의 화면 콘텐츠를 보고 상호작용할 수 있습니다"</string>
+    <string name="computer_control_automation_target_list_header">앱이 기본 디지털 어시스턴트로 설정되면 작업을 완료할 수 있도록 돕기 위해 <xliff:g id="target_app_name" example="Target App">%1$s</xliff:g> 앱을 보고 상호작용할 수 있습니다.</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="3062988514237536481">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>에서 화면 자동화를 사용할 수 있는 앱이 없습니다"</string>
     <string name="full_screen_intent_title" msgid="5888548315628268674">"전체 화면 알림"</string>
     <string name="permit_full_screen_intent" msgid="2414307667550523630">"이 앱에 전체 화면 알림 허용"</string>
@@ -5305,7 +5310,7 @@
     <string name="keywords_double_tap_power_wallet_action" msgid="1118418868964220150">"결제, 결제"</string>
     <string name="double_tap_screen_to_sleep_title" msgid="327114381146057305">"두 번 탭하여 화면 끄기"</string>
     <string name="double_tap_screen_to_sleep_summary" msgid="595365600503532716">"홈 화면 또는 잠금 화면의 빈 공간을 두 번 탭하여 화면을 끕니다."</string>
-    <string name="keywords_double_tap_screen_to_sleep" msgid="2365534789075090227">"두 번 탭하여 절전 모드, 잠금 화면, 홈 화면으로 전환"</string>
+    <string name="keywords_double_tap_screen_to_sleep">두 번 탭하여 화면 끄기, 잠금 화면, 홈 화면</string>
     <string name="double_twist_for_camera_mode_title" msgid="472455236910935684">"뒤집어서 셀피용 카메라로 전환"</string>
     <string name="double_twist_for_camera_mode_summary" msgid="592503740044744951"></string>
     <string name="system_navigation_title" msgid="4890381153527184636">"탐색 모드"</string>
@@ -5588,6 +5593,7 @@
     <string name="platform_compat_dashboard_summary" msgid="4036546607938791337">"앱 호환성 변경사항 전환"</string>
     <string name="platform_compat_default_enabled_title" msgid="8973137337738388024">"기본적으로 사용 설정된 앱의 변경사항"</string>
     <string name="platform_compat_default_disabled_title" msgid="3975847180953793602">"기본적으로 사용 중지된 앱의 변경사항"</string>
+    <string name="platform_compat_target_sdk_title">targetSdkVersion <xliff:g id="number" example="29">%d</xliff:g> 이상에서 사용</string>
     <string name="platform_compat_dialog_text_no_apps" msgid="5715226015751055812">"디버그 가능한 앱의 경우에만 앱 호환성 변경사항을 수정할 수 있습니다. 디버그 가능한 앱을 설치하고 다시 시도해 보세요."</string>
     <string name="disabled_dependent_setting_summary" msgid="4508635725315852504">"다른 설정을 변경해야 함"</string>
     <string name="my_device_info_account_preference_title" msgid="9197139254007133175">"계정"</string>
@@ -5879,7 +5885,7 @@
     <string name="settings_panel_title" msgid="346363079938069215">"설정 패널"</string>
     <string name="enable_desktop_mode" msgid="5644818402534562302">"자유 형식 창 사용"</string>
     <string name="enable_desktop_experience_features" msgid="7389235241021706660">"데스크톱 환경 기능 사용 설정"</string>
-    <string name="enable_desktop_experience_features_summary_with_desktop" msgid="8586716390362684564">"기기 및 보조 디스플레이에서 데스크톱 윈도잉을 사용 설정합니다."</string>
+    <string name="enable_desktop_experience_features_summary_with_desktop">기기 및 보조 디스플레이에서 데스크톱 창 모드를 사용 설정합니다.</string>
     <string name="enable_desktop_experience_features_summary_without_desktop" msgid="7567963048658976895">"보조 디스플레이에서 데스크톱 창 모드를 사용 설정합니다."</string>
     <string name="enable_desktop_mode_on_secondary_display" msgid="2609567824593768780">"보조 디스플레이에서 자유 형식 창을 사용하도록 설정"</string>
     <string name="enable_non_resizable_multi_window" msgid="6832903754625404477">"멀티 윈도우에서 크기 조정 불가 앱 사용"</string>

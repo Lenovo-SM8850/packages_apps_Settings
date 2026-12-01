@@ -1065,8 +1065,8 @@
     <string name="wifi_ask_disable" msgid="1663208096020309639">"<xliff:g id="REQUESTER">%s</xliff:g>请求关闭 WLAN"</string>
     <string name="art_verifier_for_debuggable_title" msgid="1926445785190030479">"验证可调试的应用的字节码"</string>
     <string name="art_verifier_for_debuggable_summary" msgid="4802875841862652879">"允许 ART 验证可调试的应用的字节码"</string>
-    <string name="show_refresh_rate" msgid="5742688821872354973">"显示刷新频率"</string>
-    <string name="show_refresh_rate_summary" msgid="3558118122374609663">"显示当前的显示屏刷新频率"</string>
+    <string name="show_refresh_rate">显示刷新率</string>
+    <string name="show_refresh_rate_summary">显示当前屏幕刷新率</string>
     <string name="show_hdr_sdr_ratio" msgid="4188007289024955585">"显示 HDR/SDR 比率"</string>
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"显示当前的 HDR/SDR 比率"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"NFC"</string>
@@ -1430,9 +1430,9 @@
     <string name="disable_game_default_frame_rate_title" msgid="3712908601744143753">"停用游戏的默认帧速率"</string>
     <string name="disable_game_default_frame_rate_summary" msgid="4436762704707434225">"停用游戏的帧速率上限 (<xliff:g id="FRAME_RATE">%1$d</xliff:g> Hz)。"</string>
     <string name="peak_refresh_rate_title" msgid="2056355754210341011">"流畅画面"</string>
-    <string name="peak_refresh_rate_summary" msgid="3212309985294885790">"自动调高某些内容的刷新率，最高可调至 <xliff:g id="ID_1">%1$d</xliff:g> Hz。启用此设置会增加耗电量。"</string>
-    <string name="force_high_refresh_rate_toggle" msgid="3325789621928312050">"强制使用峰值刷新频率"</string>
-    <string name="force_high_refresh_rate_desc" msgid="7794566420873814875">"使用最高刷新频率可提升按触操作响应和动画质量，但会增加耗电量。"</string>
+    <string name="peak_refresh_rate_summary">自动为部分内容调高刷新率，最高可达 <xliff:g name="refresh_rate" example="120">%1$d</xliff:g> Hz。开启后会增加耗电量。</string>
+    <string name="force_high_refresh_rate_toggle">强制使用峰值刷新率</string>
+    <string name="force_high_refresh_rate_desc">使用最高刷新率可提升触控响应速度和动画流畅度，但会增加耗电量。</string>
     <string name="adaptive_sleep_title" msgid="2987961991423539233">"屏幕感知"</string>
     <string name="adaptive_sleep_title_no_permission" msgid="1719759921214237016">"需要相机权限"</string>
     <string name="adaptive_sleep_summary_no_permission" msgid="5822591289468803691">"屏幕感知功能需要获得相机权限。点按即可管理“设备个性化服务”的权限"</string>
@@ -1831,7 +1831,7 @@
     <string name="main_clear_short_title" msgid="4752094765533020696">"清除所有数据（恢复出厂设置）"</string>
     <string name="main_clear_desc_also_erases_external" msgid="3687911419628956693"><li>"音乐"</li>\n<li>"照片"</li>\n<li>"其他用户数据"</li></string>
     <string name="main_clear_desc_also_erases_esim" msgid="4553469876411831729"><li>"eSIM 卡"</li></string>
-    <string name="main_clear_desc_no_cancel_mobile_plan" msgid="369883568059127035">\n\n"这样并不会取消您的移动服务套餐。"</string>
+    <string name="main_clear_desc_no_cancel_mobile_plan">\n\n"此操作不会取消你的移动服务套餐。"</string>
     <string name="main_clear_final_desc" msgid="5800877928569039580">"此操作将删除您所有的个人信息和已下载的应用，且无法撤销。"</string>
     <string name="main_clear_final_desc_esim" msgid="6592404057237813989">"您的所有个人信息（包括已下载的应用和 eSIM 卡）都将删除。此操作一经执行便无法撤消。"</string>
     <string name="main_clear_confirm_title" msgid="6577071819657853713">"要清除所有数据吗？"</string>
@@ -2442,6 +2442,7 @@
     <string name="user_dict_settings_all_languages" msgid="8563387437755363526">"所有语言"</string>
     <string name="user_dict_settings_more_languages" msgid="5378870726809672319">"更多语言..."</string>
     <string name="testing" msgid="6294172343766732037">"测试"</string>
+    <string name="testing_sim_toolkit">SIM 卡工具包</string>
     <string name="keyboard_settings_summary" msgid="5513613701144979051">"键盘应用、工具"</string>
     <string name="keyboard_settings_with_physical_keyboard_summary" msgid="449934856451727476">"键盘应用、实体键盘、工具"</string>
     <string name="physical_keyboards_list_title" msgid="2062417895303139252">"实体键盘"</string>
@@ -3120,6 +3121,11 @@
     <string name="power_bluetooth" msgid="5085900180846238196">"蓝牙"</string>
     <string name="power_cell" msgid="7793805106954398186">"移动网络"</string>
     <string name="power_phone" msgid="2768396619208561670">"语音通话"</string>
+    <string name="power_audio">音频</string>
+    <string name="power_video">视频</string>
+    <string name="power_sensors">传感器</string>
+    <string name="power_memory">内存</string>
+    <string name="power_idle">手机闲置</string>
     <string name="battery_screen_usage" msgid="90008745183187461">"屏幕使用时间：<xliff:g id="TIME">^1</xliff:g>"</string>
     <string name="battery_used_by" msgid="6457305178016189330">"<xliff:g id="APP">%2$s</xliff:g>用电量占 <xliff:g id="PERCENT">%1$s</xliff:g>"</string>
     <string name="battery_overall_usage" msgid="8940140259734182014">"整体用电量的 <xliff:g id="PERCENT">%1$s</xliff:g>"</string>
@@ -3977,7 +3983,7 @@
     <string name="keywords_always_show_time_info" msgid="1066752498285497595">"氛围屏保始终保持开启状态, AOD, always on ambient display, AOD"</string>
     <string name="keywords_change_nfc_tag_apps_state" msgid="9032287964590554366">"NFC, 标签, tag, 读取器, reader"</string>
     <string name="keywords_keyboard_vibration" msgid="4593346054959518208">"键盘, 触感反馈, 振动, 输入, 反馈, keyboard, haptics, vibrate, typing, feedback"</string>
-    <string name="keywords_external_display_settings" msgid="4717990369488386495">"外接显示器, 已连接的显示器, 扩展显示器, 第二个显示器, 内置显示器, 排列显示器, 镜像, 显示器大小, 旋转, 分辨率, 刷新率, 外接显示屏, 已连接的显示屏, 扩展显示屏, 第二个显示屏, 内置显示屏, 排列显示屏 显示屏大小, external display, connected display, extended display, second display, built-in display, arrange displays, mirror, display size, rotation, resolution, refresh rate"</string>
+    <string name="keywords_external_display_settings">外接显示器, 已连接的显示器, 扩展显示器, 第二个显示器, 内置显示器, 排列显示器, 镜像, 显示器大小, 旋转, 分辨率, 刷新率, 外接显示屏, 已连接的显示屏, 扩展显示屏, 第二个显示屏, 内置显示屏, 排列显示屏, 显示屏大小, external display, connected display, extended display, second display, built-in display, arrange displays, mirror, display size, rotation, resolution, refresh rate</string>
     <string name="keywords_text_cursor_blink_rate" msgid="7682963763334011148">"插入点, 文本插入点, 文本光标, 光标, 闪烁, 闪烁间隔, 闪烁速率, 动画, 减少动画, 移除动画"</string>
     <string name="sound_dashboard_summary" msgid="8254699132423665654">"音量和振动"</string>
     <string name="media_volume_option_title" msgid="5966569685119475630">"媒体音量"</string>
@@ -5588,6 +5594,7 @@
     <string name="platform_compat_dashboard_summary" msgid="4036546607938791337">"在不同的应用兼容性设置之间切换"</string>
     <string name="platform_compat_default_enabled_title" msgid="8973137337738388024">"默认启用的应用兼容性变更"</string>
     <string name="platform_compat_default_disabled_title" msgid="3975847180953793602">"默认停用的应用兼容性变更"</string>
+    <string name="platform_compat_target_sdk_title">targetSdkVersion 为 <xliff:g id="number" example="29">%d</xliff:g> 及以上时启用</string>
     <string name="platform_compat_dialog_text_no_apps" msgid="5715226015751055812">"只能修改可调试应用的应用兼容性变更。请安装可调试的应用，然后重试。"</string>
     <string name="disabled_dependent_setting_summary" msgid="4508635725315852504">"必须一并更改其他设置"</string>
     <string name="my_device_info_account_preference_title" msgid="9197139254007133175">"账号"</string>

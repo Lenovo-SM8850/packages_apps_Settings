@@ -69,7 +69,7 @@
     <string name="security_settings_face_enroll_introduction_accessibility_expanded" product="tablet" msgid="2221590003018953090"></string>
     <string name="security_settings_face_enroll_introduction_accessibility_expanded" product="device" msgid="2221590003018953090"></string>
     <string name="security_settings_face_enroll_introduction_accessibility_expanded" product="desktop" msgid="2221590003018953090"></string>
-    <string name="security_settings_face_enroll_introduction_message" product="default" msgid="847716059867943459">"顔認証を使用して、スマートフォンのロック解除、購入の許可、アプリへのログインを行うことができます。"</string>
+    <string name="security_settings_face_enroll_introduction_message" product="default">顔認証を使用して、スマートフォンのロック解除、購入の承認、アプリへのログインを行うことができます。</string>
     <string name="security_settings_face_enroll_introduction_message" product="tablet" msgid="3976493376026067375">"顔認証を使用して、タブレットのロック解除、購入の承認、アプリへのログインを行うことができます。"</string>
     <string name="security_settings_face_enroll_introduction_message" product="device" msgid="6432265830098806034">"顔認証を使用して、デバイスのロック解除、購入の承認、アプリへのログインを行うことができます。"</string>
     <string name="security_settings_face_enroll_introduction_message" product="desktop" msgid="6432265830098806034">"顔認証を使用して、デバイスのロック解除、購入の承認、アプリへのログインを行うことができます。"</string>
@@ -77,8 +77,8 @@
     <string name="security_settings_face_enroll_introduction_message_class3" product="tablet" msgid="8736497842795690098">"顔を使って、タブレットのロック解除やアプリでの認証（アプリへのログインや購入の承認など）を行います"</string>
     <string name="security_settings_face_enroll_introduction_message_class3" product="device" msgid="2558057312718921078">"顔を使って、デバイスのロック解除やアプリでの認証（アプリへのログインや購入の承認など）を行います"</string>
     <string name="security_settings_face_enroll_introduction_message_class3" product="desktop" msgid="2558057312718921078">"顔を使って、デバイスのロック解除やアプリでの認証（アプリへのログインや購入の承認など）を行います"</string>
-    <string name="security_settings_face_enroll_introduction_consent_message_0" product="default" msgid="9086377203303858619">"お子様に、顔認証を使ってスマートフォンのロック解除を行うことを許可します"</string>
-    <string name="security_settings_face_enroll_introduction_consent_message_0" product="tablet" msgid="4560949471246282574">"お子様に、顔認証を使ってタブレットのロック解除を行うことを許可します"</string>
+    <string name="security_settings_face_enroll_introduction_consent_message_0" product="default">お子様が顔認証でスマートフォンのロックを解除できるようにします。</string>
+    <string name="security_settings_face_enroll_introduction_consent_message_0" product="tablet">お子様が顔認証でタブレットのロックを解除できるようにします。</string>
     <string name="security_settings_face_enroll_introduction_consent_message_0" product="device" msgid="1156063265854416046">"お子様に、顔認証を使ってデバイスのロック解除を行うことを許可します"</string>
     <string name="security_settings_face_enroll_introduction_consent_message_0" product="desktop" msgid="1156063265854416046">"お子様に、顔認証を使ってデバイスのロック解除を行うことを許可します"</string>
     <string name="security_settings_face_enroll_introduction_consent_message_0_class3" product="default" msgid="5082581184108528408">"顔認証を使ってスマートフォンのロック解除や本人確認を行うことをお子様に許可します。アプリへのログインや購入の承認などの際に利用できます。"</string>
@@ -131,13 +131,13 @@
     <string name="security_settings_face_enroll_introduction_control_consent_message" product="desktop" msgid="6983939010814873996"></string>
     <string name="security_settings_face_enroll_introduction_message_unlock_disabled" product="default" msgid="8906620058505772369">"顔認証を使用して、スマートフォンのロック解除や購入の承認を行うことができます。\n\n注: このデバイスのロック解除に顔認証を使用することはできません。詳しくは、組織の管理者にお問い合わせください。"</string>
     <string name="security_settings_face_enroll_introduction_message_unlock_disabled" product="desktop" msgid="8527453843561896568">"顔認証を使用して、デバイスのロック解除や購入の承認を行うことができます。\n\n注: このデバイスのロック解除に顔認証を使用することはできません。詳しくは、組織の管理者にお問い合わせください。"</string>
-    <string name="security_settings_face_enroll_introduction_message_setup" product="default" msgid="5667326364825190475">"顔認証を使用して、スマートフォンのロック解除、購入の許可、アプリへのログインを行うことができます"</string>
+    <string name="security_settings_face_enroll_introduction_message_setup" product="default">顔認証を使用して、スマートフォンのロック解除、購入の承認、アプリへのログインを行うことができます。</string>
     <string name="security_settings_face_enroll_introduction_message_setup" product="desktop" msgid="8153291564425666563">"顔認証を使用して、デバイスのロック解除、購入の承認、アプリへのログインを行うことができます"</string>
     <string name="security_settings_face_enroll_improve_face_alert_body" product="default" msgid="827881183869443564">"現在の顔モデルを削除して顔認証をもう一度設定してください。\n\n顔モデルは安全かつ完全に削除されます。\n\n削除後に、スマートフォンのロック解除やアプリでの認証を行うには、PIN、パターン、パスワードのいずれかが必要になります。"</string>
     <string name="security_settings_face_enroll_improve_face_alert_body" product="desktop" msgid="3033159905539587695">"現在の顔モデルを削除して顔認証によるロック解除をもう一度設定してください。\n\n顔モデルは安全かつ完全に削除されます。\n\n削除後に、デバイスのロック解除やアプリでの認証を行うには、PIN、パターン、パスワードのいずれかが必要になります。"</string>
     <string name="security_settings_face_enroll_improve_face_alert_body_fingerprint" product="default" msgid="657898108282284896">"現在の顔モデルを削除して顔認証をもう一度設定してください。\n\n顔モデルは安全かつ完全に削除されます。\n\n削除後に、スマートフォンのロック解除やアプリでの認証を行うには、指紋、PIN、パターン、パスワードのいずれかが必要になります。"</string>
     <string name="security_settings_face_enroll_improve_face_alert_body_fingerprint" product="desktop" msgid="4773722047433370821">"現在の顔モデルを削除して顔認証によるロック解除をもう一度設定してください。\n\n顔モデルは安全かつ完全に削除されます。\n\n削除後に、デバイスのロック解除やアプリでの認証を行うには、指紋、PIN、パターン、パスワードのいずれかが必要になります。"</string>
-    <string name="security_settings_face_settings_require_attention_details" product="default" msgid="9055569538299306139">"スマートフォンのロックを解除する際に、目を開いていることを確認します"</string>
+    <string name="security_settings_face_settings_require_attention_details" product="default">スマートフォンのロックを解除する際に、目を開いていることを確認します。</string>
     <string name="security_settings_face_settings_require_attention_details" product="desktop" msgid="6708465338217767003">"デバイスのロックを解除する際に、目を開いていることを確認します"</string>
     <string name="security_settings_face_settings_remove_dialog_details" product="default" msgid="631912351020557148">"顔モデルは安全かつ完全に削除されます。\n\n削除後に、スマートフォンのロック解除やアプリでの認証を行うには、PIN、パターン、パスワードのいずれかが必要になります。"</string>
     <string name="security_settings_face_settings_remove_dialog_details" product="desktop" msgid="6371830907687898599">"顔モデルは安全かつ完全に削除されます。\n\n削除後に、デバイスのロック解除やアプリでの認証を行うには、PIN、パターン、パスワードのいずれかが必要になります。"</string>
@@ -147,7 +147,7 @@
     <string name="security_settings_face_remove_dialog_details_fingerprint" product="desktop" msgid="540277269419613514">"顔モデルは安全かつ完全に削除されます。\n\n削除後に、デバイスのロック解除やアプリでの認証を行うには、指紋、PIN、パターン、パスワードのいずれかが必要になります。"</string>
     <string name="security_settings_face_remove_dialog_details_fingerprint_conv" product="default" msgid="7229672458856399521">"顔モデルは安全かつ完全に削除されます。\n\n削除後に、スマートフォンのロックを解除するには、指紋、PIN、パターン、パスワードのいずれかが必要になります。"</string>
     <string name="security_settings_face_remove_dialog_details_fingerprint_conv" product="desktop" msgid="2106529501669220799">"顔モデルは安全かつ完全に削除されます。\n\n削除後に、デバイスのロックを解除するには、指紋、PIN、パターン、パスワードのいずれかが必要になります。"</string>
-    <string name="security_settings_face_settings_context_subtitle" product="default" msgid="1322898999413079369">"顔認証を使用してスマートフォンのロックを解除できます"</string>
+    <string name="security_settings_face_settings_context_subtitle" product="default">顔認証を使ってスマートフォンのロックを解除できます。</string>
     <string name="security_settings_face_settings_context_subtitle" product="desktop" msgid="2969929877374962497">"顔認証でデバイスのロックを解除する"</string>
     <string name="security_settings_face_settings_footer" product="default" msgid="3036403896485044957">"顔を使って、スマートフォンのロック解除やアプリでの認証（ログインや購入の承認など）を行います。\n\n注意事項:\n一度に設定できる顔は 1 つのみです。別の顔を追加するには、現在の顔を削除してください。\n\nスマートフォンに無意識に顔を向けても、ロックが解除されることがあります。\n\nスマートフォンを顔に近づけられた場合、他のユーザーによってスマートフォンのロックが解除されることがあります。\n\n双子など、あなたによく似た人でもスマートフォンのロックが解除されることがあります。"</string>
     <string name="security_settings_face_settings_footer" product="tablet" msgid="3467711032275909082">"顔を使って、タブレットのロック解除やアプリでの認証（ログインや購入の承認など）を行います。\n\n注意事項:\n一度に設定できる顔は 1 つのみです。別の顔を追加するには、現在の顔を削除してください。\n\nタブレットに無意識に顔を向けても、ロックが解除されることがあります。\n\nタブレットを顔に近づけられた場合、他のユーザーによってタブレットのロックが解除されることがあります。\n\n双子など、あなたによく似た人でもタブレットのロックが解除されることがあります。"</string>
@@ -183,12 +183,12 @@
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_3" product="tablet" msgid="1426913673720862863">"Pixel Imprint を使用すると、画像を基に指紋モデルが更新されます。お子様の指紋モデルの作成に使用された画像が保存されることはありませんが、指紋モデルはタブレットに安全に保存されます。この情報が外部に送信されることは一切なく、処理はすべてタブレット上で安全に行われます。"</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_3" product="device" msgid="2631789126811300879">"Pixel Imprint を使用すると、画像を基に指紋モデルが更新されます。お子様の指紋モデルの作成に使用された画像が保存されることはありませんが、指紋モデルはデバイスに安全に保存されます。この情報が外部に送信されることは一切なく、処理はすべてデバイス上で安全に行われます。"</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_3" product="desktop" msgid="2631789126811300879">"Pixel Imprint を使用すると、画像を基に指紋モデルが更新されます。お子様の指紋モデルの作成に使用された画像が保存されることはありませんが、指紋モデルはデバイスに安全に保存されます。この情報が外部に送信されることは一切なく、処理はすべてデバイス上で安全に行われます。"</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="default" msgid="1354488801088258040">"いつでも [設定] で指紋の画像やモデルを削除したり、指紋認証を OFF にしたりできます。指紋の画像とモデルは、削除するまでデバイスに保存されたままになります。"</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="default">いつでも [設定] で指紋の画像や指紋モデルを削除したり、指紋認証を OFF にしたりできます。指紋の画像と指紋モデルは、削除するまでスマートフォンに保存されたままになります。</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="tablet" msgid="8207309581266022275">"いつでも [設定] で指紋の画像や指紋モデルを削除したり指紋認証を OFF にしたりできます。指紋の画像と指紋モデルは、削除するまでタブレットに保存されたままになります。"</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="device" msgid="2498580070051496133">"いつでも [設定] で指紋の画像や指紋モデルを削除したり指紋認証を OFF にしたりできます。指紋の画像と指紋モデルは、削除するまでデバイスに保存されたままになります。"</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="desktop" msgid="2498580070051496133">"いつでも [設定] で指紋の画像や指紋モデルを削除したり指紋認証を OFF にしたりできます。指紋の画像と指紋モデルは、削除するまでデバイスに保存されたままになります。"</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="default" msgid="5003753461032107715">"あなたとお子様はいつでも [設定] で指紋の画像や指紋モデルを削除したり指紋認証を OFF にしたりできます。指紋の画像と指紋モデルは、削除するまでスマートフォンに保存されたままになります。"</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="tablet" msgid="8772005555323461143">"あなたとお子様はいつでも [設定] で指紋の画像や指紋モデルを削除したり指紋認証を OFF にしたりできます。指紋の画像と指紋モデルは、削除するまでタブレットに保存されたままになります。"</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="default">保護者の方とお子様はいつでも [設定] で指紋の画像や指紋モデルを削除したり、指紋認証を OFF にしたりできます。指紋の画像と指紋モデルは、削除するまでスマートフォンに保存されたままになります。</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="tablet">保護者の方とお子様はいつでも [設定] で指紋の画像や指紋モデルを削除したり、指紋認証を OFF にしたりできます。指紋の画像と指紋モデルは、削除するまでタブレットに保存されたままになります。</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="device" msgid="7254955922685507093">"あなたとお子様はいつでも [設定] で指紋の画像や指紋モデルを削除したり指紋認証を OFF にしたりできます。指紋の画像と指紋モデルは、削除するまでデバイスに保存されたままになります。"</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="desktop" msgid="7254955922685507093">"あなたとお子様はいつでも [設定] で指紋の画像や指紋モデルを削除したり指紋認証を OFF にしたりできます。指紋の画像と指紋モデルは、削除するまでデバイスに保存されたままになります。"</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_5" product="default" msgid="6838578698434849838">"誰かがスマートフォンをあなたの指に近づけた場合など、意図せずスマートフォンのロックが解除されることがあります"</string>
@@ -680,25 +680,25 @@
     <string name="security_settings_face_enroll_education_title" product="desktop" msgid="8858193013681141921">"顔認証によるロック解除の設定方法"</string>
     <string name="security_settings_face_enroll_education_title_accessibility" product="default" msgid="3901871844780048667">"顔認証の設定"</string>
     <string name="security_settings_face_enroll_education_title_accessibility" product="desktop" msgid="5399523062928830699">"顔認証によるロック解除の設定"</string>
-    <string name="security_settings_face_enroll_education_accessibility_dialog_message" product="default" msgid="2707415907634952273">"ユーザー補助の顔認証が OFF に設定されている場合、一部の設定手順は TalkBack を使用して適切に行えないことがあります。"</string>
+    <string name="security_settings_face_enroll_education_accessibility_dialog_message" product="default">ユーザー補助の顔認証がオフの場合、一部の設定手順が TalkBack で正しく動作しないことがあります。</string>
     <string name="security_settings_face_enroll_education_accessibility_dialog_message" product="desktop" msgid="2684063732021756512">"ユーザー補助の顔認証によるロック解除が OFF に設定されている場合、一部の設定手順は TalkBack を使用して適切に行えないことがあります。"</string>
     <string name="security_settings_face_enroll_intro_timeout_dialog_title" product="default" msgid="7921760498772085571">"顔認証をまだ設定できません"</string>
     <string name="security_settings_face_enroll_intro_timeout_dialog_title" product="desktop" msgid="4562947103359641841">"顔認証によるロック解除をまだ設定できません"</string>
-    <string name="security_settings_face_enroll_should_re_enroll_title" product="default" msgid="608503397130033829">"顔認証のパフォーマンスを向上させましょう"</string>
+    <string name="security_settings_face_enroll_should_re_enroll_title" product="default">顔認証の精度を向上</string>
     <string name="security_settings_face_enroll_should_re_enroll_title" product="desktop" msgid="6884989592846418817">"顔認証のパフォーマンスを向上させましょう"</string>
-    <string name="security_settings_face_enroll_should_re_enroll_subtitle" product="default" msgid="4780958925117205199">"顔認証をもう一度設定してください"</string>
+    <string name="security_settings_face_enroll_should_re_enroll_subtitle" product="default">顔認証を再設定</string>
     <string name="security_settings_face_enroll_should_re_enroll_subtitle" product="desktop" msgid="8465796920263573315">"顔認証をもう一度設定してください"</string>
-    <string name="security_settings_face_enroll_must_re_enroll_title" product="default" msgid="6236623084036789183">"顔認証をもう一度設定してください"</string>
+    <string name="security_settings_face_enroll_must_re_enroll_title" product="default">顔認証を再設定</string>
     <string name="security_settings_face_enroll_must_re_enroll_title" product="desktop" msgid="698089042328381491">"顔認証によるロック解除をもう一度設定してください"</string>
-    <string name="security_settings_face_enroll_improve_face_alert_title" product="default" msgid="7920547352014027595">"顔認証を設定しましょう"</string>
+    <string name="security_settings_face_enroll_improve_face_alert_title" product="default">顔認証の設定</string>
     <string name="security_settings_face_enroll_improve_face_alert_title" product="desktop" msgid="194826533308033819">"顔認証によるロック解除を設定しましょう"</string>
     <string name="security_settings_face_settings_use_face_category" product="default" msgid="6762864609006881666">"顔認証の用途"</string>
     <string name="security_settings_face_settings_use_face_category" product="desktop" msgid="8697471702832224831">"顔認証の用途"</string>
     <string name="security_settings_face_settings_preferences_category" product="default" msgid="1702437691901552436">"顔認証を使用する場合"</string>
     <string name="security_settings_face_settings_preferences_category" product="desktop" msgid="8363429360453118065">"顔認証によるロック解除を使用する場合"</string>
-    <string name="security_settings_face_settings_require_confirmation_details" product="default" msgid="8094562591947583249">"アプリで顔認証を使用する場合に、確認の手順が毎回必要になります"</string>
+    <string name="security_settings_face_settings_require_confirmation_details" product="default">アプリで顔認証を使用する際、毎回確認の手順が必要になります。</string>
     <string name="security_settings_face_settings_require_confirmation_details" product="desktop" msgid="3454469557534188210">"アプリで顔認証を使用する場合に、確認の手順が毎回必要になります"</string>
-    <string name="security_settings_face_settings_enroll" product="default" msgid="478045480258037112">"顔認証を設定"</string>
+    <string name="security_settings_face_settings_enroll" product="default">顔認証の設定</string>
     <string name="security_settings_face_settings_enroll" product="desktop" msgid="1975696698406819144">"顔認証によるロック解除を設定"</string>
     <string name="security_settings_activeunlock_require_face_fingerprint_setup_title" product="default" msgid="3091207415358585820">"顔認証または指紋認証を先に設定してください"</string>
     <string name="security_settings_activeunlock_require_face_fingerprint_setup_title" product="desktop" msgid="3568327776503208253">"顔認証によるロック解除または指紋認証を先に設定してください"</string>

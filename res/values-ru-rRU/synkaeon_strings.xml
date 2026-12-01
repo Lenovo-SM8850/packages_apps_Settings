@@ -5,9 +5,7 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Device Info screen. Synkaeon legal. -->
-    <string name="synkaeon_license_title">Правовая информация Synkaeon</string>
     <!-- Android version screen, build maintainer -->
-    <string name="build_maintainer">Сопровождающий</string>
     <!-- Hide developer status -->
     <string name="hide_developer_status_title">Скрыть статус разработчика</string>
     <string name="hide_developer_status_summary">Скрыть статус разработчика из приложений</string>
@@ -28,15 +26,11 @@
     <!-- QS Brightness slider haptic feedback -->
     <string name="qs_brightness_slider_haptic_feedback_title">Вибрация при перемещении ползунка яркости</string>
     <!-- Screenshot shutter -->
-    <string name="screenshot_shutter_sound_title">Звук снимка экрана</string>
     <!-- Three-fingers-swipe to screenshot -->
     <string name="swipe_to_screenshot_gesture_title">Жест для создания снимка экрана</string>
     <string name="swipe_to_screenshot_gesture_summary">Проведите тремя пальцами для создания снимка экрана</string>
     <!-- Deep Sleep percentage in device info -->
-    <string name="status_sleep_time">Глубокий сон</string>
     <!-- Show clipboard overlay -->
-    <string name="show_clipboard_overlay_title">Показывать окно буфера обмена</string>
-    <string name="show_clipboard_overlay_summary">Показывать содержимое буфера обмена в левом нижнем углу экрана, когда что-то копируется в буфер</string>
     <!-- Screen resolution -->
     <string name="custom_screen_resolution_title">Пользовательское разрешение экрана</string>
     <!-- Unlimit screenrecord -->
