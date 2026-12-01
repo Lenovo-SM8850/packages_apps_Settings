@@ -60,6 +60,13 @@
         android:key="action_buttons"
         settings:allowDividerBelow="true"/>
 
+    <com.android.settingslib.widget.CardPreference
+        android:key="airpods_control_apps"
+        android:icon="@drawable/ic_apps"
+        android:title="@string/airpods_control_apps_title"
+        android:summary="@string/airpods_control_apps_summary"
+        settings:searchable="false"/>
+
     <com.android.settingslib.widget.ChainedPreferenceGroup
         android:key="device_stylus"/>
 
