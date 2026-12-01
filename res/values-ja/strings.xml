@@ -936,8 +936,8 @@
     <string name="builtin_display_settings_universal_cursor_description" msgid="4209129904885332824">"ディスプレイ間でマウスを移動する"</string>
     <string name="external_display_use_title" msgid="8198257340836261386">"外部ディスプレイを使用する"</string>
     <string name="external_display_resolution_settings_title" msgid="2446784716488289268">"ディスプレイ解像度"</string>
-    <string name="external_display_resolution_refresh_rate_settings_title" msgid="4331709890849304277">"解像度とリフレッシュ レート"</string>
-    <string name="external_display_refresh_rate_title" msgid="6326813722241312213">"リフレッシュ レート"</string>
+    <string name="external_display_resolution_refresh_rate_settings_title">解像度とリフレッシュ レート</string>
+    <string name="external_display_refresh_rate_title">リフレッシュ レート</string>
     <string name="external_display_resolution_title" msgid="124681567143280861">"解像度"</string>
     <string name="external_display_connection_preference" msgid="3337612335495542718">"デフォルトの接続動作"</string>
     <string name="external_display_connection_preference_desktop" msgid="1132935527002697518">"別のディスプレイとして使用する"</string>
@@ -999,8 +999,8 @@
     <string name="wifi_ask_disable" msgid="1663208096020309639">"「<xliff:g id="REQUESTER">%s</xliff:g>」が Wi-Fi を OFF にしようとしています"</string>
     <string name="art_verifier_for_debuggable_title" msgid="1926445785190030479">"デバッグ可能なアプリのバイトコードを確認"</string>
     <string name="art_verifier_for_debuggable_summary" msgid="4802875841862652879">"デバッグ可能なアプリのバイトコードの確認を ART に許可します"</string>
-    <string name="show_refresh_rate" msgid="5742688821872354973">"リフレッシュ レートを表示"</string>
-    <string name="show_refresh_rate_summary" msgid="3558118122374609663">"現在のディスプレイ リフレッシュ レートを表示します"</string>
+    <string name="show_refresh_rate">リフレッシュ レートを表示</string>
+    <string name="show_refresh_rate_summary">現在のディスプレイのリフレッシュ レートを表示します。</string>
     <string name="show_hdr_sdr_ratio" msgid="4188007289024955585">"HDR/SDR 比を表示"</string>
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"現在の HDR/SDR 比を表示する"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"NFC"</string>
@@ -1362,9 +1362,9 @@
     <string name="disable_game_default_frame_rate_title" msgid="3712908601744143753">"ゲームのデフォルトの fps を無効にする"</string>
     <string name="disable_game_default_frame_rate_summary" msgid="4436762704707434225">"ゲームの最大フレームレート（<xliff:g id="FRAME_RATE">%1$d</xliff:g> Hz）の制限を無効にします。"</string>
     <string name="peak_refresh_rate_title" msgid="2056355754210341011">"スムーズ ディスプレイ"</string>
-    <string name="peak_refresh_rate_summary" msgid="3212309985294885790">"コンテンツに応じて、リフレッシュ レートを自動的に最大 <xliff:g id="ID_1">%1$d</xliff:g> Hz に変更します。バッテリー使用量が増えます。"</string>
-    <string name="force_high_refresh_rate_toggle" msgid="3325789621928312050">"ピーク時のリフレッシュ レートの適用"</string>
-    <string name="force_high_refresh_rate_desc" msgid="7794566420873814875">"最高のリフレッシュ レートを適用します。タップの反応とアニメーションの品質が向上します。バッテリー使用量が増えます。"</string>
+    <string name="peak_refresh_rate_summary">コンテンツに応じて、リフレッシュ レートを自動的に最大 <xliff:g name="refresh_rate" example="120">%1$d</xliff:g> Hz に変更します。バッテリー使用量が増えます。</string>
+    <string name="force_high_refresh_rate_toggle">ピーク時のリフレッシュ レートの適用</string>
+    <string name="force_high_refresh_rate_desc">最高のリフレッシュ レートを適用します。タップの反応とアニメーションの品質が向上します。バッテリー使用量が増えます。</string>
     <string name="adaptive_sleep_title" msgid="2987961991423539233">"スクリーン アテンション"</string>
     <string name="adaptive_sleep_title_no_permission" msgid="1719759921214237016">"カメラへのアクセス権限が必要です"</string>
     <string name="adaptive_sleep_summary_no_permission" msgid="5822591289468803691">"スクリーン アテンション機能を利用するには、カメラへのアクセス権限が必要です。タップすると、デバイス パーソナライズ サービスのアクセス権限を管理できます"</string>
@@ -1738,9 +1738,9 @@
     <string name="reset_private_space_delete_title" msgid="2555885198282572990">"プライベート スペースを削除"</string>
     <string name="main_clear_title" msgid="277664302144837723">"すべてのデータを消去（初期設定にリセット）"</string>
     <string name="main_clear_short_title" msgid="4752094765533020696">"すべてのデータを消去（初期設定にリセット）"</string>
-    <string name="main_clear_desc_also_erases_external" msgid="3687911419628956693"><li>"音楽"</li>\n<li>"画像"</li>\n<li>"他のユーザーデータ"</li></string>
+    <string name="main_clear_desc_also_erases_external"><li>"音楽"</li>\n<li>"画像"</li>\n<li>"他のユーザーデータ"</li></string>
     <string name="main_clear_desc_also_erases_esim" msgid="4553469876411831729"><li>"eSIM"</li></string>
-    <string name="main_clear_desc_no_cancel_mobile_plan" msgid="369883568059127035">\n\n"この操作を行っても、ご利用のモバイル サービス プランはキャンセルされません。"</string>
+    <string name="main_clear_desc_no_cancel_mobile_plan">\n\n"この操作を行っても、ご利用のモバイル サービス プランはキャンセルされません。"</string>
     <string name="main_clear_final_desc" msgid="5800877928569039580">"個人情報とダウンロードしたアプリがすべて削除されます。この操作を取り消すことはできません。"</string>
     <string name="main_clear_final_desc_esim" msgid="6592404057237813989">"ダウンロードしたアプリや eSIM を含め、個人情報がすべて削除されます。この操作を元に戻すことはできません。"</string>
     <string name="main_clear_confirm_title" msgid="6577071819657853713">"すべてのデータを消去しますか？"</string>
@@ -2358,6 +2358,7 @@
     <string name="user_dict_settings_all_languages" msgid="8563387437755363526">"すべての言語用"</string>
     <string name="user_dict_settings_more_languages" msgid="5378870726809672319">"その他の言語..."</string>
     <string name="testing" msgid="6294172343766732037">"テスト中"</string>
+    <string name="testing_sim_toolkit">SIM ツールキット</string>
     <string name="keyboard_settings_summary" msgid="5513613701144979051">"キーボード アプリ、ツール"</string>
     <string name="keyboard_settings_with_physical_keyboard_summary" msgid="449934856451727476">"キーボード アプリ、物理キーボード、ツール"</string>
     <string name="physical_keyboards_list_title" msgid="2062417895303139252">"物理キーボード"</string>
@@ -3000,6 +3001,11 @@
     <string name="power_bluetooth" msgid="5085900180846238196">"Bluetooth"</string>
     <string name="power_cell" msgid="7793805106954398186">"モバイル ネットワーク"</string>
     <string name="power_phone" msgid="2768396619208561670">"通話"</string>
+    <string name="power_audio">オーディオ</string>
+    <string name="power_video">動画</string>
+    <string name="power_sensors">センサー</string>
+    <string name="power_memory">メモリ</string>
+    <string name="power_idle">スマートフォン待機中</string>
     <string name="battery_screen_usage" msgid="90008745183187461">"画面の使用: <xliff:g id="TIME">^1</xliff:g>"</string>
     <string name="battery_used_by" msgid="6457305178016189330">"<xliff:g id="PERCENT">%1$s</xliff:g>: <xliff:g id="APP">%2$s</xliff:g>"</string>
     <string name="battery_overall_usage" msgid="8940140259734182014">"バッテリー使用量全体の <xliff:g id="PERCENT">%1$s</xliff:g>"</string>
@@ -3650,7 +3656,7 @@
     <string name="account_dashboard_title" msgid="8228773251948253914">"パスワードとアカウント"</string>
     <string name="account_dashboard_default_summary" msgid="7976899924144356939">"ログイン情報や自動入力の候補"</string>
     <string name="app_default_dashboard_title" msgid="4071015747629103216">"デフォルトのアプリ"</string>
-    <string name="cloned_apps_dashboard_title" msgid="5542076801222950921">"クローン作成済みアプリ"</string>
+    <string name="cloned_apps_dashboard_title">クローン作成済みアプリ</string>
     <string name="desc_cloned_apps_intro_text" msgid="1369621522882622476">"アプリのインスタンスをもう 1 つ作成して、2 つのアカウントを同時に使用できるようにします。"</string>
     <string name="desc_cloneable_app_list_text" msgid="3354586725814708688">"クローニングできるアプリ。"</string>
     <string name="cloned_apps_summary" msgid="8805362440770795709">"クローン作成済み: <xliff:g id="CLONED_APPS_COUNT">%1$s</xliff:g>、クローン作成可能: <xliff:g id="ALLOWED_APPS_COUNT">%2$d</xliff:g>"</string>
@@ -3771,7 +3777,7 @@
     <string name="keywords_always_show_time_info" msgid="1066752498285497595">"常時オンのアンビエント表示, AOD"</string>
     <string name="keywords_change_nfc_tag_apps_state" msgid="9032287964590554366">"nfc, タグ, リーダー"</string>
     <string name="keywords_keyboard_vibration" msgid="5870649353180725920">"キーボード, ハプティクス, バイブレーション, 入力"</string>
-    <string name="keywords_external_display_settings" msgid="4717990369488386495">"外部ディスプレイ, 接続済みのディスプレイ, 拡張ディスプレイ, 2 台目のディスプレイ, 内蔵ディスプレイ, ディスプレイの配置, ミラーリング, 表示サイズ, 回転, 解像度, リフレッシュ レート"</string>
+    <string name="keywords_external_display_settings">外部ディスプレイ, 接続済みのディスプレイ, 拡張ディスプレイ, 2 台目のディスプレイ, 内蔵ディスプレイ, ディスプレイの配置, ミラーリング, 表示サイズ, 回転, 解像度, リフレッシュ レート</string>
     <string name="keywords_text_cursor_blink_rate" msgid="7682963763334011148">"キャレット, テキスト キャレット, テキスト カーソル, カーソル, 点滅, 点滅間隔, 点滅速度, アニメーション, アニメーションを減らす, アニメーションを削除"</string>
     <string name="sound_dashboard_summary" msgid="8254699132423665654">"音量とバイブレーション"</string>
     <string name="media_volume_option_title" msgid="5966569685119475630">"メディアの音量"</string>
@@ -4520,7 +4526,7 @@
     <string name="decline_remote_bugreport_action" msgid="1276509879613158895">"共有しない"</string>
     <string name="usb_use_charging_only" msgid="1743303747327057947">"充電のみ"</string>
     <string name="usb_use_power_only" msgid="3408055485802114621">"接続デバイスを充電"</string>
-    <string name="usb_use_file_transfers" msgid="483915710802018503">"ファイル転送"</string>
+    <string name="usb_use_file_transfers">ファイル転送</string>
     <string name="usb_use_photo_transfers" msgid="4641181628966036093">"PTP"</string>
     <string name="usb_use_uvc_webcam" msgid="6595429508472038732">"ウェブカメラ"</string>
     <string name="usb_transcode_files" msgid="2441954752105119109">"動画を AVC に変換"</string>
@@ -4572,7 +4578,7 @@
     <string name="memory_usage" msgid="5594133403819880617">"メモリ使用量"</string>
     <string name="app_list_memory_use" msgid="3178720339027577869">"アプリによる使用状況"</string>
     <string name="memory_details" msgid="6133226869214421347">"詳細"</string>
-    <string name="memory_use_summary" msgid="3915964794146424142">"過去3時間の平均メモリ使用量: <xliff:g id="SIZE">%1$s</xliff:g>"</string>
+    <string name="memory_use_summary">過去 3 時間の平均メモリ使用量: <xliff:g id="size" example="30MB">%1$s</xliff:g></string>
     <string name="no_memory_use_summary" msgid="6708111974923274436">"過去3時間のメモリ使用量: なし"</string>
     <string name="sort_avg_use" msgid="4416841047669186903">"平均使用で並べ替え"</string>
     <string name="sort_max_use" msgid="3370552820889448484">"最大使用で並べ替え"</string>
@@ -4896,7 +4902,7 @@
     <string name="managed_profile_settings_footer" msgid="996500759305118103">"OFF にすると、仕事用アプリは一時停止され、アクセスできなくなり、通知も送信されなくなります"</string>
     <string name="automatic_storage_manager_settings" msgid="519158151463974656">"ストレージの管理"</string>
     <string name="automatic_storage_manager_text" msgid="6900593059927987273">"ストレージの空き容量を増やすため、ストレージ マネージャはバックアップした写真や動画をお使いのデバイスから削除します。"</string>
-    <string name="automatic_storage_manager_days_title" msgid="5077286114860539367">"写真と動画を削除"</string>
+    <string name="automatic_storage_manager_days_title">写真と動画を削除</string>
     <string name="automatic_storage_manager_preference_title" msgid="3483357910142595444">"ストレージ マネージャ"</string>
     <string name="automatic_storage_manager_primary_switch_title" msgid="9131959126462101994">"ストレージ管理ツールの使用"</string>
     <string name="gesture_preference_title" msgid="8291899281322647187">"ジェスチャー"</string>
@@ -5200,6 +5206,7 @@
     <string name="platform_compat_dashboard_summary" msgid="4036546607938791337">"「アプリの互換性の変更」を切り替えます"</string>
     <string name="platform_compat_default_enabled_title" msgid="8973137337738388024">"デフォルトで有効な変更"</string>
     <string name="platform_compat_default_disabled_title" msgid="3975847180953793602">"デフォルトで無効な変更"</string>
+    <string name="platform_compat_target_sdk_title">targetSdkVersion <xliff:g id="number" example="29">%d</xliff:g> 以上で有効</string>
     <string name="platform_compat_dialog_text_no_apps" msgid="5715226015751055812">"アプリの互換性の変更は、デバッグ可能アプリでのみ行えます。デバッグ可能アプリをインストールしてから、もう一度お試しください。"</string>
     <string name="disabled_dependent_setting_summary" msgid="4508635725315852504">"別の設定に依存しています"</string>
     <string name="my_device_info_account_preference_title" msgid="9197139254007133175">"アカウント"</string>
@@ -5496,8 +5503,8 @@
     <string name="settings_panel_title" msgid="346363079938069215">"設定パネル"</string>
     <string name="enable_desktop_mode" msgid="5644818402534562302">"フリーフォーム ウィンドウを有効にする"</string>
     <string name="enable_desktop_experience_features" msgid="7389235241021706660">"デスクトップ エクスペリエンス機能を有効にする"</string>
-    <string name="enable_desktop_experience_features_summary_with_desktop" msgid="8586716390362684564">"デバイスとセカンダリ ディスプレイでデスクトップ ウィンドウを有効にします。"</string>
-    <string name="enable_desktop_experience_features_summary_without_desktop" msgid="7567963048658976895">"セカンダリ ディスプレイでデスクトップ ウィンドウを有効にします。"</string>
+    <string name="enable_desktop_experience_features_summary_with_desktop">デバイスとセカンダリ ディスプレイでデスクトップ ウィンドウを有効にします。</string>
+    <string name="enable_desktop_experience_features_summary_without_desktop">セカンダリ ディスプレイでデスクトップ ウィンドウを有効にします。</string>
     <string name="enable_desktop_mode_on_secondary_display" msgid="2609567824593768780">"2 つ目のディスプレイでフリーフォーム ウィンドウを有効にする"</string>
     <string name="enable_non_resizable_multi_window" msgid="6832903754625404477">"サイズ変更不可のアプリをマルチウィンドウで利用可能にする"</string>
     <string name="enable_non_resizable_multi_window_summary" msgid="3275763753261901999">"サイズ変更できないアプリをマルチウィンドウでも使用可能にします"</string>
@@ -5823,6 +5830,7 @@
     <string name="background_install_before" msgid="8608614957688912715">"{count,plural, =1{過去 # か月間にインストールされたアプリ}other{過去 # か月間にインストールされたアプリ}}"</string>
     <string name="background_install_after" msgid="7983488897570908149">"{count,plural, =1{# か月以上前にインストールされたアプリ}other{# か月以上前にインストールされたアプリ}}"</string>
     <string name="ai_assist_category" msgid="6115635022788919643">"画面へのアクセス"</string>
+    <string name="personal_context_title">パーソナル コンテキスト マネージャー</string>
     <string name="personal_context_switch_summary" msgid="1766362196303258988">"このアプリの画面コンテンツへのアクセスを許可して、プロアクティブなサポートを受けられるようにします"</string>
     <string name="aspect_ratio_title" msgid="2451826875939676101">"アスペクト比"</string>
     <string name="aspect_ratio_summary" msgid="4056406351663726494">"このアプリがお使いの <xliff:g id="DEVICE_NAME">%1$s</xliff:g> 用に設計されていない場合は、新しいアスペクト比で表示してみてください"</string>
@@ -5838,7 +5846,7 @@
     <string name="user_aspect_ratio_16_9" msgid="2286644872775170164">"16:9"</string>
     <string name="user_aspect_ratio_3_2" msgid="199262962518318932">"3:2"</string>
     <string name="user_aspect_ratio_4_3" msgid="5196232982878982220">"4:3"</string>
-    <string name="user_aspect_ratio_option_a11y" msgid="1235801996029095219">"<xliff:g id="NUMERATOR">%1$s</xliff:g> by <xliff:g id="DENOMINATOR">%2$s</xliff:g>"</string>
+    <string name="user_aspect_ratio_option_a11y"><xliff:g id="numerator">%1$s</xliff:g> 対 <xliff:g id="denominator">%2$s</xliff:g></string>
     <string name="app_aspect_ratio_footer" msgid="4029509301182067475">"アスペクト比を変更すると、アプリが再起動します。保存されていない変更は失われる可能性があります。アプリによっては特定のアスペクト比で最適化できない場合があります。"</string>
     <string name="app_info_experience_category" msgid="6283332744508784886">"エクスペリエンス"</string>
     <string name="virtual_gamepad_title" msgid="8888343036739485679">"仮想ゲームパッド"</string>

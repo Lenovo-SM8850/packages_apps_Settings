@@ -936,8 +936,8 @@
     <string name="builtin_display_settings_universal_cursor_description" msgid="4209129904885332824">"Перемещать указатель мыши между экранами"</string>
     <string name="external_display_use_title" msgid="8198257340836261386">"Использование внешнего экрана"</string>
     <string name="external_display_resolution_settings_title" msgid="2446784716488289268">"Разрешение экрана"</string>
-    <string name="external_display_resolution_refresh_rate_settings_title" msgid="4331709890849304277">"Разрешение и частота обновления"</string>
-    <string name="external_display_refresh_rate_title" msgid="6326813722241312213">"Частота обновления"</string>
+    <string name="external_display_resolution_refresh_rate_settings_title">Разрешение и частота обновления</string>
+    <string name="external_display_refresh_rate_title">Частота обновления</string>
     <string name="external_display_resolution_title" msgid="124681567143280861">"Разрешение"</string>
     <string name="external_display_connection_preference" msgid="3337612335495542718">"Поведение по умолчанию при подключении"</string>
     <string name="external_display_connection_preference_desktop" msgid="1132935527002697518">"Использовать как отдельный экран"</string>
@@ -999,8 +999,8 @@
     <string name="wifi_ask_disable" msgid="1663208096020309639">"Приложению \"<xliff:g id="REQUESTER">%s</xliff:g>\" требуется отключить Wi-Fi"</string>
     <string name="art_verifier_for_debuggable_title" msgid="1926445785190030479">"Проверять байт-код приложений, доступных для отладки"</string>
     <string name="art_verifier_for_debuggable_summary" msgid="4802875841862652879">"Разрешить ART проверять байт-код приложений, доступных для отладки"</string>
-    <string name="show_refresh_rate" msgid="5742688821872354973">"Показывать частоту обновления"</string>
-    <string name="show_refresh_rate_summary" msgid="3558118122374609663">"Показывать текущую частоту обновления экрана"</string>
+    <string name="show_refresh_rate">Показывать частоту обновления</string>
+    <string name="show_refresh_rate_summary">Показывать текущую частоту обновления экрана</string>
     <string name="show_hdr_sdr_ratio" msgid="4188007289024955585">"Показывать отношение HDR/SDR"</string>
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"Показывать текущее отношение HDR/SDR"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"NFC"</string>
@@ -1362,9 +1362,9 @@
     <string name="disable_game_default_frame_rate_title" msgid="3712908601744143753">"Высокая частота кадров в играх"</string>
     <string name="disable_game_default_frame_rate_summary" msgid="4436762704707434225">"Не ограничивать максимальную частоту кадров в играх на уровне <xliff:g id="FRAME_RATE">%1$d</xliff:g> Гц"</string>
     <string name="peak_refresh_rate_title" msgid="2056355754210341011">"Плавный экран"</string>
-    <string name="peak_refresh_rate_summary" msgid="3212309985294885790">"Автоматически увеличивать частоту обновления экрана до <xliff:g id="ID_1">%1$d</xliff:g> Гц для некоторых типов контента. При этом батарея будет разряжаться быстрее."</string>
-    <string name="force_high_refresh_rate_toggle" msgid="3325789621928312050">"Использовать пиковую частоту обновления"</string>
-    <string name="force_high_refresh_rate_desc" msgid="7794566420873814875">"Высокая частота обновления экрана улучшает ответ на касания и делает анимацию более плавной. При этом батарея разряжается быстрее."</string>
+    <string name="peak_refresh_rate_summary">Автоматически повышает частоту обновления экрана до <xliff:g name="refresh_rate" example="120">%1$d</xliff:g> Гц для некоторых типов контента. При этом батарея разряжается быстрее.</string>
+    <string name="force_high_refresh_rate_toggle">Использовать пиковую частоту обновления</string>
+    <string name="force_high_refresh_rate_desc">Максимальная частота обновления экрана улучшает отклик на касания и делает анимацию более плавной. Увеличивает расход заряда батареи.</string>
     <string name="adaptive_sleep_title" msgid="2987961991423539233">"Адаптивный спящий режим"</string>
     <string name="adaptive_sleep_title_no_permission" msgid="1719759921214237016">"Требуется доступ к камере"</string>
     <string name="adaptive_sleep_summary_no_permission" msgid="5822591289468803691">"Для работы функции \"Адаптивный спящий режим\" нужен доступ к камере. Нажмите, чтобы настроить разрешения для сервисов персонализации устройств."</string>
@@ -1738,9 +1738,9 @@
     <string name="reset_private_space_delete_title" msgid="2555885198282572990">"Удалить частное пространство"</string>
     <string name="main_clear_title" msgid="277664302144837723">"Удалить все данные (сброс настроек)"</string>
     <string name="main_clear_short_title" msgid="4752094765533020696">"Удалить все данные (сброс настроек)"</string>
-    <string name="main_clear_desc_also_erases_external" msgid="3687911419628956693"><li>"музыка;"</li>\n<li>"фото;"</li>\n<li>"другие данные."</li></string>
+    <string name="main_clear_desc_also_erases_external"><li>Музыка</li>\n<li>Фото</li>\n<li>Другие данные пользователя</li></string>
     <string name="main_clear_desc_also_erases_esim" msgid="4553469876411831729"><li>"eSIM"</li></string>
-    <string name="main_clear_desc_no_cancel_mobile_plan" msgid="369883568059127035">\n\n"Вы не потеряете доступ к услугам оператора связи."</string>
+    <string name="main_clear_desc_no_cancel_mobile_plan">\n\nВы не потеряете доступ к услугам оператора связи.</string>
     <string name="main_clear_final_desc" msgid="5800877928569039580">"Вся личная информация и скачанные приложения будут удалены. Это действие нельзя отменить."</string>
     <string name="main_clear_final_desc_esim" msgid="6592404057237813989">"Вся личная информация, в том числе данные eSIM-карт и скачанные приложения, будет удалена. Это действие нельзя отменить."</string>
     <string name="main_clear_confirm_title" msgid="6577071819657853713">"Удалить все данные?"</string>
@@ -2358,6 +2358,7 @@
     <string name="user_dict_settings_all_languages" msgid="8563387437755363526">"Для всех языков"</string>
     <string name="user_dict_settings_more_languages" msgid="5378870726809672319">"Другой язык"</string>
     <string name="testing" msgid="6294172343766732037">"Проверка"</string>
+    <string name="testing_sim_toolkit">SIM-меню</string>
     <string name="keyboard_settings_summary" msgid="5513613701144979051">"Приложения-клавиатуры и инструменты"</string>
     <string name="keyboard_settings_with_physical_keyboard_summary" msgid="449934856451727476">"Приложения-клавиатуры, инструменты и физические клавиатуры"</string>
     <string name="physical_keyboards_list_title" msgid="2062417895303139252">"Физические клавиатуры"</string>
@@ -3000,6 +3001,11 @@
     <string name="power_bluetooth" msgid="5085900180846238196">"Bluetooth"</string>
     <string name="power_cell" msgid="7793805106954398186">"Мобильная сеть"</string>
     <string name="power_phone" msgid="2768396619208561670">"Голосовые вызовы"</string>
+    <string name="power_audio">Аудио</string>
+    <string name="power_video">Видео</string>
+    <string name="power_sensors">Датчики</string>
+    <string name="power_memory">Память</string>
+    <string name="power_idle">Телефон в режиме ожидания</string>
     <string name="battery_screen_usage" msgid="90008745183187461">"Использование экрана: <xliff:g id="TIME">^1</xliff:g>"</string>
     <string name="battery_used_by" msgid="6457305178016189330">"<xliff:g id="PERCENT">%1$s</xliff:g> – <xliff:g id="APP">%2$s</xliff:g>"</string>
     <string name="battery_overall_usage" msgid="8940140259734182014">"<xliff:g id="PERCENT">%1$s</xliff:g> заряда батареи"</string>
@@ -3650,7 +3656,7 @@
     <string name="account_dashboard_title" msgid="8228773251948253914">"Пароли и аккаунты"</string>
     <string name="account_dashboard_default_summary" msgid="7976899924144356939">"Подсказки при входе и автозаполнение"</string>
     <string name="app_default_dashboard_title" msgid="4071015747629103216">"Приложения по умолчанию"</string>
-    <string name="cloned_apps_dashboard_title" msgid="5542076801222950921">"Клонирование приложений"</string>
+    <string name="cloned_apps_dashboard_title">Клонирование приложений</string>
     <string name="desc_cloned_apps_intro_text" msgid="1369621522882622476">"Создайте второй экземпляр приложения, чтобы одновременно использовать два аккаунта."</string>
     <string name="desc_cloneable_app_list_text" msgid="3354586725814708688">"Приложения, которые можно клонировать."</string>
     <string name="cloned_apps_summary" msgid="8805362440770795709">"Клонировано: <xliff:g id="CLONED_APPS_COUNT">%1$s</xliff:g>; доступно для клон-ия: <xliff:g id="ALLOWED_APPS_COUNT">%2$d</xliff:g>"</string>
@@ -3771,7 +3777,7 @@
     <string name="keywords_always_show_time_info" msgid="1066752498285497595">"информация на заблокированном экране, автоматическое включение экрана"</string>
     <string name="keywords_change_nfc_tag_apps_state" msgid="9032287964590554366">"NFC, метка, считыватель"</string>
     <string name="keywords_keyboard_vibration" msgid="5870649353180725920">"клавиатура, тактильная обратная связь, вибрация, ввод текста"</string>
-    <string name="keywords_external_display_settings" msgid="4717990369488386495">"внешний экран, подключенный экран, дополнительный экран, второй экран, встроенный экран, упорядочить экраны, дублирование, масштаб изображения, поворот, разрешение, частота обновления"</string>
+    <string name="keywords_external_display_settings">внешний экран, подключенный экран, дополнительный экран, второй экран, встроенный экран, упорядочить экраны, дублирование, масштаб изображения, поворот, разрешение, частота обновления</string>
     <string name="keywords_text_cursor_blink_rate" msgid="7682963763334011148">"каретка, текстовая каретка, текстовый курсор, курсор, мигание, интервал мигания, частота мигания, анимация, уменьшить анимацию, отключить анимацию"</string>
     <string name="sound_dashboard_summary" msgid="8254699132423665654">"Громкость и вибрация"</string>
     <string name="media_volume_option_title" msgid="5966569685119475630">"Музыка, видео, игры"</string>
@@ -4520,7 +4526,7 @@
     <string name="decline_remote_bugreport_action" msgid="1276509879613158895">"Отклонить"</string>
     <string name="usb_use_charging_only" msgid="1743303747327057947">"Без передачи данных"</string>
     <string name="usb_use_power_only" msgid="3408055485802114621">"Зарядка подключенного устройства"</string>
-    <string name="usb_use_file_transfers" msgid="483915710802018503">"Передача файлов"</string>
+    <string name="usb_use_file_transfers">Передача файлов</string>
     <string name="usb_use_photo_transfers" msgid="4641181628966036093">"Режим PTP"</string>
     <string name="usb_use_uvc_webcam" msgid="6595429508472038732">"Режим веб-камеры"</string>
     <string name="usb_transcode_files" msgid="2441954752105119109">"Конвертировать видео в формат AVC"</string>
@@ -4572,7 +4578,7 @@
     <string name="memory_usage" msgid="5594133403819880617">"Используемая память"</string>
     <string name="app_list_memory_use" msgid="3178720339027577869">"Приложения"</string>
     <string name="memory_details" msgid="6133226869214421347">"Подробности"</string>
-    <string name="memory_use_summary" msgid="3915964794146424142">"За последние 3 часа использовано <xliff:g id="SIZE">%1$s</xliff:g> памяти"</string>
+    <string name="memory_use_summary">В среднем за последние 3 часа использовано <xliff:g id="size" example="30MB">%1$s</xliff:g> памяти</string>
     <string name="no_memory_use_summary" msgid="6708111974923274436">"За последние 3 часа приложение не обращалось к памяти"</string>
     <string name="sort_avg_use" msgid="4416841047669186903">"Упорядочить по средн. объему исп. памяти"</string>
     <string name="sort_max_use" msgid="3370552820889448484">"Упорядочить по макс. объему исп. памяти"</string>
@@ -4896,7 +4902,7 @@
     <string name="managed_profile_settings_footer" msgid="996500759305118103">"Когда рабочие приложения отключены, вы не можете открывать их и получать от них уведомления."</string>
     <string name="automatic_storage_manager_settings" msgid="519158151463974656">"Управление хранилищем"</string>
     <string name="automatic_storage_manager_text" msgid="6900593059927987273">"Чтобы освободить место, менеджер хранилища удаляет с устройства фото и видео, для которых есть резервные копии."</string>
-    <string name="automatic_storage_manager_days_title" msgid="5077286114860539367">"Удалять фото и видео"</string>
+    <string name="automatic_storage_manager_days_title">Удалять фото и видео</string>
     <string name="automatic_storage_manager_preference_title" msgid="3483357910142595444">"Менеджер хранилища"</string>
     <string name="automatic_storage_manager_primary_switch_title" msgid="9131959126462101994">"Использовать менеджер хранилища"</string>
     <string name="gesture_preference_title" msgid="8291899281322647187">"Жесты"</string>
@@ -5200,6 +5206,7 @@
     <string name="platform_compat_dashboard_summary" msgid="4036546607938791337">"Изменение настроек совместимости приложений"</string>
     <string name="platform_compat_default_enabled_title" msgid="8973137337738388024">"Изменения, включенные по умолчанию"</string>
     <string name="platform_compat_default_disabled_title" msgid="3975847180953793602">"Изменения, отключенные по умолчанию"</string>
+    <string name="platform_compat_target_sdk_title">Включено для targetSdkVersion <xliff:g id="number" example="29">%d</xliff:g> и выше</string>
     <string name="platform_compat_dialog_text_no_apps" msgid="5715226015751055812">"Настраивать изменение параметров совместимости можно только для приложений, доступных для отладки. Установите такое приложение и повторите попытку."</string>
     <string name="disabled_dependent_setting_summary" msgid="4508635725315852504">"Эту настройку нельзя изменить, так как она зависит от других параметров."</string>
     <string name="my_device_info_account_preference_title" msgid="9197139254007133175">"Аккаунт"</string>
@@ -5496,8 +5503,8 @@
     <string name="settings_panel_title" msgid="346363079938069215">"Панель настроек"</string>
     <string name="enable_desktop_mode" msgid="5644818402534562302">"Разрешить окна произвольной формы"</string>
     <string name="enable_desktop_experience_features" msgid="7389235241021706660">"Включить интерфейсные функции для компьютеров"</string>
-    <string name="enable_desktop_experience_features_summary_with_desktop" msgid="8586716390362684564">"Включить многооконный режим на устройстве и дополнительных экранах"</string>
-    <string name="enable_desktop_experience_features_summary_without_desktop" msgid="7567963048658976895">"Включить многооконный режим на дополнительных экранах"</string>
+    <string name="enable_desktop_experience_features_summary_with_desktop">Включить многооконный режим на устройстве и дополнительных экранах</string>
+    <string name="enable_desktop_experience_features_summary_without_desktop">Включить многооконный режим на дополнительных экранах</string>
     <string name="enable_desktop_mode_on_secondary_display" msgid="2609567824593768780">"Разрешить окна произвольной формы на доп. экране"</string>
     <string name="enable_non_resizable_multi_window" msgid="6832903754625404477">"Включить неизменяемый масштаб в многооконном режиме"</string>
     <string name="enable_non_resizable_multi_window_summary" msgid="3275763753261901999">"Открывать приложения с неизменяемым масштабом в многооконном режиме"</string>
@@ -5825,6 +5832,7 @@
     <string name="background_install_before" msgid="8608614957688912715">"{count,plural, =1{Приложения, установленные в течение # последнего месяца}one{Приложения, установленные в течение # последнего месяца}few{Приложения, установленные в течение # последних месяцев}many{Приложения, установленные в течение # последних месяцев}other{Приложения, установленные в течение # последнего месяца}}"</string>
     <string name="background_install_after" msgid="7983488897570908149">"{count,plural, =1{Приложения, установленные более # месяца назад}one{Приложения, установленные более # месяца назад}few{Приложения, установленные более # месяцев назад}many{Приложения, установленные более # месяцев назад}other{Приложения, установленные более # месяца назад}}"</string>
     <string name="ai_assist_category" msgid="6115635022788919643">"Доступ к экрану"</string>
+    <string name="personal_context_title">Менеджер личного контекста</string>
     <string name="personal_context_switch_summary" msgid="1766362196303258988">"Разрешить доступ к содержимому экрана этого приложения, чтобы автоматически получать помощь"</string>
     <string name="aspect_ratio_title" msgid="2451826875939676101">"Соотношение сторон"</string>
     <string name="aspect_ratio_summary" msgid="4056406351663726494">"Если приложение неправильно отображается на устройстве <xliff:g id="DEVICE_NAME">%1$s</xliff:g>, попробуйте другое соотношение сторон."</string>
@@ -5840,7 +5848,7 @@
     <string name="user_aspect_ratio_16_9" msgid="2286644872775170164">"16:9"</string>
     <string name="user_aspect_ratio_3_2" msgid="199262962518318932">"3:2"</string>
     <string name="user_aspect_ratio_4_3" msgid="5196232982878982220">"4:3"</string>
-    <string name="user_aspect_ratio_option_a11y" msgid="1235801996029095219">"<xliff:g id="NUMERATOR">%1$s</xliff:g> на <xliff:g id="DENOMINATOR">%2$s</xliff:g>"</string>
+    <string name="user_aspect_ratio_option_a11y"><xliff:g id="numerator">%1$s</xliff:g> на <xliff:g id="denominator">%2$s</xliff:g></string>
     <string name="app_aspect_ratio_footer" msgid="4029509301182067475">"Когда вы обновите соотношение сторон, приложение перезапустится. Несохраненные изменения могут быть потеряны. Некоторые приложения оптимизированы не для всех соотношений сторон."</string>
     <string name="app_info_experience_category" msgid="6283332744508784886">"Удобство использования"</string>
     <string name="virtual_gamepad_title" msgid="8888343036739485679">"Виртуальный геймпад"</string>
