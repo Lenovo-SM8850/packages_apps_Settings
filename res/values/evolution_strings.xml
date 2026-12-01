@@ -411,6 +411,15 @@
     <!-- Title for the Bluetooth device details switch that turns Device ID compatibility on for a paired device. [CHAR LIMIT=40] -->
     <string name="device_id_override_title">Device ID compatibility</string>
 
+    <!-- AirPods control apps -->
+    <string name="airpods_control_apps_title">AirPods control apps</string>
+    <string name="airpods_control_apps_summary">Use an open-source app for more features</string>
+    <string name="airpods_control_apps_message">Starting with Android 17, apps can access AirPods controls without root, so most built-in controls have been removed. You can use one of these open-source apps instead.</string>
+    <!-- Content description of a link button. %1$s is the app name, %2$s is "Google Play" or "GitHub" -->
+    <string name="airpods_control_apps_open">Open <xliff:g id="app" example="LibrePods">%1$s</xliff:g> on <xliff:g id="store" example="GitHub">%2$s</xliff:g></string>
+    <string name="airpods_control_apps_google_play" translatable="false">Google Play</string>
+    <string name="airpods_control_apps_github" translatable="false">GitHub</string>
+
     <!-- Clipboard auto clear -->
     <string name="clipboard_auto_clear_timeout_title">Clipboard auto clear timeout</string>
     <string name="clipboard_auto_clear_title">Clipboard auto clear</string>

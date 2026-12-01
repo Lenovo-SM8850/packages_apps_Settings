@@ -346,6 +346,8 @@ public class BluetoothDeviceDetailsFragment extends BluetoothDetailsConfigurable
                             context, this, cachedDevice, lifecycle));
             controllers.add(new BluetoothDetailsButtonsController(context, this, cachedDevice,
                     lifecycle));
+            controllers.add(new BluetoothDetailsAirPodsAppsController(context, this, cachedDevice,
+                    lifecycle));
             controllers.add(
                     new BluetoothDetailsAudioSharingController(
                             context, this, localBluetoothManager, cachedDevice, lifecycle));
