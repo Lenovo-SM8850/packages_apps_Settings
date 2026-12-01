@@ -936,8 +936,8 @@
     <string name="builtin_display_settings_universal_cursor_description" msgid="4209129904885332824">"在不同显示屏之间移动鼠标指针"</string>
     <string name="external_display_use_title" msgid="8198257340836261386">"使用外接显示屏"</string>
     <string name="external_display_resolution_settings_title" msgid="2446784716488289268">"显示分辨率"</string>
-    <string name="external_display_resolution_refresh_rate_settings_title" msgid="4331709890849304277">"分辨率和刷新率"</string>
-    <string name="external_display_refresh_rate_title" msgid="6326813722241312213">"刷新率"</string>
+    <string name="external_display_resolution_refresh_rate_settings_title">分辨率和刷新率</string>
+    <string name="external_display_refresh_rate_title">刷新率</string>
     <string name="external_display_resolution_title" msgid="124681567143280861">"分辨率"</string>
     <string name="external_display_connection_preference" msgid="3337612335495542718">"默认连接行为"</string>
     <string name="external_display_connection_preference_desktop" msgid="1132935527002697518">"用作单独的显示屏"</string>
@@ -999,8 +999,8 @@
     <string name="wifi_ask_disable" msgid="1663208096020309639">"<xliff:g id="REQUESTER">%s</xliff:g>请求关闭 WLAN"</string>
     <string name="art_verifier_for_debuggable_title" msgid="1926445785190030479">"验证可调试的应用的字节码"</string>
     <string name="art_verifier_for_debuggable_summary" msgid="4802875841862652879">"允许 ART 验证可调试的应用的字节码"</string>
-    <string name="show_refresh_rate" msgid="5742688821872354973">"显示刷新频率"</string>
-    <string name="show_refresh_rate_summary" msgid="3558118122374609663">"显示当前的显示屏刷新频率"</string>
+    <string name="show_refresh_rate">显示刷新率</string>
+    <string name="show_refresh_rate_summary">显示当前屏幕刷新率</string>
     <string name="show_hdr_sdr_ratio" msgid="4188007289024955585">"显示 HDR/SDR 比率"</string>
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"显示当前的 HDR/SDR 比率"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"NFC"</string>
@@ -1362,9 +1362,9 @@
     <string name="disable_game_default_frame_rate_title" msgid="3712908601744143753">"停用游戏的默认帧速率"</string>
     <string name="disable_game_default_frame_rate_summary" msgid="4436762704707434225">"停用游戏的帧速率上限 (<xliff:g id="FRAME_RATE">%1$d</xliff:g> Hz)。"</string>
     <string name="peak_refresh_rate_title" msgid="2056355754210341011">"流畅画面"</string>
-    <string name="peak_refresh_rate_summary" msgid="3212309985294885790">"自动调高某些内容的刷新率，最高可调至 <xliff:g id="ID_1">%1$d</xliff:g> Hz。启用此设置会增加耗电量。"</string>
-    <string name="force_high_refresh_rate_toggle" msgid="3325789621928312050">"强制使用峰值刷新频率"</string>
-    <string name="force_high_refresh_rate_desc" msgid="7794566420873814875">"使用最高刷新频率可提升按触操作响应和动画质量，但会增加耗电量。"</string>
+    <string name="peak_refresh_rate_summary">自动为部分内容调高刷新率，最高可达 <xliff:g name="refresh_rate" example="120">%1$d</xliff:g> Hz。开启后会增加耗电量。</string>
+    <string name="force_high_refresh_rate_toggle">强制使用峰值刷新率</string>
+    <string name="force_high_refresh_rate_desc">使用最高刷新率可提升触控响应速度和动画流畅度，但会增加耗电量。</string>
     <string name="adaptive_sleep_title" msgid="2987961991423539233">"屏幕感知"</string>
     <string name="adaptive_sleep_title_no_permission" msgid="1719759921214237016">"需要相机权限"</string>
     <string name="adaptive_sleep_summary_no_permission" msgid="5822591289468803691">"屏幕感知功能需要获得相机权限。点按即可管理“设备个性化服务”的权限"</string>
@@ -1738,9 +1738,9 @@
     <string name="reset_private_space_delete_title" msgid="2555885198282572990">"删除私密空间"</string>
     <string name="main_clear_title" msgid="277664302144837723">"清除所有数据（恢复出厂设置）"</string>
     <string name="main_clear_short_title" msgid="4752094765533020696">"清除所有数据（恢复出厂设置）"</string>
-    <string name="main_clear_desc_also_erases_external" msgid="3687911419628956693"><li>"音乐"</li>\n<li>"照片"</li>\n<li>"其他用户数据"</li></string>
+    <string name="main_clear_desc_also_erases_external"><li>"音乐"</li>\n<li>"照片"</li>\n<li>"其他用户数据"</li></string>
     <string name="main_clear_desc_also_erases_esim" msgid="4553469876411831729"><li>"eSIM 卡"</li></string>
-    <string name="main_clear_desc_no_cancel_mobile_plan" msgid="369883568059127035">\n\n"这样并不会取消您的移动服务套餐。"</string>
+    <string name="main_clear_desc_no_cancel_mobile_plan">\n\n"此操作不会取消你的移动服务套餐。"</string>
     <string name="main_clear_final_desc" msgid="5800877928569039580">"此操作将删除您所有的个人信息和已下载的应用，且无法撤销。"</string>
     <string name="main_clear_final_desc_esim" msgid="6592404057237813989">"您的所有个人信息（包括已下载的应用和 eSIM 卡）都将删除。此操作一经执行便无法撤消。"</string>
     <string name="main_clear_confirm_title" msgid="6577071819657853713">"要清除所有数据吗？"</string>
@@ -2358,6 +2358,7 @@
     <string name="user_dict_settings_all_languages" msgid="8563387437755363526">"所有语言"</string>
     <string name="user_dict_settings_more_languages" msgid="5378870726809672319">"更多语言..."</string>
     <string name="testing" msgid="6294172343766732037">"测试"</string>
+    <string name="testing_sim_toolkit">SIM 卡工具包</string>
     <string name="keyboard_settings_summary" msgid="5513613701144979051">"键盘应用、工具"</string>
     <string name="keyboard_settings_with_physical_keyboard_summary" msgid="449934856451727476">"键盘应用、实体键盘、工具"</string>
     <string name="physical_keyboards_list_title" msgid="2062417895303139252">"实体键盘"</string>
@@ -3000,6 +3001,11 @@
     <string name="power_bluetooth" msgid="5085900180846238196">"蓝牙"</string>
     <string name="power_cell" msgid="7793805106954398186">"移动网络"</string>
     <string name="power_phone" msgid="2768396619208561670">"语音通话"</string>
+    <string name="power_audio">音频</string>
+    <string name="power_video">视频</string>
+    <string name="power_sensors">传感器</string>
+    <string name="power_memory">内存</string>
+    <string name="power_idle">手机闲置</string>
     <string name="battery_screen_usage" msgid="90008745183187461">"屏幕使用时间：<xliff:g id="TIME">^1</xliff:g>"</string>
     <string name="battery_used_by" msgid="6457305178016189330">"<xliff:g id="APP">%2$s</xliff:g>用电量占 <xliff:g id="PERCENT">%1$s</xliff:g>"</string>
     <string name="battery_overall_usage" msgid="8940140259734182014">"整体用电量的 <xliff:g id="PERCENT">%1$s</xliff:g>"</string>
@@ -3650,7 +3656,7 @@
     <string name="account_dashboard_title" msgid="8228773251948253914">"密码和账号"</string>
     <string name="account_dashboard_default_summary" msgid="7976899924144356939">"登录和自动填充建议"</string>
     <string name="app_default_dashboard_title" msgid="4071015747629103216">"默认应用"</string>
-    <string name="cloned_apps_dashboard_title" msgid="5542076801222950921">"克隆应用"</string>
+    <string name="cloned_apps_dashboard_title">克隆应用</string>
     <string name="desc_cloned_apps_intro_text" msgid="1369621522882622476">"创建应用的第二个实例，这样您就可以同时使用两个账号。"</string>
     <string name="desc_cloneable_app_list_text" msgid="3354586725814708688">"可以克隆的应用。"</string>
     <string name="cloned_apps_summary" msgid="8805362440770795709">"<xliff:g id="CLONED_APPS_COUNT">%1$s</xliff:g> 个已克隆，<xliff:g id="ALLOWED_APPS_COUNT">%2$d</xliff:g> 个可以克隆"</string>
@@ -3771,7 +3777,7 @@
     <string name="keywords_always_show_time_info" msgid="1066752498285497595">"氛围屏保始终保持开启状态, AOD, always on ambient display, AOD"</string>
     <string name="keywords_change_nfc_tag_apps_state" msgid="9032287964590554366">"NFC, 标签, tag, 读取器, reader"</string>
     <string name="keywords_keyboard_vibration" msgid="5870649353180725920">"键盘, 触感反馈, 振动, 输入, keyboard, haptics, vibrate, typing"</string>
-    <string name="keywords_external_display_settings" msgid="4717990369488386495">"外接显示器, 已连接的显示器, 扩展显示器, 第二个显示器, 内置显示器, 排列显示器, 镜像, 显示器大小, 旋转, 分辨率, 刷新率, 外接显示屏, 已连接的显示屏, 扩展显示屏, 第二个显示屏, 内置显示屏, 排列显示屏 显示屏大小, external display, connected display, extended display, second display, built-in display, arrange displays, mirror, display size, rotation, resolution, refresh rate"</string>
+    <string name="keywords_external_display_settings">外接显示器, 已连接的显示器, 扩展显示器, 第二个显示器, 内置显示器, 排列显示器, 镜像, 显示器大小, 旋转, 分辨率, 刷新率, 外接显示屏, 已连接的显示屏, 扩展显示屏, 第二个显示屏, 内置显示屏, 排列显示屏, 显示屏大小, external display, connected display, extended display, second display, built-in display, arrange displays, mirror, display size, rotation, resolution, refresh rate</string>
     <string name="keywords_text_cursor_blink_rate" msgid="7682963763334011148">"插入点, 文本插入点, 文本光标, 光标, 闪烁, 闪烁间隔, 闪烁速率, 动画, 减少动画, 移除动画"</string>
     <string name="sound_dashboard_summary" msgid="8254699132423665654">"音量和振动"</string>
     <string name="media_volume_option_title" msgid="5966569685119475630">"媒体音量"</string>
@@ -4520,7 +4526,7 @@
     <string name="decline_remote_bugreport_action" msgid="1276509879613158895">"拒绝"</string>
     <string name="usb_use_charging_only" msgid="1743303747327057947">"不用于数据传输"</string>
     <string name="usb_use_power_only" msgid="3408055485802114621">"为连接的设备充电"</string>
-    <string name="usb_use_file_transfers" msgid="483915710802018503">"文件传输"</string>
+    <string name="usb_use_file_transfers">文件传输</string>
     <string name="usb_use_photo_transfers" msgid="4641181628966036093">"PTP"</string>
     <string name="usb_use_uvc_webcam" msgid="6595429508472038732">"摄像头"</string>
     <string name="usb_transcode_files" msgid="2441954752105119109">"将视频转换成 AVC 格式"</string>
@@ -4572,7 +4578,7 @@
     <string name="memory_usage" msgid="5594133403819880617">"内存使用量"</string>
     <string name="app_list_memory_use" msgid="3178720339027577869">"应用的内存使用量"</string>
     <string name="memory_details" msgid="6133226869214421347">"详细信息"</string>
-    <string name="memory_use_summary" msgid="3915964794146424142">"过去 3 小时内平均使用了 <xliff:g id="SIZE">%1$s</xliff:g> 内存"</string>
+    <string name="memory_use_summary">过去 3 小时内平均使用了 <xliff:g id="size" example="30MB">%1$s</xliff:g> 内存</string>
     <string name="no_memory_use_summary" msgid="6708111974923274436">"过去 3 小时内未使用任何内存"</string>
     <string name="sort_avg_use" msgid="4416841047669186903">"按平均使用量排序"</string>
     <string name="sort_max_use" msgid="3370552820889448484">"按最高使用量排序"</string>
@@ -4896,7 +4902,7 @@
     <string name="managed_profile_settings_footer" msgid="996500759305118103">"工作应用处于关闭状态时将暂停运行，且无法被访问或向您发送通知"</string>
     <string name="automatic_storage_manager_settings" msgid="519158151463974656">"管理存储空间"</string>
     <string name="automatic_storage_manager_text" msgid="6900593059927987273">"存储空间管理器会从您的设备中移除已备份的照片和视频，从而释放存储空间。"</string>
-    <string name="automatic_storage_manager_days_title" msgid="5077286114860539367">"移除照片和视频"</string>
+    <string name="automatic_storage_manager_days_title">移除照片和视频</string>
     <string name="automatic_storage_manager_preference_title" msgid="3483357910142595444">"存储空间管理器"</string>
     <string name="automatic_storage_manager_primary_switch_title" msgid="9131959126462101994">"使用存储空间管理器"</string>
     <string name="gesture_preference_title" msgid="8291899281322647187">"手势"</string>
@@ -5200,6 +5206,7 @@
     <string name="platform_compat_dashboard_summary" msgid="4036546607938791337">"在不同的应用兼容性设置之间切换"</string>
     <string name="platform_compat_default_enabled_title" msgid="8973137337738388024">"默认启用的应用兼容性变更"</string>
     <string name="platform_compat_default_disabled_title" msgid="3975847180953793602">"默认停用的应用兼容性变更"</string>
+    <string name="platform_compat_target_sdk_title">targetSdkVersion 为 <xliff:g id="number" example="29">%d</xliff:g> 及以上时启用</string>
     <string name="platform_compat_dialog_text_no_apps" msgid="5715226015751055812">"只能修改可调试应用的应用兼容性变更。请安装可调试的应用，然后重试。"</string>
     <string name="disabled_dependent_setting_summary" msgid="4508635725315852504">"必须一并更改其他设置"</string>
     <string name="my_device_info_account_preference_title" msgid="9197139254007133175">"账号"</string>
@@ -5496,8 +5503,8 @@
     <string name="settings_panel_title" msgid="346363079938069215">"设置面板"</string>
     <string name="enable_desktop_mode" msgid="5644818402534562302">"启用可自由调整的窗口"</string>
     <string name="enable_desktop_experience_features" msgid="7389235241021706660">"启用桌面版体验功能"</string>
-    <string name="enable_desktop_experience_features_summary_with_desktop" msgid="8586716390362684564">"在设备和辅助显示屏上启用窗口化模式。"</string>
-    <string name="enable_desktop_experience_features_summary_without_desktop" msgid="7567963048658976895">"在辅助显示屏上启用窗口化模式。"</string>
+    <string name="enable_desktop_experience_features_summary_with_desktop">在设备和辅助显示屏上启用窗口化模式。</string>
+    <string name="enable_desktop_experience_features_summary_without_desktop">在辅助显示屏上启用窗口化模式。</string>
     <string name="enable_desktop_mode_on_secondary_display" msgid="2609567824593768780">"在辅助显示屏上启用可自由调整的窗口"</string>
     <string name="enable_non_resizable_multi_window" msgid="6832903754625404477">"允许以多窗口模式显示不可调整大小的应用"</string>
     <string name="enable_non_resizable_multi_window_summary" msgid="3275763753261901999">"允许通过多窗口模式显示不可调整大小的应用"</string>
@@ -5823,6 +5830,7 @@
     <string name="background_install_before" msgid="8608614957688912715">"{count,plural, =1{过去 # 个月内安装的应用}other{过去 # 个月内安装的应用}}"</string>
     <string name="background_install_after" msgid="7983488897570908149">"{count,plural, =1{# 个多月前安装的应用}other{# 个多月前安装的应用}}"</string>
     <string name="ai_assist_category" msgid="6115635022788919643">"屏幕访问权限"</string>
+    <string name="personal_context_title">个人情境管理器</string>
     <string name="personal_context_switch_summary" msgid="1766362196303258988">"允许访问此应用的屏幕内容，以便获得主动帮助"</string>
     <string name="aspect_ratio_title" msgid="2451826875939676101">"宽高比"</string>
     <string name="aspect_ratio_summary" msgid="4056406351663726494">"如果此应用的设计不适配您的<xliff:g id="DEVICE_NAME">%1$s</xliff:g>，请试试在其他宽高比下查看此应用"</string>
@@ -5838,7 +5846,7 @@
     <string name="user_aspect_ratio_16_9" msgid="2286644872775170164">"16:9"</string>
     <string name="user_aspect_ratio_3_2" msgid="199262962518318932">"3:2"</string>
     <string name="user_aspect_ratio_4_3" msgid="5196232982878982220">"4:3"</string>
-    <string name="user_aspect_ratio_option_a11y" msgid="1235801996029095219">"<xliff:g id="NUMERATOR">%1$s</xliff:g> 比 <xliff:g id="DENOMINATOR">%2$s</xliff:g>"</string>
+    <string name="user_aspect_ratio_option_a11y"><xliff:g id="numerator">%1$s</xliff:g> 比 <xliff:g id="denominator">%2$s</xliff:g></string>
     <string name="app_aspect_ratio_footer" msgid="4029509301182067475">"更改宽高比后，应用将重启。未保存的更改可能会丢失。某些应用可能没有针对特定宽高比进行优化。"</string>
     <string name="app_info_experience_category" msgid="6283332744508784886">"体验"</string>
     <string name="virtual_gamepad_title" msgid="8888343036739485679">"虚拟游戏手柄"</string>

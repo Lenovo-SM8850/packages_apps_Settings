@@ -936,8 +936,8 @@
     <string name="builtin_display_settings_universal_cursor_description" msgid="4209129904885332824">"在螢幕間移動滑鼠"</string>
     <string name="external_display_use_title" msgid="8198257340836261386">"使用外接螢幕"</string>
     <string name="external_display_resolution_settings_title" msgid="2446784716488289268">"螢幕解析度"</string>
-    <string name="external_display_resolution_refresh_rate_settings_title" msgid="4331709890849304277">"解析度和刷新率"</string>
-    <string name="external_display_refresh_rate_title" msgid="6326813722241312213">"刷新率"</string>
+    <string name="external_display_resolution_refresh_rate_settings_title">解析度和更新率</string>
+    <string name="external_display_refresh_rate_title">更新率</string>
     <string name="external_display_resolution_title" msgid="124681567143280861">"解析度"</string>
     <string name="external_display_connection_preference" msgid="3337612335495542718">"預設連線行為"</string>
     <string name="external_display_connection_preference_desktop" msgid="1132935527002697518">"做為獨立螢幕使用"</string>
@@ -999,8 +999,8 @@
     <string name="wifi_ask_disable" msgid="1663208096020309639">"「<xliff:g id="REQUESTER">%s</xliff:g>」要求關閉 Wi-Fi"</string>
     <string name="art_verifier_for_debuggable_title" msgid="1926445785190030479">"驗證可偵錯應用程式的位元碼"</string>
     <string name="art_verifier_for_debuggable_summary" msgid="4802875841862652879">"允許 ART 驗證可偵錯應用程式的位元碼"</string>
-    <string name="show_refresh_rate" msgid="5742688821872354973">"顯示刷新率"</string>
-    <string name="show_refresh_rate_summary" msgid="3558118122374609663">"顯示目前的螢幕刷新率"</string>
+    <string name="show_refresh_rate">顯示更新率</string>
+    <string name="show_refresh_rate_summary">顯示目前的螢幕更新率</string>
     <string name="show_hdr_sdr_ratio" msgid="4188007289024955585">"顯示 HDR/SDR 比率"</string>
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"顯示目前的 HDR/SDR 比率"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"NFC"</string>
@@ -1362,9 +1362,9 @@
     <string name="disable_game_default_frame_rate_title" msgid="3712908601744143753">"停用遊戲預設畫面更新率"</string>
     <string name="disable_game_default_frame_rate_summary" msgid="4436762704707434225">"停用遊戲的畫面更新率上限 (<xliff:g id="FRAME_RATE">%1$d</xliff:g> Hz)。"</string>
     <string name="peak_refresh_rate_title" msgid="2056355754210341011">"流暢顯示"</string>
-    <string name="peak_refresh_rate_summary" msgid="3212309985294885790">"自動將某些內容的刷新率調高到 <xliff:g id="ID_1">%1$d</xliff:g> H，開啟後會增加電池用量"</string>
-    <string name="force_high_refresh_rate_toggle" msgid="3325789621928312050">"強制使用最高刷新率"</string>
-    <string name="force_high_refresh_rate_desc" msgid="7794566420873814875">"最高刷新率可加快觸控反應時間並提升動畫品質，但會增加電池用量。"</string>
+    <string name="peak_refresh_rate_summary">自動將部分內容的更新率調高至 <xliff:g name="refresh_rate" example="120">%1$d</xliff:g> Hz。開啟後會增加電池用量。</string>
+    <string name="force_high_refresh_rate_toggle">強制使用最高更新率</string>
+    <string name="force_high_refresh_rate_desc">以最高更新率提升觸控反應速度與動畫流暢度，但會增加電池用量。</string>
     <string name="adaptive_sleep_title" msgid="2987961991423539233">"螢幕感知"</string>
     <string name="adaptive_sleep_title_no_permission" msgid="1719759921214237016">"需要相機存取權"</string>
     <string name="adaptive_sleep_summary_no_permission" msgid="5822591289468803691">"螢幕感知功能必須存取相機。輕觸即可管理「裝置個人化服務」權限"</string>
@@ -1738,9 +1738,9 @@
     <string name="reset_private_space_delete_title" msgid="2555885198282572990">"刪除私人空間"</string>
     <string name="main_clear_title" msgid="277664302144837723">"清除所有資料 (恢復原廠設定)"</string>
     <string name="main_clear_short_title" msgid="4752094765533020696">"清除所有資料 (恢復原廠設定)"</string>
-    <string name="main_clear_desc_also_erases_external" msgid="3687911419628956693"><li>"音樂"</li>\n<li>"相片"</li>\n<li>"其他使用者資料"</li></string>
+    <string name="main_clear_desc_also_erases_external"><li>"音樂"</li>\n<li>"相片"</li>\n<li>"其他使用者資料"</li></string>
     <string name="main_clear_desc_also_erases_esim" msgid="4553469876411831729"><li>"eSIM"</li></string>
-    <string name="main_clear_desc_no_cancel_mobile_plan" msgid="369883568059127035">\n\n"你目前的電信資費方案並不會因此受到任何影響。"</string>
+    <string name="main_clear_desc_no_cancel_mobile_plan">\n\n"你目前的電信資費方案並不會因此受到任何影響。"</string>
     <string name="main_clear_final_desc" msgid="5800877928569039580">"系統將刪除你的所有個人資訊和下載的應用程式。請注意，這項操作無法復原。"</string>
     <string name="main_clear_final_desc_esim" msgid="6592404057237813989">"系統將刪除你的所有個人資訊，包括已下載的應用程式和 eSIM。這項操作無法取消。"</string>
     <string name="main_clear_confirm_title" msgid="6577071819657853713">"要清除所有資料嗎？"</string>
@@ -2358,6 +2358,7 @@
     <string name="user_dict_settings_all_languages" msgid="8563387437755363526">"所有語言"</string>
     <string name="user_dict_settings_more_languages" msgid="5378870726809672319">"更多語言…"</string>
     <string name="testing" msgid="6294172343766732037">"測試中"</string>
+    <string name="testing_sim_toolkit">SIM 卡工具組</string>
     <string name="keyboard_settings_summary" msgid="5513613701144979051">"鍵盤應用程式、工具"</string>
     <string name="keyboard_settings_with_physical_keyboard_summary" msgid="449934856451727476">"鍵盤應用程式、實體鍵盤、工具"</string>
     <string name="physical_keyboards_list_title" msgid="2062417895303139252">"實體鍵盤"</string>
@@ -3000,6 +3001,11 @@
     <string name="power_bluetooth" msgid="5085900180846238196">"藍牙"</string>
     <string name="power_cell" msgid="7793805106954398186">"行動網路"</string>
     <string name="power_phone" msgid="2768396619208561670">"語音通話"</string>
+    <string name="power_audio">音訊</string>
+    <string name="power_video">影片</string>
+    <string name="power_sensors">感應器</string>
+    <string name="power_memory">記憶體</string>
+    <string name="power_idle">手機閒置</string>
     <string name="battery_screen_usage" msgid="90008745183187461">"螢幕使用時間：<xliff:g id="TIME">^1</xliff:g>"</string>
     <string name="battery_used_by" msgid="6457305178016189330">"<xliff:g id="APP">%2$s</xliff:g>用量佔 <xliff:g id="PERCENT">%1$s</xliff:g>"</string>
     <string name="battery_overall_usage" msgid="8940140259734182014">"整體電量的 <xliff:g id="PERCENT">%1$s</xliff:g>"</string>
@@ -3650,7 +3656,7 @@
     <string name="account_dashboard_title" msgid="8228773251948253914">"密碼與帳戶"</string>
     <string name="account_dashboard_default_summary" msgid="7976899924144356939">"登入和自動填入的建議"</string>
     <string name="app_default_dashboard_title" msgid="4071015747629103216">"預設應用程式"</string>
-    <string name="cloned_apps_dashboard_title" msgid="5542076801222950921">"副本應用程式"</string>
+    <string name="cloned_apps_dashboard_title">應用程式分身</string>
     <string name="desc_cloned_apps_intro_text" msgid="1369621522882622476">"你可以建立應用程式的第二個執行個體，這樣就可以同時使用兩個帳戶。"</string>
     <string name="desc_cloneable_app_list_text" msgid="3354586725814708688">"可複製的應用程式。"</string>
     <string name="cloned_apps_summary" msgid="8805362440770795709">"已複製 <xliff:g id="CLONED_APPS_COUNT">%1$s</xliff:g> 個 (共可複製 <xliff:g id="ALLOWED_APPS_COUNT">%2$d</xliff:g> 個)"</string>
@@ -3771,7 +3777,7 @@
     <string name="keywords_always_show_time_info" msgid="1066752498285497595">"一律開啟微光螢幕, 螢幕長亮模式"</string>
     <string name="keywords_change_nfc_tag_apps_state" msgid="9032287964590554366">"nfc, 標記, 感應器"</string>
     <string name="keywords_keyboard_vibration" msgid="5870649353180725920">"鍵盤、觸覺回饋、震動、輸入"</string>
-    <string name="keywords_external_display_settings" msgid="4717990369488386495">"外接螢幕, 已連接的螢幕, 延伸螢幕, 第二個螢幕, 內建螢幕, 排列螢幕, 鏡像, 顯示大小, 旋轉, 解析度, 刷新率"</string>
+    <string name="keywords_external_display_settings">外接螢幕, 已連接的螢幕, 延伸螢幕, 第二個螢幕, 內建螢幕, 排列螢幕, 鏡像, 顯示大小, 旋轉, 解析度, 更新率</string>
     <string name="keywords_text_cursor_blink_rate" msgid="7682963763334011148">"插入點, 文字插入點, 文字游標, 游標, 閃爍, 閃爍間隔, 閃爍頻率, 動畫, 減少動畫, 移除動畫"</string>
     <string name="sound_dashboard_summary" msgid="8254699132423665654">"音量和震動"</string>
     <string name="media_volume_option_title" msgid="5966569685119475630">"媒體音量"</string>
@@ -4520,7 +4526,7 @@
     <string name="decline_remote_bugreport_action" msgid="1276509879613158895">"拒絕"</string>
     <string name="usb_use_charging_only" msgid="1743303747327057947">"不進行資料轉移"</string>
     <string name="usb_use_power_only" msgid="3408055485802114621">"為連接的裝置充電"</string>
-    <string name="usb_use_file_transfers" msgid="483915710802018503">"檔案傳輸"</string>
+    <string name="usb_use_file_transfers">檔案傳輸</string>
     <string name="usb_use_photo_transfers" msgid="4641181628966036093">"PTP"</string>
     <string name="usb_use_uvc_webcam" msgid="6595429508472038732">"網路攝影機"</string>
     <string name="usb_transcode_files" msgid="2441954752105119109">"將影片轉換成 AVC 格式"</string>
@@ -4572,7 +4578,7 @@
     <string name="memory_usage" msgid="5594133403819880617">"記憶體用量"</string>
     <string name="app_list_memory_use" msgid="3178720339027577869">"應用程式記憶體用量"</string>
     <string name="memory_details" msgid="6133226869214421347">"詳細資料"</string>
-    <string name="memory_use_summary" msgid="3915964794146424142">"過去 3 小時平均記憶體用量為 <xliff:g id="SIZE">%1$s</xliff:g>"</string>
+    <string name="memory_use_summary">過去 3 小時的平均記憶體用量為 <xliff:g id="size" example="30MB">%1$s</xliff:g></string>
     <string name="no_memory_use_summary" msgid="6708111974923274436">"過去 3 小時未使用任何記憶體"</string>
     <string name="sort_avg_use" msgid="4416841047669186903">"依平均用量排序"</string>
     <string name="sort_max_use" msgid="3370552820889448484">"依最高用量排序"</string>
@@ -4896,7 +4902,7 @@
     <string name="managed_profile_settings_footer" msgid="996500759305118103">"工作應用程式關閉時，將暫停運作且不能開啟，也無法向你傳送通知"</string>
     <string name="automatic_storage_manager_settings" msgid="519158151463974656">"管理儲存空間"</string>
     <string name="automatic_storage_manager_text" msgid="6900593059927987273">"儲存空間管理工具會將已備份的相片和影片從裝置中移除，藉此釋出儲存空間。"</string>
-    <string name="automatic_storage_manager_days_title" msgid="5077286114860539367">"移除相片和影片"</string>
+    <string name="automatic_storage_manager_days_title">移除相片和影片</string>
     <string name="automatic_storage_manager_preference_title" msgid="3483357910142595444">"儲存空間管理工具"</string>
     <string name="automatic_storage_manager_primary_switch_title" msgid="9131959126462101994">"使用儲存空間管理工具"</string>
     <string name="gesture_preference_title" msgid="8291899281322647187">"手勢"</string>
@@ -5200,6 +5206,7 @@
     <string name="platform_compat_dashboard_summary" msgid="4036546607938791337">"切換應用程式相容性變更"</string>
     <string name="platform_compat_default_enabled_title" msgid="8973137337738388024">"預設啟用的應用程式有相容性異動"</string>
     <string name="platform_compat_default_disabled_title" msgid="3975847180953793602">"預設停用的應用程式有相容性異動"</string>
+    <string name="platform_compat_target_sdk_title">targetSdkVersion 為 <xliff:g id="number" example="29">%d</xliff:g> 以上時啟用</string>
     <string name="platform_compat_dialog_text_no_apps" msgid="5715226015751055812">"你只能修改可偵錯應用程式的應用程式相容性變更。請安裝可進行偵錯的應用程式，然後再試一次。"</string>
     <string name="disabled_dependent_setting_summary" msgid="4508635725315852504">"必須一併變更其他設定"</string>
     <string name="my_device_info_account_preference_title" msgid="9197139254007133175">"帳戶"</string>
@@ -5496,8 +5503,8 @@
     <string name="settings_panel_title" msgid="346363079938069215">"設定面板"</string>
     <string name="enable_desktop_mode" msgid="5644818402534562302">"啟用自由形式視窗"</string>
     <string name="enable_desktop_experience_features" msgid="7389235241021706660">"啟用電腦版服務功能"</string>
-    <string name="enable_desktop_experience_features_summary_with_desktop" msgid="8586716390362684564">"在裝置和次要螢幕上啟用電腦分割視窗。"</string>
-    <string name="enable_desktop_experience_features_summary_without_desktop" msgid="7567963048658976895">"在次要螢幕上啟用電腦分割視窗。"</string>
+    <string name="enable_desktop_experience_features_summary_with_desktop">在裝置和次要螢幕上啟用電腦視窗化模式</string>
+    <string name="enable_desktop_experience_features_summary_without_desktop">在次要螢幕上啟用電腦視窗化模式</string>
     <string name="enable_desktop_mode_on_secondary_display" msgid="2609567824593768780">"在第二個螢幕上啟用自由形式視窗功能"</string>
     <string name="enable_non_resizable_multi_window" msgid="6832903754625404477">"允許多視窗模式顯示無法調整大小的應用程式"</string>
     <string name="enable_non_resizable_multi_window_summary" msgid="3275763753261901999">"允許透過多視窗模式顯示無法調整大小的應用程式"</string>
@@ -5823,6 +5830,7 @@
     <string name="background_install_before" msgid="8608614957688912715">"{count,plural, =1{過去 # 個月內安裝的應用程式}other{過去 # 個月內安裝的應用程式}}"</string>
     <string name="background_install_after" msgid="7983488897570908149">"{count,plural, =1{超過 # 個月前安裝的應用程式}other{超過 # 個月前安裝的應用程式}}"</string>
     <string name="ai_assist_category" msgid="6115635022788919643">"螢幕存取權"</string>
+    <string name="personal_context_title">個人情境管理員</string>
     <string name="personal_context_switch_summary" msgid="1766362196303258988">"允許存取這個應用程式的畫面內容，以主動提供協助"</string>
     <string name="aspect_ratio_title" msgid="2451826875939676101">"顯示比例"</string>
     <string name="aspect_ratio_summary" msgid="4056406351663726494">"如果這個應用程式不適合用 <xliff:g id="DEVICE_NAME">%1$s</xliff:g> 的預設比例顯示，請嘗試新比例"</string>
@@ -5838,7 +5846,7 @@
     <string name="user_aspect_ratio_16_9" msgid="2286644872775170164">"16:9"</string>
     <string name="user_aspect_ratio_3_2" msgid="199262962518318932">"3:2"</string>
     <string name="user_aspect_ratio_4_3" msgid="5196232982878982220">"4:3"</string>
-    <string name="user_aspect_ratio_option_a11y" msgid="1235801996029095219">"<xliff:g id="NUMERATOR">%1$s</xliff:g> 比 <xliff:g id="DENOMINATOR">%2$s</xliff:g>"</string>
+    <string name="user_aspect_ratio_option_a11y"><xliff:g id="numerator">%1$s</xliff:g> 比 <xliff:g id="denominator">%2$s</xliff:g></string>
     <string name="app_aspect_ratio_footer" msgid="4029509301182067475">"變更顯示比例後，應用程式會重新啟動，未儲存的變更可能會遺失。部分應用程式可能未針對某些顯示比例完成最佳化調整。"</string>
     <string name="app_info_experience_category" msgid="6283332744508784886">"體驗"</string>
     <string name="virtual_gamepad_title" msgid="8888343036739485679">"虛擬遊戲手把"</string>

@@ -67,24 +67,24 @@
     <string name="security_settings_face_enroll_introduction_accessibility_expanded" product="tablet" msgid="2221590003018953090"></string>
     <string name="security_settings_face_enroll_introduction_accessibility_expanded" product="device" msgid="2221590003018953090"></string>
     <string name="security_settings_face_enroll_introduction_accessibility_expanded" product="desktop" msgid="2221590003018953090"></string>
-    <string name="security_settings_face_enroll_introduction_message" product="default" msgid="847716059867943459">"얼굴로 휴대전화를 잠금 해제하거나 구매를 승인하거나 앱에 로그인하세요."</string>
-    <string name="security_settings_face_enroll_introduction_message" product="tablet" msgid="3976493376026067375">"태블릿을 잠금 해제하거나 구매를 승인하거나 앱에 로그인할 때 얼굴 인식을 사용합니다."</string>
+    <string name="security_settings_face_enroll_introduction_message" product="default">휴대전화 잠금 해제, 구매 승인, 앱 로그인에 얼굴 인식을 사용합니다.</string>
+    <string name="security_settings_face_enroll_introduction_message" product="tablet">태블릿 잠금 해제, 구매 승인, 앱 로그인에 얼굴 인식을 사용합니다.</string>
     <string name="security_settings_face_enroll_introduction_message" product="device" msgid="6432265830098806034">"기기를 잠금 해제하거나 구매를 승인하거나 앱에 로그인할 때 얼굴 인식을 사용합니다."</string>
     <string name="security_settings_face_enroll_introduction_message" product="desktop" msgid="6432265830098806034">"기기를 잠금 해제하거나 구매를 승인하거나 앱에 로그인할 때 얼굴 인식을 사용합니다."</string>
     <string name="security_settings_face_enroll_introduction_message_class3" product="default" msgid="8492576130109033451">"휴대전화를 잠금 해제하거나 앱 로그인 및 구매 승인 등 앱에서 인증이 필요할 때 얼굴 인식을 사용하세요."</string>
     <string name="security_settings_face_enroll_introduction_message_class3" product="tablet" msgid="8736497842795690098">"태블릿을 잠금 해제하거나 앱에서 인증할 때(예: 앱 로그인 또는 구매 승인 시) 얼굴 인식을 사용하세요"</string>
     <string name="security_settings_face_enroll_introduction_message_class3" product="device" msgid="2558057312718921078">"기기를 잠금 해제하거나 앱에서 인증할 때(예: 앱 로그인 또는 구매 승인 시) 얼굴 인식을 사용하세요"</string>
     <string name="security_settings_face_enroll_introduction_message_class3" product="desktop" msgid="2558057312718921078">"기기를 잠금 해제하거나 앱에서 인증할 때(예: 앱 로그인 또는 구매 승인 시) 얼굴 인식을 사용하세요"</string>
-    <string name="security_settings_face_enroll_introduction_consent_message_0" product="default" msgid="9086377203303858619">"자녀가 얼굴 인식을 사용하여 휴대전화를 잠금 해제할 수 있도록 허용합니다."</string>
-    <string name="security_settings_face_enroll_introduction_consent_message_0" product="tablet" msgid="4560949471246282574">"자녀가 얼굴 인식을 사용하여 태블릿을 잠금 해제할 수 있도록 허용합니다."</string>
+    <string name="security_settings_face_enroll_introduction_consent_message_0" product="default">자녀가 얼굴로 휴대전화를 잠금 해제할 수 있습니다.</string>
+    <string name="security_settings_face_enroll_introduction_consent_message_0" product="tablet">자녀가 얼굴 인식으로 태블릿을 잠금 해제할 수 있습니다.</string>
     <string name="security_settings_face_enroll_introduction_consent_message_0" product="device" msgid="1156063265854416046">"자녀가 얼굴 인식을 사용하여 기기를 잠금 해제할 수 있도록 허용합니다."</string>
     <string name="security_settings_face_enroll_introduction_consent_message_0" product="desktop" msgid="1156063265854416046">"자녀가 얼굴 인식을 사용하여 기기를 잠금 해제할 수 있도록 허용합니다."</string>
     <string name="security_settings_face_enroll_introduction_consent_message_0_class3" product="default" msgid="5082581184108528408">"자녀가 얼굴 인식을 사용하여 휴대전화를 잠금 해제하거나 본인을 인증할 수 있도록 허용합니다. 본인 인증은 앱에 로그인하거나 구매를 승인하는 등의 경우에 이뤄집니다."</string>
     <string name="security_settings_face_enroll_introduction_consent_message_0_class3" product="tablet" msgid="5932555218164668532">"자녀가 얼굴 인식을 사용하여 태블릿을 잠금 해제하거나 본인을 인증할 수 있도록 허용합니다. 본인 인증은 앱에 로그인하거나 구매를 승인하는 등의 경우에 이뤄집니다."</string>
     <string name="security_settings_face_enroll_introduction_consent_message_0_class3" product="device" msgid="8943878265098867810">"자녀가 얼굴 인식을 사용하여 기기를 잠금 해제하거나 본인을 인증할 수 있도록 허용합니다. 본인 인증은 앱에 로그인하거나 구매를 승인하는 등의 경우에 이뤄집니다."</string>
     <string name="security_settings_face_enroll_introduction_consent_message_0_class3" product="desktop" msgid="8943878265098867810">"자녀가 얼굴 인식을 사용하여 기기를 잠금 해제하거나 본인을 인증할 수 있도록 허용합니다. 본인 인증은 앱에 로그인하거나 구매를 승인하는 등의 경우에 이뤄집니다."</string>
-    <string name="security_settings_face_enroll_introduction_consent_message" product="default" msgid="3698558920963989416">"자녀의 얼굴로 휴대전화를 잠금 해제하는 것은 강력한 패턴 또는 PIN에 비해 보안 강도가 낮을 수 있습니다."</string>
-    <string name="security_settings_face_enroll_introduction_consent_message" product="tablet" msgid="2689983368730833505">"자녀의 얼굴로 태블릿을 잠금 해제하는 것은 강력한 패턴 또는 PIN에 비해 보안 강도가 낮을 수 있습니다."</string>
+    <string name="security_settings_face_enroll_introduction_consent_message" product="default">자녀의 얼굴 인식으로 휴대전화를 잠금 해제하면 강력한 패턴이나 PIN보다 보안이 취약할 수 있습니다.</string>
+    <string name="security_settings_face_enroll_introduction_consent_message" product="tablet">자녀의 얼굴 인식으로 태블릿을 잠금 해제하면 강력한 패턴이나 PIN보다 보안이 취약할 수 있습니다.</string>
     <string name="security_settings_face_enroll_introduction_consent_message" product="device" msgid="5768077532130409820">"자녀의 얼굴로 기기를 잠금 해제하는 것은 강력한 패턴 또는 PIN에 비해 보안 강도가 낮을 수 있습니다."</string>
     <string name="security_settings_face_enroll_introduction_consent_message" product="desktop" msgid="5768077532130409820">"자녀의 얼굴로 기기를 잠금 해제하는 것은 강력한 패턴 또는 PIN에 비해 보안 강도가 낮을 수 있습니다."</string>
     <string name="security_settings_face_enroll_introduction_info_looking" product="default" msgid="6532489273492650716"></string>
@@ -127,32 +127,32 @@
     <string name="security_settings_face_enroll_introduction_control_consent_message" product="tablet" msgid="6983939010814873996"></string>
     <string name="security_settings_face_enroll_introduction_control_consent_message" product="device" msgid="6983939010814873996"></string>
     <string name="security_settings_face_enroll_introduction_control_consent_message" product="desktop" msgid="6983939010814873996"></string>
-    <string name="security_settings_face_enroll_introduction_message_unlock_disabled" product="default" msgid="8906620058505772369">"휴대전화를 잠금 해제하거나 구매를 승인할 때 얼굴 인식을 사용합니다.\n\n참고: 이 기기는 얼굴 인식으로 잠금 해제할 수 없습니다. 자세한 내용은 조직의 관리자에게 문의하세요."</string>
+    <string name="security_settings_face_enroll_introduction_message_unlock_disabled" product="default">휴대전화 잠금 해제나 구매 승인에 얼굴 인식을 사용합니다.\n\n참고: 이 기기는 얼굴 인식으로 잠금 해제할 수 없습니다. 자세한 내용은 조직 관리자에게 문의하세요.</string>
     <string name="security_settings_face_enroll_introduction_message_unlock_disabled" product="desktop" msgid="8527453843561896568">"기기를 잠금 해제하거나 구매를 승인할 때 얼굴 인식을 사용합니다.\n\n참고: 이 기기는 얼굴 인식으로 잠금 해제할 수 없습니다. 자세한 내용은 조직의 관리자에게 문의하세요."</string>
-    <string name="security_settings_face_enroll_introduction_message_setup" product="default" msgid="5667326364825190475">"휴대전화를 잠금 해제하거나 구매를 승인하거나 앱에 로그인할 때 얼굴 인식을 사용합니다."</string>
+    <string name="security_settings_face_enroll_introduction_message_setup" product="default">휴대전화 잠금 해제, 구매 승인, 앱 로그인에 얼굴로 잠금 해제를 사용합니다.</string>
     <string name="security_settings_face_enroll_introduction_message_setup" product="desktop" msgid="8153291564425666563">"기기를 잠금 해제하거나 구매를 승인하거나 앱에 로그인할 때 얼굴 인식을 사용합니다."</string>
-    <string name="security_settings_face_enroll_improve_face_alert_body" product="default" msgid="827881183869443564">"현재 얼굴 모델을 삭제하고 얼굴 인식 잠금 해제를 다시 설정하세요.\n\n얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 휴대전화를 잠금 해제하거나 앱에서 인증하려면 PIN, 패턴 또는 비밀번호가 필요합니다."</string>
+    <string name="security_settings_face_enroll_improve_face_alert_body" product="default">현재 얼굴 모델을 삭제하고 얼굴 인식 잠금 해제를 다시 설정하세요.\n\n얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 휴대전화를 잠금 해제하거나 앱에서 인증하려면 PIN, 패턴 또는 비밀번호가 필요합니다.</string>
     <string name="security_settings_face_enroll_improve_face_alert_body" product="desktop" msgid="3033159905539587695">"현재 얼굴 모델을 삭제하고 얼굴로 잠금 해제를 다시 설정하세요.\n\n얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n데이터가 삭제된 후 기기를 잠금 해제하거나 앱 내에서 인증하려면 PIN, 패턴 또는 비밀번호가 필요합니다."</string>
-    <string name="security_settings_face_enroll_improve_face_alert_body_fingerprint" product="default" msgid="657898108282284896">"현재 얼굴 모델을 삭제하고 얼굴 인식 잠금 해제를 다시 설정하세요.\n\n얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 휴대전화를 잠금 해제하거나 앱에서 인증하려면 지문, PIN, 패턴 또는 비밀번호가 필요합니다."</string>
+    <string name="security_settings_face_enroll_improve_face_alert_body_fingerprint" product="default">현재 얼굴 모델을 삭제하고 얼굴 인식 잠금 해제를 다시 설정하세요.\n\n얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 휴대전화를 잠금 해제하거나 앱에서 인증하려면 지문, PIN, 패턴 또는 비밀번호가 필요합니다.</string>
     <string name="security_settings_face_enroll_improve_face_alert_body_fingerprint" product="desktop" msgid="4773722047433370821">"현재 얼굴 모델을 삭제하고 얼굴로 잠금 해제를 다시 설정하세요.\n\n얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n데이터가 삭제된 후 기기를 잠금 해제하거나 앱 내에서 인증하려면 지문, PIN, 패턴 또는 비밀번호가 필요합니다."</string>
-    <string name="security_settings_face_settings_require_attention_details" product="default" msgid="9055569538299306139">"휴대전화를 잠금 해제하려면 눈을 뜨고 있어야 함"</string>
+    <string name="security_settings_face_settings_require_attention_details" product="default">휴대전화를 잠금 해제하려면 눈을 뜨고 있어야 합니다.</string>
     <string name="security_settings_face_settings_require_attention_details" product="desktop" msgid="6708465338217767003">"기기를 잠금 해제하려면 눈을 뜨고 있어야 함"</string>
-    <string name="security_settings_face_settings_remove_dialog_details" product="default" msgid="631912351020557148">"얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 휴대전화를 잠금 해제하거나 앱에서 인증하려면 PIN, 패턴 또는 비밀번호가 필요합니다."</string>
+    <string name="security_settings_face_settings_remove_dialog_details" product="default">얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 휴대전화를 잠금 해제하거나 앱에서 인증하려면 PIN, 패턴 또는 비밀번호가 필요합니다.</string>
     <string name="security_settings_face_settings_remove_dialog_details" product="desktop" msgid="6371830907687898599">"얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 기기를 잠금 해제하거나 앱에서 인증하려면 PIN, 패턴 또는 비밀번호가 필요합니다."</string>
-    <string name="security_settings_face_settings_remove_dialog_details_convenience" product="default" msgid="4067458308624865583">"얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 휴대전화를 잠금 해제하려면 PIN, 패턴 또는 비밀번호가 필요합니다."</string>
+    <string name="security_settings_face_settings_remove_dialog_details_convenience" product="default">얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 휴대전화를 잠금 해제하려면 PIN, 패턴 또는 비밀번호가 필요합니다.</string>
     <string name="security_settings_face_settings_remove_dialog_details_convenience" product="desktop" msgid="8773532142993444478">"얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 기기를 잠금 해제하려면 PIN, 패턴 또는 비밀번호가 필요합니다."</string>
     <string name="security_settings_face_remove_dialog_details_fingerprint" product="default" msgid="3697170798827306695">"얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 휴대전화를 잠금 해제하거나 앱에서 인증하려면 지문, PIN, 패턴 또는 비밀번호가 필요합니다."</string>
     <string name="security_settings_face_remove_dialog_details_fingerprint" product="desktop" msgid="540277269419613514">"얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 기기를 잠금 해제하거나 앱에서 인증하려면 지문, PIN, 패턴 또는 비밀번호가 필요합니다."</string>
     <string name="security_settings_face_remove_dialog_details_fingerprint_conv" product="default" msgid="7229672458856399521">"얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 휴대전화를 잠금 해제하려면 지문, PIN, 패턴 또는 비밀번호가 필요합니다."</string>
     <string name="security_settings_face_remove_dialog_details_fingerprint_conv" product="desktop" msgid="2106529501669220799">"얼굴 모델이 영구적으로 안전하게 삭제됩니다.\n\n삭제 후 기기를 잠금 해제하려면 지문, PIN, 패턴 또는 비밀번호가 필요합니다."</string>
-    <string name="security_settings_face_settings_context_subtitle" product="default" msgid="1322898999413079369">"휴대전화를 잠금 해제할 때 얼굴 인식 잠금 해제를 사용합니다."</string>
+    <string name="security_settings_face_settings_context_subtitle" product="default">얼굴로 휴대전화를 잠금 해제합니다.</string>
     <string name="security_settings_face_settings_context_subtitle" product="desktop" msgid="2969929877374962497">"얼굴로 기기 잠금 해제"</string>
-    <string name="security_settings_face_settings_footer" product="default" msgid="3036403896485044957">"얼굴 인식을 통해 휴대전화를 잠금 해제하거나 로그인 또는 구매 승인 등을 위해 앱 내에서 본인을 인증하세요.\n\n주의사항:\n한 번에 하나의 얼굴만 설정해 둘 수 있습니다. 다른 얼굴을 추가하려면 기존 얼굴을 삭제하세요.\n\n휴대전화를 바라보면 의도치 않게 잠금이 해제될 수 있습니다.\n\n다른 사람이 내 얼굴에 휴대전화를 가져다 대도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이와 같이 나와 많이 닮은 사람이 휴대전화의 잠금을 해제할 수도 있습니다."</string>
-    <string name="security_settings_face_settings_footer" product="tablet" msgid="3467711032275909082">"얼굴 인식을 통해 태블릿을 잠금 해제하거나 로그인 또는 구매 승인 등을 위해 앱 내에서 본인을 인증하세요.\n\n주의사항:\n한 번에 하나의 얼굴만 설정해 둘 수 있습니다. 다른 얼굴을 추가하려면 기존 얼굴을 삭제하세요.\n\n태블릿을 바라보면 의도치 않게 잠금이 해제될 수 있습니다.\n\n다른 사람이 내 얼굴에 태블릿을 가져다 대도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이와 같이 나와 많이 닮은 사람이 태블릿의 잠금을 해제할 수도 있습니다."</string>
+    <string name="security_settings_face_settings_footer" product="default">얼굴 인식으로 휴대전화를 잠금 해제하거나, 로그인 및 구매 승인 시 앱에서 본인을 인증할 수 있습니다.\n\n주의 사항:\n얼굴은 한 번에 하나만 등록할 수 있습니다. 다른 얼굴을 등록하려면 기존 얼굴 모델을 삭제하세요.\n\n의도하지 않았더라도 휴대전화를 바라보면 잠금이 해제될 수 있습니다.\n\n다른 사람이 휴대전화를 내 얼굴에 가져다 대도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이처럼 나와 많이 닮은 사람이 휴대전화를 잠금 해제할 수도 있습니다.</string>
+    <string name="security_settings_face_settings_footer" product="tablet">얼굴 인식으로 태블릿을 잠금 해제하거나, 로그인 및 구매 승인 시 앱에서 본인을 인증할 수 있습니다.\n\n주의 사항:\n얼굴은 한 번에 하나만 등록할 수 있습니다. 다른 얼굴을 등록하려면 기존 얼굴 모델을 삭제하세요.\n\n의도하지 않았더라도 태블릿을 바라보면 잠금이 해제될 수 있습니다.\n\n다른 사람이 태블릿을 내 얼굴에 가져다 대도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이처럼 나와 많이 닮은 사람이 태블릿을 잠금 해제할 수도 있습니다.</string>
     <string name="security_settings_face_settings_footer" product="device" msgid="6237815625247917310">"얼굴 인식을 통해 기기를 잠금 해제하거나 로그인 또는 구매 승인 등을 위해 앱 내에서 본인을 인증하세요.\n\n주의사항:\n한 번에 하나의 얼굴만 설정해 둘 수 있습니다. 다른 얼굴을 추가하려면 기존 얼굴을 삭제하세요.\n\n기기를 바라보면 의도치 않게 잠금이 해제될 수 있습니다.\n\n다른 사람이 내 얼굴에 기기를 가져다 대도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이와 같이 나와 많이 닮은 사람이 기기의 잠금을 해제할 수도 있습니다."</string>
     <string name="security_settings_face_settings_footer" product="desktop" msgid="6237815625247917310">"얼굴 인식을 통해 기기를 잠금 해제하거나 로그인 또는 구매 승인 등을 위해 앱 내에서 본인을 인증하세요.\n\n주의사항:\n한 번에 하나의 얼굴만 설정해 둘 수 있습니다. 다른 얼굴을 추가하려면 기존 얼굴을 삭제하세요.\n\n기기를 바라보면 의도치 않게 잠금이 해제될 수 있습니다.\n\n다른 사람이 내 얼굴에 기기를 가져다 대도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이와 같이 나와 많이 닮은 사람이 기기의 잠금을 해제할 수도 있습니다."</string>
-    <string name="security_settings_face_settings_footer_attention_not_supported" product="default" msgid="8266896471278294942">"얼굴 인식을 통해 휴대전화를 잠금 해제하거나 로그인 또는 구매 승인 등을 위해 앱 내에서 본인을 인증하세요.\n\n주의사항:\n한 번에 하나의 얼굴만 설정해 둘 수 있습니다. 다른 얼굴을 추가하려면 기존 얼굴을 삭제하세요.\n\n휴대전화를 바라보면 의도치 않게 잠금이 해제될 수 있습니다.\n\n다른 사람이 내 얼굴에 휴대전화를 가져다 대면 내가 눈을 감고 있어도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이와 같이 나와 많이 닮은 사람이 휴대전화의 잠금을 해제할 수도 있습니다."</string>
-    <string name="security_settings_face_settings_footer_attention_not_supported" product="tablet" msgid="6932278790700490818">"얼굴 인식을 통해 태블릿을 잠금 해제하거나 로그인 또는 구매 승인 등을 위해 앱 내에서 본인을 인증하세요.\n\n주의사항:\n한 번에 하나의 얼굴만 설정해 둘 수 있습니다. 다른 얼굴을 추가하려면 기존 얼굴을 삭제하세요.\n\n태블릿을 바라보면 의도치 않게 잠금이 해제될 수 있습니다.\n\n다른 사람이 내 얼굴에 태블릿을 가져다 대면 내가 눈을 감고 있어도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이와 같이 나와 많이 닮은 사람이 태블릿의 잠금을 해제할 수도 있습니다."</string>
+    <string name="security_settings_face_settings_footer_attention_not_supported" product="default">얼굴 인식으로 휴대전화를 잠금 해제하거나, 로그인 및 구매 승인 시 앱에서 본인을 인증할 수 있습니다.\n\n주의 사항:\n얼굴은 한 번에 하나만 등록할 수 있습니다. 다른 얼굴을 등록하려면 기존 얼굴 모델을 삭제하세요.\n\n의도하지 않았더라도 휴대전화를 바라보면 잠금이 해제될 수 있습니다.\n\n다른 사람이 휴대전화를 내 얼굴에 가져다 대면 눈을 감고 있어도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이처럼 나와 많이 닮은 사람이 휴대전화를 잠금 해제할 수도 있습니다.</string>
+    <string name="security_settings_face_settings_footer_attention_not_supported" product="tablet">얼굴 인식으로 태블릿을 잠금 해제하거나, 로그인 및 구매 승인 시 앱에서 본인을 인증할 수 있습니다.\n\n주의 사항:\n얼굴은 한 번에 하나만 등록할 수 있습니다. 다른 얼굴을 등록하려면 기존 얼굴 모델을 삭제하세요.\n\n의도하지 않았더라도 태블릿을 바라보면 잠금이 해제될 수 있습니다.\n\n다른 사람이 태블릿을 내 얼굴에 가져다 대면 눈을 감고 있어도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이처럼 나와 많이 닮은 사람이 태블릿을 잠금 해제할 수도 있습니다.</string>
     <string name="security_settings_face_settings_footer_attention_not_supported" product="device" msgid="2559602951942339212">"얼굴 인식을 통해 기기를 잠금 해제하거나 로그인 또는 구매 승인 등을 위해 앱 내에서 본인을 인증하세요.\n\n주의사항:\n한 번에 하나의 얼굴만 설정해 둘 수 있습니다. 다른 얼굴을 추가하려면 기존 얼굴을 삭제하세요.\n\n기기를 바라보면 의도치 않게 잠금이 해제될 수 있습니다.\n\n다른 사람이 내 얼굴에 기기를 가져다 대면 내가 눈을 감고 있어도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이와 같이 나와 많이 닮은 사람이 기기의 잠금을 해제할 수도 있습니다."</string>
     <string name="security_settings_face_settings_footer_attention_not_supported" product="desktop" msgid="2559602951942339212">"얼굴 인식을 통해 기기를 잠금 해제하거나 로그인 또는 구매 승인 등을 위해 앱 내에서 본인을 인증하세요.\n\n주의사항:\n한 번에 하나의 얼굴만 설정해 둘 수 있습니다. 다른 얼굴을 추가하려면 기존 얼굴을 삭제하세요.\n\n기기를 바라보면 의도치 않게 잠금이 해제될 수 있습니다.\n\n다른 사람이 내 얼굴에 기기를 가져다 대면 내가 눈을 감고 있어도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이와 같이 나와 많이 닮은 사람이 기기의 잠금을 해제할 수도 있습니다."</string>
     <string name="security_settings_face_settings_footer_class3" product="default" msgid="7050076350282827484">"얼굴 인식을 사용하여 휴대전화를 잠금 해제하거나 앱 로그인 또는 구매 승인 등을 위해 본인 인증을 할 수 있습니다.\n\n주의사항:\n한 번에 하나의 얼굴만 설정해 둘 수 있습니다. 다른 얼굴을 추가하려면 기존 얼굴을 삭제하세요.\n\n휴대전화를 바라보면 의도치 않게 잠금이 해제될 수 있습니다.\n\n다른 사람이 내 얼굴에 휴대전화를 가져다 대도 잠금이 해제될 수 있습니다.\n\n일란성 쌍둥이와 같이 나와 많이 닮은 사람이 휴대전화의 잠금을 해제할 수도 있습니다."</string>
@@ -173,20 +173,20 @@
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_1" product="tablet" msgid="5688664190282817312">"지문을 이용한 태블릿 잠금 해제는 강력한 패턴 또는 PIN보다 보안이 취약할 수 있습니다."</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_1" product="device" msgid="2814616139536479018">"지문을 이용한 기기 잠금 해제는 강력한 패턴 또는 PIN보다 보안이 취약할 수 있습니다."</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_1" product="desktop" msgid="2814616139536479018">"지문을 이용한 기기 잠금 해제는 강력한 패턴 또는 PIN보다 보안이 취약할 수 있습니다."</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_3" product="default" msgid="3334689370761542152">"Pixel Imprint를 사용하면 지문 모델을 업데이트하는 데 이미지가 활용됩니다. 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으나 지문 모델은 휴대전화에 안전하게 저장되며 기기 외부로 전송되지 않습니다. 모든 처리는 휴대전화 내에서 안전하게 이뤄집니다."</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_3" product="tablet" msgid="6142978289780449828">"Pixel Imprint를 사용하면 지문 모델을 업데이트하는 데 이미지가 활용됩니다. 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으나 지문 모델 자체는 태블릿에 안전하게 저장되며 태블릿 외부로 전송되지 않습니다. 모든 처리는 태블릿 내에서 안전하게 이뤄집니다."</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_3" product="default">Pixel Imprint를 사용할 때 지문 모델을 업데이트하는 데 이미지가 사용됩니다. 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으며, 지문 모델은 휴대전화에만 안전하게 저장되고 외부로 전송되지 않습니다. 모든 처리는 휴대전화에서 안전하게 이루어집니다.</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_3" product="tablet">Pixel Imprint를 사용할 때 지문 모델을 업데이트하는 데 이미지가 사용됩니다. 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으며, 지문 모델은 태블릿에만 안전하게 저장되고 외부로 전송되지 않습니다. 모든 처리는 태블릿에서 안전하게 이루어집니다.</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_3" product="device" msgid="9221017777932077429">"Pixel Imprint를 사용하면 지문 모델을 업데이트하는 데 이미지가 활용됩니다. 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으나 지문 모델 자체는 기기에 안전하게 저장되며 기기 외부로 전송되지 않습니다. 모든 처리는 기기 내에서 안전하게 이뤄집니다."</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_3" product="desktop" msgid="9221017777932077429">"Pixel Imprint를 사용하면 지문 모델을 업데이트하는 데 이미지가 활용됩니다. 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으나 지문 모델 자체는 기기에 안전하게 저장되며 기기 외부로 전송되지 않습니다. 모든 처리는 기기 내에서 안전하게 이뤄집니다."</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_3" product="default" msgid="6804981319922169283">"자녀가 Pixel Imprint를 사용하면 자녀의 지문 모델을 업데이트하는 데 이미지가 활용됩니다. 자녀의 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으나 지문 모델은 휴대전화에 안전하게 저장되며 기기 외부로 전송되지 않습니다. 모든 처리는 휴대전화 내에서 안전하게 이뤄집니다."</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_3" product="tablet" msgid="1426913673720862863">"자녀가 Pixel Imprint를 사용하면 자녀의 지문 모델을 업데이트하는 데 이미지가 활용됩니다. 자녀의 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으나 지문 모델 자체는 태블릿에 안전하게 저장되며 태블릿 외부로 전송되지 않습니다. 모든 처리는 태블릿 내에서 안전하게 이뤄집니다."</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_3" product="default">자녀가 Pixel Imprint를 사용할 때 지문 모델을 업데이트하는 데 이미지가 사용됩니다. 자녀의 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으며, 지문 모델은 휴대전화에만 안전하게 저장되고 외부로 전송되지 않습니다. 모든 처리는 휴대전화에서 안전하게 이루어집니다.</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_3" product="tablet">자녀가 Pixel Imprint를 사용할 때 지문 모델을 업데이트하는 데 이미지가 사용됩니다. 자녀의 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으며, 지문 모델은 태블릿에만 안전하게 저장되고 외부로 전송되지 않습니다. 모든 처리는 태블릿에서 안전하게 이루어집니다.</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_3" product="device" msgid="2631789126811300879">"자녀가 Pixel Imprint를 사용하면 자녀의 지문 모델을 업데이트하는 데 이미지가 활용됩니다. 자녀의 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으나 지문 모델 자체는 기기에 안전하게 저장되며 기기 외부로 전송되지 않습니다. 모든 처리는 기기 내에서 안전하게 이뤄집니다."</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_3" product="desktop" msgid="2631789126811300879">"자녀가 Pixel Imprint를 사용하면 자녀의 지문 모델을 업데이트하는 데 이미지가 활용됩니다. 자녀의 지문 모델을 만드는 데 사용된 이미지는 저장되지 않으나 지문 모델 자체는 기기에 안전하게 저장되며 기기 외부로 전송되지 않습니다. 모든 처리는 기기 내에서 안전하게 이뤄집니다."</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="default" msgid="1354488801088258040">"언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 사용 중지할 수 있습니다. 지문 이미지와 모델은 삭제하기 전까지 휴대전화에 저장됩니다."</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="tablet" msgid="8207309581266022275">"언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 사용 중지할 수 있습니다. 지문 이미지와 모델은 삭제하기 전까지 태블릿에 저장됩니다."</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="default">언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 끌 수 있습니다. 지문 이미지와 모델은 삭제할 때까지 휴대전화에 저장됩니다.</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="tablet">언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 끌 수 있습니다. 지문 이미지와 모델은 삭제할 때까지 태블릿에 저장됩니다.</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="device" msgid="2498580070051496133">"언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 사용 중지할 수 있습니다. 지문 이미지와 모델은 삭제하기 전까지 기기에 저장됩니다."</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_4" product="desktop" msgid="2498580070051496133">"언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 사용 중지할 수 있습니다. 지문 이미지와 모델은 삭제하기 전까지 기기에 저장됩니다."</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="default" msgid="5003753461032107715">"부모와 자녀가 언제든지 설정에서 자녀의 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 사용 중지할 수 있습니다. 지문 이미지와 모델은 삭제하기 전까지 휴대전화에 저장됩니다."</string>
-    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="tablet" msgid="8772005555323461143">"부모와 자녀 모두 언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 사용 중지할 수 있습니다. 지문 이미지와 모델은 삭제하기 전까지 태블릿에 저장됩니다."</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="default">부모와 자녀 모두 언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 끌 수 있습니다. 지문 이미지와 모델은 삭제할 때까지 휴대전화에 저장됩니다.</string>
+    <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="tablet">부모와 자녀 모두 언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 끌 수 있습니다. 지문 이미지와 모델은 삭제할 때까지 태블릿에 저장됩니다.</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="device" msgid="7254955922685507093">"부모와 자녀 모두 언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 사용 중지할 수 있습니다. 지문 이미지와 모델은 삭제하기 전까지 기기에 저장됩니다."</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_consent_4" product="desktop" msgid="7254955922685507093">"부모와 자녀 모두 언제든지 설정에서 지문 이미지와 모델을 삭제하거나 지문 잠금 해제를 사용 중지할 수 있습니다. 지문 이미지와 모델은 삭제하기 전까지 기기에 저장됩니다."</string>
     <string name="security_settings_fingerprint_v2_enroll_introduction_footer_message_5" product="default" msgid="6838578698434849838">"다른 사람이 내 손가락에 휴대전화를 가져다 대는 등 내가 의도하지 않은 상황에서 휴대전화 잠금이 해제될 수 있습니다"</string>
@@ -233,9 +233,7 @@
     <string name="setup_fingerprint_enroll_enrolling_skip_message" product="desktop" msgid="2601670958752026992">"지문으로 기기를 잠금 해제하도록 설정했습니다. 지금 건너뛰면 나중에 설정해야 합니다. 설정에는 1분 정도 소요됩니다."</string>
     <string name="unlock_disable_frp_warning_content_pattern" product="default" msgid="5070116742207378028">"휴대전화를 분실하거나 도난당한 경우 패턴으로 휴대전화를 보호합니다."</string>
     <string name="unlock_disable_frp_warning_content_pattern" product="desktop" msgid="3828076488822985960">"기기를 분실하거나 도난당한 경우 패턴으로 기기를 보호합니다."</string>
-    <string name="unlock_disable_frp_warning_content_pattern_fingerprint" product="default" msgid="7919767908076245408">"휴대전화를 분실하거나 도난당한 경우 패턴으로 휴대전화를 보호합니다.<xliff:g id="EMPTY_LINE">
-
-</xliff:g>또한 기기에 저장된 지문 모델이 삭제됩니다. 앱 내에서 지문 인증을 사용할 수 없게 됩니다."</string>
+    <string name="unlock_disable_frp_warning_content_pattern_fingerprint" product="default">"분실하거나 도난당했을 때 패턴으로 휴대전화를 보호할 수 있습니다.<xliff:g id="empty_line">\n\n</xliff:g>기기에 저장된 지문 모델도 함께 삭제되며, 앱에서 지문으로 인증할 수 없게 됩니다."</string>
     <string name="unlock_disable_frp_warning_content_pattern_fingerprint" product="desktop" msgid="9116397340044675886">"기기를 분실하거나 도난당한 경우 패턴으로 기기를 보호합니다.<xliff:g id="EMPTY_LINE">
 
 </xliff:g>또한 기기에 저장된 지문 모델이 삭제됩니다. 앱 내에서 지문 인증을 사용할 수 없게 됩니다."</string>
@@ -245,17 +243,13 @@
     <string name="unlock_disable_frp_warning_content_pattern_face" product="desktop" msgid="5949258661260705528">"기기를 분실하거나 도난당한 경우 패턴으로 기기를 보호합니다.<xliff:g id="EMPTY_LINE">
 
 </xliff:g>또한 얼굴 모델이 영구적으로 안전하게 삭제됩니다. 앱 내에서 얼굴 인증을 사용할 수 없게 됩니다."</string>
-    <string name="unlock_disable_frp_warning_content_pattern_face_fingerprint" product="default" msgid="2099587344025095004">"휴대전화를 분실하거나 도난당한 경우 패턴으로 휴대전화를 보호합니다.<xliff:g id="EMPTY_LINE">
-
-</xliff:g>기기에 저장된 지문 모델이 삭제됩니다. 또한 얼굴 모델이 영구적으로 안전하게 삭제됩니다. 앱 내에서 얼굴 또는 지문 인증을 사용할 수 없게 됩니다."</string>
+    <string name="unlock_disable_frp_warning_content_pattern_face_fingerprint" product="default">"분실하거나 도난당했을 때 패턴으로 휴대전화를 보호할 수 있습니다.<xliff:g id="empty_line">\n\n</xliff:g>기기에 저장된 지문 모델이 삭제되며, 얼굴 모델도 영구적으로 안전하게 삭제됩니다. 앱에서 얼굴이나 지문으로 인증할 수 없게 됩니다."</string>
     <string name="unlock_disable_frp_warning_content_pattern_face_fingerprint" product="desktop" msgid="1894841959198314076">"기기를 분실하거나 도난당한 경우 패턴으로 기기를 보호합니다.<xliff:g id="EMPTY_LINE">
 
 </xliff:g>기기에 저장된 지문 모델이 삭제됩니다. 또한 얼굴 모델이 영구적으로 안전하게 삭제됩니다. 앱 내에서 얼굴 또는 지문 인증을 사용할 수 없게 됩니다."</string>
     <string name="unlock_disable_frp_warning_content_pin" product="default" msgid="4884453290870316484">"휴대전화를 분실하거나 도난당한 경우 PIN으로 휴대전화를 보호합니다."</string>
     <string name="unlock_disable_frp_warning_content_pin" product="desktop" msgid="2069572855122085869">"기기를 분실하거나 도난당한 경우 PIN으로 기기를 보호합니다."</string>
-    <string name="unlock_disable_frp_warning_content_pin_fingerprint" product="default" msgid="2874913409506418991">"휴대전화를 분실하거나 도난당한 경우 PIN으로 휴대전화를 보호합니다.<xliff:g id="EMPTY_LINE">
-
-</xliff:g>또한 기기에 저장된 지문 모델이 삭제됩니다. 앱 내에서 지문 인증을 사용할 수 없게 됩니다."</string>
+    <string name="unlock_disable_frp_warning_content_pin_fingerprint" product="default">"분실하거나 도난당했을 때 PIN으로 휴대전화를 보호할 수 있습니다.<xliff:g id="empty_line">\n\n</xliff:g>기기에 저장된 지문 모델도 함께 삭제되며, 앱에서 지문으로 인증할 수 없게 됩니다."</string>
     <string name="unlock_disable_frp_warning_content_pin_fingerprint" product="desktop" msgid="6361691886708081331">"기기를 분실하거나 도난당한 경우 PIN으로 기기를 보호합니다.<xliff:g id="EMPTY_LINE">
 
 </xliff:g>또한 기기에 저장된 지문 모델이 삭제됩니다. 앱 내에서 지문 인증을 사용할 수 없게 됩니다."</string>
@@ -265,17 +259,13 @@
     <string name="unlock_disable_frp_warning_content_pin_face" product="desktop" msgid="1495988088469298632">"기기를 분실하거나 도난당한 경우 PIN으로 기기를 보호합니다.<xliff:g id="EMPTY_LINE">
 
 </xliff:g>또한 얼굴 모델이 영구적으로 안전하게 삭제됩니다. 앱 내에서 얼굴 인증을 사용할 수 없게 됩니다."</string>
-    <string name="unlock_disable_frp_warning_content_pin_face_fingerprint" product="default" msgid="476636556062520667">"휴대전화를 분실하거나 도난당한 경우 PIN으로 휴대전화를 보호합니다.<xliff:g id="EMPTY_LINE">
-
-</xliff:g>기기에 저장된 지문 모델이 삭제됩니다. 또한 얼굴 모델이 영구적으로 안전하게 삭제됩니다. 앱 내에서 얼굴 또는 지문 인증을 사용할 수 없게 됩니다."</string>
+    <string name="unlock_disable_frp_warning_content_pin_face_fingerprint" product="default">"분실하거나 도난당했을 때 PIN으로 휴대전화를 보호할 수 있습니다.<xliff:g id="empty_line">\n\n</xliff:g>기기에 저장된 지문 모델이 삭제되며, 얼굴 모델도 영구적으로 안전하게 삭제됩니다. 앱에서 얼굴이나 지문으로 인증할 수 없게 됩니다."</string>
     <string name="unlock_disable_frp_warning_content_pin_face_fingerprint" product="desktop" msgid="6813575631983953707">"기기를 분실하거나 도난당한 경우 PIN으로 기기를 보호합니다.<xliff:g id="EMPTY_LINE">
 
 </xliff:g>기기에 저장된 지문 모델이 삭제됩니다. 또한 얼굴 모델이 영구적으로 안전하게 삭제됩니다. 앱 내에서 얼굴 또는 지문 인증을 사용할 수 없게 됩니다."</string>
     <string name="unlock_disable_frp_warning_content_password" product="default" msgid="1127164258200398958">"휴대전화를 분실하거나 도난당한 경우 비밀번호로 휴대전화를 보호합니다."</string>
     <string name="unlock_disable_frp_warning_content_password" product="desktop" msgid="8367036366524786060">"기기를 분실하거나 도난당한 경우 비밀번호로 기기를 보호합니다."</string>
-    <string name="unlock_disable_frp_warning_content_password_fingerprint" product="default" msgid="4593407083619543775">"휴대전화를 분실하거나 도난당한 경우 비밀번호로 휴대전화를 보호합니다.<xliff:g id="EMPTY_LINE">
-
-</xliff:g>또한 기기에 저장된 지문 모델이 삭제됩니다. 앱 내에서 지문 인증을 사용할 수 없게 됩니다."</string>
+    <string name="unlock_disable_frp_warning_content_password_fingerprint" product="default">"분실하거나 도난당했을 때 비밀번호로 휴대전화를 보호할 수 있습니다.<xliff:g id="empty_line">\n\n</xliff:g>기기에 저장된 지문 모델도 함께 삭제되며, 앱에서 지문으로 인증할 수 없게 됩니다."</string>
     <string name="unlock_disable_frp_warning_content_password_fingerprint" product="desktop" msgid="1659299201470069003">"기기를 분실하거나 도난당한 경우 비밀번호로 기기를 보호합니다.<xliff:g id="EMPTY_LINE">
 
 </xliff:g>또한 기기에 저장된 지문 모델이 삭제됩니다. 앱 내에서 지문 인증을 사용할 수 없게 됩니다."</string>
@@ -285,9 +275,7 @@
     <string name="unlock_disable_frp_warning_content_password_face" product="desktop" msgid="912428236263888131">"기기를 분실하거나 도난당한 경우 비밀번호로 기기를 보호합니다.<xliff:g id="EMPTY_LINE">
 
 </xliff:g>또한 얼굴 모델이 영구적으로 안전하게 삭제됩니다. 앱 내에서 얼굴 인증을 사용할 수 없게 됩니다."</string>
-    <string name="unlock_disable_frp_warning_content_password_face_fingerprint" product="default" msgid="5660327560346083891">"휴대전화를 분실하거나 도난당한 경우 비밀번호로 휴대전화를 보호합니다.<xliff:g id="EMPTY_LINE">
-
-</xliff:g>기기에 저장된 지문 모델이 삭제됩니다. 또한 얼굴 모델이 영구적으로 안전하게 삭제됩니다. 앱 내에서 얼굴 또는 지문 인증을 사용할 수 없게 됩니다."</string>
+    <string name="unlock_disable_frp_warning_content_password_face_fingerprint" product="default">"분실하거나 도난당했을 때 비밀번호로 휴대전화를 보호할 수 있습니다.<xliff:g id="empty_line">\n\n</xliff:g>기기에 저장된 지문 모델이 삭제되며, 얼굴 모델도 영구적으로 안전하게 삭제됩니다. 앱에서 얼굴이나 지문으로 인증할 수 없게 됩니다."</string>
     <string name="unlock_disable_frp_warning_content_password_face_fingerprint" product="desktop" msgid="5615430301170627057">"기기를 분실하거나 도난당한 경우 비밀번호로 기기를 보호합니다.<xliff:g id="EMPTY_LINE">
 
 </xliff:g>기기에 저장된 지문 모델이 삭제됩니다. 또한 얼굴 모델이 영구적으로 안전하게 삭제됩니다. 앱 내에서 얼굴 또는 지문 인증을 사용할 수 없게 됩니다."</string>
@@ -367,8 +355,8 @@
     <string name="fingerprint_last_delete_message" product="tablet" msgid="8618307419148004587">"지문을 사용하여 태블릿을 잠금 해제하거나 앱에서 본인을 인증할 수 없게 됩니다."</string>
     <string name="fingerprint_last_delete_message" product="device" msgid="3910012280858587242">"지문을 사용하여 기기를 잠금 해제하거나 앱에서 본인을 인증할 수 없게 됩니다."</string>
     <string name="fingerprint_last_delete_message" product="desktop" msgid="3910012280858587242">"지문을 사용하여 기기를 잠금 해제하거나 앱에서 본인을 인증할 수 없게 됩니다."</string>
-    <string name="fingerprint_unlock_title" product="default" msgid="3224008661274975980">"지문을 사용하여 휴대전화를 잠금 해제할 수 있습니다. 이 옵션을 사용하려면 보안을 위해 백업 화면 잠금이 필요합니다."</string>
-    <string name="fingerprint_unlock_title" product="tablet" msgid="6920040586231644124">"지문을 사용하여 태블릿을 잠금 해제할 수 있습니다. 이 옵션을 사용하려면 보안을 위해 백업 화면 잠금이 필요합니다."</string>
+    <string name="fingerprint_unlock_title" product="default">지문으로 휴대전화를 잠금 해제할 수 있습니다. 보안을 위해 백업 화면 잠금이 필요합니다.</string>
+    <string name="fingerprint_unlock_title" product="tablet">지문으로 태블릿을 잠금 해제할 수 있습니다. 보안을 위해 백업 화면 잠금이 필요합니다.</string>
     <string name="fingerprint_unlock_title" product="device" msgid="1469790269368691678">"지문을 사용하여 기기를 잠금 해제할 수 있습니다. 이 옵션을 사용하려면 보안을 위해 백업 화면 잠금이 필요합니다."</string>
     <string name="fingerprint_unlock_title" product="desktop" msgid="1469790269368691678">"지문을 사용하여 기기를 잠금 해제할 수 있습니다. 이 옵션을 사용하려면 보안을 위해 백업 화면 잠금이 필요합니다."</string>
     <string name="face_unlock_title" product="default" msgid="6204354389041615791">"얼굴 인식을 사용하여 휴대전화를 잠금 해제할 수 있습니다. 이 옵션을 사용하려면 보안을 위해 백업 화면 잠금이 필요합니다."</string>
@@ -716,7 +704,7 @@
     <string name="display_settings" product="default" msgid="3387606354749476666">"디스플레이"</string>
     <string name="sound_settings" product="default" msgid="1962377912191328861">"소리 및 진동"</string>
     <string name="sound_settings" product="desktop" msgid="9077346630096747379">"소리"</string>
-    <string name="security_settings_face_enroll_consent_introduction_title" product="default" msgid="4756935885820420260">"얼굴 인식 잠금 해제 허용"</string>
+    <string name="security_settings_face_enroll_consent_introduction_title" product="default">얼굴 인식 잠금 해제 허용</string>
     <string name="security_settings_face_enroll_consent_introduction_title" product="desktop" msgid="7194334858085778245">"얼굴로 잠금 해제 허용"</string>
     <string name="security_settings_face_enroll_introduction_title" product="default" msgid="193847167859538900">"얼굴로 잠금 해제"</string>
     <string name="security_settings_face_enroll_introduction_title" product="desktop" msgid="193847167859538900">"얼굴로 잠금 해제"</string>
@@ -724,33 +712,33 @@
     <string name="security_settings_face_footer_learn_more_description" product="desktop" msgid="2747425608262449212"></string>
     <string name="security_settings_fingerprint_description" product="default" msgid="1962781280961450006"></string>
     <string name="security_settings_fingerprint_description" product="desktop" msgid="1962781280961450006"></string>
-    <string name="security_settings_face_preference_title" product="default" msgid="1088234386271687481">"얼굴 인식 잠금 해제"</string>
+    <string name="security_settings_face_preference_title" product="default">얼굴로 잠금 해제</string>
     <string name="security_settings_face_preference_title" product="desktop" msgid="120316049914434185">"얼굴로 잠금 해제"</string>
-    <string name="security_settings_face_profile_preference_title" product="default" msgid="1915373190432876537">"직장용 얼굴 인식 잠금 해제"</string>
+    <string name="security_settings_face_profile_preference_title" product="default">업무용 얼굴로 잠금 해제</string>
     <string name="security_settings_face_profile_preference_title" product="desktop" msgid="4371857798884456701">"직장용 얼굴로 잠금 해제"</string>
-    <string name="security_settings_face_enroll_education_title" product="default" msgid="8682081307863421676">"얼굴 인식 잠금 해제 설정 방법"</string>
+    <string name="security_settings_face_enroll_education_title" product="default">얼굴로 잠금 해제 설정 방법</string>
     <string name="security_settings_face_enroll_education_title" product="desktop" msgid="8858193013681141921">"얼굴로 잠금 해제 설정 방법"</string>
-    <string name="security_settings_face_enroll_education_title_accessibility" product="default" msgid="3901871844780048667">"얼굴 인식 잠금 해제 설정"</string>
+    <string name="security_settings_face_enroll_education_title_accessibility" product="default">얼굴로 잠금 해제 설정</string>
     <string name="security_settings_face_enroll_education_title_accessibility" product="desktop" msgid="5399523062928830699">"얼굴로 잠금 해제 설정"</string>
-    <string name="security_settings_face_enroll_education_accessibility_dialog_message" product="default" msgid="2707415907634952273">"접근성 얼굴 인식 잠금 해제가 사용 중지되면 TalkBack 사용 시 일부 설정 단계가 제대로 작동하지 않을 수 있습니다."</string>
+    <string name="security_settings_face_enroll_education_accessibility_dialog_message" product="default">얼굴로 잠금 해제의 접근성 설정이 꺼져 있으면 TalkBack 사용 시 일부 설정 단계가 원활하지 않을 수 있습니다.</string>
     <string name="security_settings_face_enroll_education_accessibility_dialog_message" product="desktop" msgid="2684063732021756512">"접근성 얼굴로 잠금 해제가 사용 중지되면 TalkBack 사용 시 일부 설정 단계가 제대로 작동하지 않을 수 있습니다."</string>
     <string name="security_settings_face_enroll_intro_timeout_dialog_title" product="default" msgid="5745003455521734580">"얼굴 인식 잠금 해제를 설정할 수 없습니다"</string>
     <string name="security_settings_face_enroll_intro_timeout_dialog_title" product="desktop" msgid="3376165761884832052">"얼굴로 잠금 해제를 설정할 수 없습니다"</string>
-    <string name="security_settings_face_enroll_should_re_enroll_title" product="default" msgid="608503397130033829">"얼굴 인식 잠금 해제 성능 개선"</string>
+    <string name="security_settings_face_enroll_should_re_enroll_title" product="default">얼굴로 잠금 해제 성능 개선</string>
     <string name="security_settings_face_enroll_should_re_enroll_title" product="desktop" msgid="6884989592846418817">"얼굴로 잠금 해제 성능 개선"</string>
-    <string name="security_settings_face_enroll_should_re_enroll_subtitle" product="default" msgid="4780958925117205199">"얼굴 인식 잠금 해제 다시 설정"</string>
+    <string name="security_settings_face_enroll_should_re_enroll_subtitle" product="default">얼굴로 잠금 해제 다시 설정</string>
     <string name="security_settings_face_enroll_should_re_enroll_subtitle" product="desktop" msgid="8465796920263573315">"얼굴로 잠금 해제 다시 설정"</string>
-    <string name="security_settings_face_enroll_must_re_enroll_title" product="default" msgid="6236623084036789183">"얼굴 인식 잠금 해제 다시 설정"</string>
+    <string name="security_settings_face_enroll_must_re_enroll_title" product="default">얼굴로 잠금 해제 다시 설정</string>
     <string name="security_settings_face_enroll_must_re_enroll_title" product="desktop" msgid="698089042328381491">"얼굴로 잠금 해제 다시 설정"</string>
-    <string name="security_settings_face_enroll_improve_face_alert_title" product="default" msgid="7920547352014027595">"얼굴 인식 잠금 해제 설정"</string>
+    <string name="security_settings_face_enroll_improve_face_alert_title" product="default">얼굴로 잠금 해제 설정</string>
     <string name="security_settings_face_enroll_improve_face_alert_title" product="desktop" msgid="194826533308033819">"얼굴로 잠금 해제 설정"</string>
-    <string name="security_settings_face_settings_use_face_category" product="default" msgid="6762864609006881666">"다음에 얼굴 인식 잠금 해제 사용"</string>
+    <string name="security_settings_face_settings_use_face_category" product="default">얼굴로 잠금 해제 사용 항목</string>
     <string name="security_settings_face_settings_use_face_category" product="desktop" msgid="8697471702832224831">"다음에 얼굴로 잠금 해제 사용"</string>
-    <string name="security_settings_face_settings_preferences_category" product="default" msgid="1702437691901552436">"얼굴 인식 잠금 해제 사용 시"</string>
+    <string name="security_settings_face_settings_preferences_category" product="default">얼굴로 잠금 해제 사용 시</string>
     <string name="security_settings_face_settings_preferences_category" product="desktop" msgid="8363429360453118065">"얼굴로 잠금 해제 사용 시"</string>
-    <string name="security_settings_face_settings_require_confirmation_details" product="default" msgid="8094562591947583249">"앱에서 얼굴 인식 잠금 해제를 사용할 때 항상 확인을 요청합니다."</string>
+    <string name="security_settings_face_settings_require_confirmation_details" product="default">앱에서 얼굴로 잠금 해제를 사용할 때 항상 확인 단계를 거칩니다.</string>
     <string name="security_settings_face_settings_require_confirmation_details" product="desktop" msgid="3454469557534188210">"앱에서 얼굴로 잠금 해제할 때 항상 확인 요청"</string>
-    <string name="security_settings_face_settings_enroll" product="default" msgid="478045480258037112">"얼굴 인식 잠금 해제 설정"</string>
+    <string name="security_settings_face_settings_enroll" product="default">얼굴로 잠금 해제 설정</string>
     <string name="security_settings_face_settings_enroll" product="desktop" msgid="1975696698406819144">"얼굴로 잠금 해제 설정"</string>
     <string name="security_settings_activeunlock_require_face_fingerprint_setup_title" product="default" msgid="3091207415358585820">"먼저 얼굴 인식 잠금 해제 또는 지문 잠금 해제 설정"</string>
     <string name="security_settings_activeunlock_require_face_fingerprint_setup_title" product="desktop" msgid="3568327776503208253">"먼저 얼굴로 잠금 해제 또는 지문 잠금 해제 설정"</string>
