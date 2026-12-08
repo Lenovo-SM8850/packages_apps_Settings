@@ -41,7 +41,8 @@ public class DoubleTapAmbientSettingsPreferenceController extends BasePreference
                 mContext.getResources().getString(com.android.internal.R.string.config_dozeDoubleTapSensorType));
         // avoid conflict with single tap sensor devices e.g: pixels
         boolean singleTapSensorAvailable = getAmbientConfig().tapSensorAvailable();
-        boolean supported = !nativeDoubleTapToDozeAvailable && !singleTapSensorAvailable;
+        boolean supported = getAmbientConfig().ambientDisplayAvailable()
+                && !nativeDoubleTapToDozeAvailable && !singleTapSensorAvailable;
         return supported ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
     }
 
