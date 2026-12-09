@@ -78,6 +78,7 @@ public class ResolutionPreferenceFragment extends SettingsPreferenceFragmentBase
     private static final int MORE_OPTIONS_TITLE_RESOURCE =
             R.string.external_display_more_options_title;
     private static final int DEFAULT_LOW_REFRESH_RATE = 60;
+    private static final float SYNC_RATE_TOLERANCE = 1f;
 
     @Nullable private ConnectedDisplayInjector mInjector;
     @Nullable private PreferenceCategory mTopOptionsPreference;
@@ -341,10 +342,26 @@ public class ResolutionPreferenceFragment extends SettingsPreferenceFragmentBase
                 && mTopOptionsPreference.getPreferenceCount() < TOP_MODE_RES_MAX_COUNT;
     }
 
+    private static float syncRateDistance(@NonNull Mode mode) {
+        return Math.abs(mode.getRefreshRate() - DEFAULT_LOW_REFRESH_RATE);
+    }
+
+    // A resolution without a mode in the synchronization range keeps its nearest modes, so the
+    // mode the system picks on connection stays selectable after the user leaves it.
+    private boolean isNearestToSyncRate(@NonNull Mode mode) {
+        float nearest = syncRateDistance(mode);
+        for (int i = 0; i < mAvailableModes.size(); i++) {
+            Mode other = mAvailableModes.valueAt(i);
+            if (other.getPhysicalWidth() == mode.getPhysicalWidth()
+                    && other.getPhysicalHeight() == mode.getPhysicalHeight()) {
+                nearest = Math.min(nearest, syncRateDistance(other));
+            }
+        }
+        return syncRateDistance(mode) <= Math.max(SYNC_RATE_TOLERANCE, nearest);
+    }
+
     private boolean isAllowedMode(@NonNull Mode mode) {
-        if (mRefreshRateSynchronizationEnabled
-                && (mode.getRefreshRate() < DEFAULT_LOW_REFRESH_RATE - 1
-                        || mode.getRefreshRate() > DEFAULT_LOW_REFRESH_RATE + 1)) {
+        if (mRefreshRateSynchronizationEnabled && !isNearestToSyncRate(mode)) {
             Log.d(TAG, mode + " refresh rate is out of synchronization range");
             return false;
         }

@@ -31,6 +31,7 @@ import androidx.lifecycle.viewModelScope
 import com.android.settings.R
 import com.android.settings.core.instrumentation.SettingsStatsLog
 import com.android.settingslib.display.DisplayDensityConfiguration
+import kotlin.math.abs
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
@@ -214,11 +215,7 @@ constructor(
 
     private fun isAllowed(mode: Mode, displaySupportedModes: List<Mode>): Boolean {
         val supportedModesMap = displaySupportedModes.associateBy { it.modeId }
-        if (
-            isRefreshRateSyncEnabled &&
-                (mode.refreshRate < (DEFAULT_LOW_REFRESH_RATE - 1) ||
-                    mode.refreshRate > (DEFAULT_LOW_REFRESH_RATE + 1))
-        ) {
+        if (isRefreshRateSyncEnabled && !mode.isNearestToSyncRate(displaySupportedModes)) {
             logDebug("$mode refresh rate is out of synchronization range")
             return false
         }
@@ -468,8 +465,21 @@ constructor(
                 this.physicalHeight == other.physicalHeight
         }
 
+        private fun Mode.syncRateDistance(): Float = abs(refreshRate - DEFAULT_LOW_REFRESH_RATE)
+
+        // A resolution without a mode in the synchronization range keeps its nearest modes, so
+        // the mode the system picks on connection stays selectable after the user leaves it.
+        private fun Mode.isNearestToSyncRate(modes: List<Mode>): Boolean {
+            val nearest =
+                modes
+                    .filter { it.hasSameResolutionAs(this) }
+                    .minOfOrNull { it.syncRateDistance() } ?: syncRateDistance()
+            return syncRateDistance() <= maxOf(SYNC_RATE_TOLERANCE, nearest)
+        }
+
         private const val TAG = "ResRefreshRatePref"
         private const val DEFAULT_LOW_REFRESH_RATE = 60
+        private const val SYNC_RATE_TOLERANCE = 1f
         private const val PROP_SKIP_EXTERNAL_DISPLAY_RESOLUTION_FILTERING =
             "persist.sys.display.skip_resolution_filtering.external"
         const val TOP_MODE_RES_MAX_COUNT = 3
