@@ -66,7 +66,10 @@ class LineageVersionDetailPreference :
     }
 
     override fun getSummary(context: Context): CharSequence =
-        SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown));
+        SystemProperties.get(
+            LINEAGE_DISPLAY_VERSION_PROPERTY,
+            SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown)),
+        )
 
     // return true swallows the click event, while return false will start the intent
     override fun onPreferenceClick(preference: Preference): Boolean {
@@ -105,6 +108,7 @@ class LineageVersionDetailPreference :
         const val ACTIVITY_TRIGGER_COUNT = 3
         const val DELAY_TIMER_MILLIS = 500L
 
+        private const val LINEAGE_DISPLAY_VERSION_PROPERTY = "ro.evolution.display.version"
         const val LINEAGE_VERSION_PROPERTY: String = "ro.modversion"
 
         const val PLATLOGO_PACKAGE_NAME: String = "org.evolution.easteregg"
