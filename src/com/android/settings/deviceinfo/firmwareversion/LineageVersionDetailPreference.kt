@@ -49,13 +49,8 @@ class LineageVersionDetailPreference :
     }
 
     override fun getSummary(context: Context): CharSequence =
-        SystemProperties.get(LINEAGE_VERSION_PROPERTY)
-            .ifEmpty {
-                // v<version>-<date>
-                SystemProperties.get(DISPLAY_VERSION_PROPERTY)
-                    .removePrefix("v")
-                    .substringBeforeLast('-')
-            }
+        SystemProperties.get(DISPLAY_VERSION_PROPERTY)
+            .ifEmpty { SystemProperties.get(LINEAGE_VERSION_PROPERTY) }
             .ifEmpty { context.getString(R.string.unknown) }
 
     companion object {
