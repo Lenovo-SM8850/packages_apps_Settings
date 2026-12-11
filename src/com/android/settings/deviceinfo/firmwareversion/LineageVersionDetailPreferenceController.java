@@ -42,6 +42,8 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
     private static final int DELAY_TIMER_MILLIS = 500;
     private static final int ACTIVITY_TRIGGER_COUNT = 3;
 
+    private static final String KEY_LINEAGE_DISPLAY_VERSION_PROP =
+            "ro.evolution.display.version";
     private static final String KEY_LINEAGE_VERSION_PROP = "ro.modversion";
 
     private static final String PLATLOGO_PACKAGE_NAME = "org.evolution.easteregg";
@@ -77,8 +79,8 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
 
     @Override
     public CharSequence getSummary() {
-        return SystemProperties.get(KEY_LINEAGE_VERSION_PROP,
-                mContext.getString(R.string.unknown));
+        return SystemProperties.get(KEY_LINEAGE_DISPLAY_VERSION_PROP,
+                SystemProperties.get(KEY_LINEAGE_VERSION_PROP, mContext.getString(R.string.unknown)));
     }
 
     @Override
