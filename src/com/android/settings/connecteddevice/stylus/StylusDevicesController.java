@@ -18,10 +18,12 @@ package com.android.settings.connecteddevice.stylus;
 
 import android.app.Dialog;
 import android.app.role.RoleManager;
+import android.bluetooth.BluetoothDevice;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.content.pm.UserInfo;
 import android.hardware.input.InputSettings;
 import android.os.Process;
@@ -75,6 +77,11 @@ public class StylusDevicesController extends AbstractPreferenceController implem
     static final String KEY_DEFAULT_NOTES = "default_notes";
     @VisibleForTesting
     static final String KEY_SHOW_STYLUS_POINTER_ICON = "show_stylus_pointer_icon";
+
+    @VisibleForTesting
+    static final String KEY_STYLUS_SETTINGS = "stylus_settings";
+    private static final String ACTION_STYLUS_SETTINGS =
+            "com.android.settings.action.STYLUS_SETTINGS";
 
     private static final String TAG = "StylusDevicesController";
 
@@ -308,6 +315,33 @@ public class StylusDevicesController extends AbstractPreferenceController implem
         if (currShowStylusPointerIconPref == null && showStylusPointerIconPref != null) {
             mPreferencesContainer.addPreference(showStylusPointerIconPref);
         }
+        updateStylusSettings();
+    }
+
+    private void updateStylusSettings() {
+        if (mCachedBluetoothDevice == null) return;
+
+        PackageManager pm = mContext.getPackageManager();
+        Intent intent = new Intent(ACTION_STYLUS_SETTINGS);
+        List<ResolveInfo> handlers = pm.queryIntentActivities(intent,
+                PackageManager.MATCH_SYSTEM_ONLY | PackageManager.MATCH_DEFAULT_ONLY);
+        Preference pref = mPreferencesContainer.findPreference(KEY_STYLUS_SETTINGS);
+        if (handlers.size() != 1 || !handlers.get(0).activityInfo.exported) {
+            if (pref != null) mPreferencesContainer.removePreference(pref);
+            return;
+        }
+
+        ResolveInfo handler = handlers.get(0);
+        intent.setClassName(handler.activityInfo.packageName, handler.activityInfo.name);
+        intent.putExtra(BluetoothDevice.EXTRA_DEVICE, mCachedBluetoothDevice.getDevice());
+        if (pref == null) {
+            pref = new Preference(mContext);
+            pref.setKey(KEY_STYLUS_SETTINGS);
+            pref.setOrder(Integer.MAX_VALUE - 1);
+            mPreferencesContainer.addPreference(pref);
+        }
+        pref.setTitle(handler.loadLabel(pm));
+        pref.setIntent(intent);
     }
 
     private boolean currentInputMethodSupportsHandwriting() {
