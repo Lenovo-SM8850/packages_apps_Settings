@@ -26,7 +26,12 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.pm.UserInfo;
 import android.hardware.input.InputSettings;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Parcel;
 import android.os.Process;
+import android.os.ResultReceiver;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.provider.Settings;
@@ -82,6 +87,10 @@ public class StylusDevicesController extends AbstractPreferenceController implem
     static final String KEY_STYLUS_SETTINGS = "stylus_settings";
     private static final String ACTION_STYLUS_SETTINGS =
             "com.android.settings.action.STYLUS_SETTINGS";
+
+    private static final String ACTION_STYLUS_BUTTON_LABEL =
+            "com.android.settings.action.STYLUS_BUTTON_LABEL";
+    private int mLabelRequest;
 
     private static final String TAG = "StylusDevicesController";
 
@@ -315,10 +324,11 @@ public class StylusDevicesController extends AbstractPreferenceController implem
         if (currShowStylusPointerIconPref == null && showStylusPointerIconPref != null) {
             mPreferencesContainer.addPreference(showStylusPointerIconPref);
         }
-        updateStylusSettings();
+        updateStylusSettings(notesPref);
     }
 
-    private void updateStylusSettings() {
+    private void updateStylusSettings(@Nullable Preference notes) {
+        final int request = ++mLabelRequest;
         if (mCachedBluetoothDevice == null) return;
 
         PackageManager pm = mContext.getPackageManager();
@@ -342,6 +352,33 @@ public class StylusDevicesController extends AbstractPreferenceController implem
         }
         pref.setTitle(handler.loadLabel(pm));
         pref.setIntent(intent);
+        if (notes == null) return;
+
+        // The settings app for this stylus knows where its notes button is located.
+        ResultReceiver reply = new ResultReceiver(new Handler(Looper.getMainLooper())) {
+            @Override
+            protected void onReceiveResult(int code, Bundle data) {
+                if (request != mLabelRequest || data == null) return;
+                String title = data.getString(Intent.EXTRA_TITLE);
+                if (title != null && !title.isEmpty()) notes.setTitle(title);
+            }
+        };
+        mContext.sendBroadcast(new Intent(ACTION_STYLUS_BUTTON_LABEL)
+                .setPackage(handler.activityInfo.packageName)
+                .putExtra(BluetoothDevice.EXTRA_DEVICE, mCachedBluetoothDevice.getDevice())
+                .putExtra(Intent.EXTRA_RESULT_RECEIVER, remoteReceiver(reply)));
+    }
+
+    private static ResultReceiver remoteReceiver(ResultReceiver receiver) {
+        // The stylus app can load ResultReceiver but not our anonymous subclass.
+        Parcel parcel = Parcel.obtain();
+        try {
+            receiver.writeToParcel(parcel, 0);
+            parcel.setDataPosition(0);
+            return ResultReceiver.CREATOR.createFromParcel(parcel);
+        } finally {
+            parcel.recycle();
+        }
     }
 
     private boolean currentInputMethodSupportsHandwriting() {
