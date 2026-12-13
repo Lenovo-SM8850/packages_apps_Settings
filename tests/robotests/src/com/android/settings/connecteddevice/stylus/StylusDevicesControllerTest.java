@@ -48,7 +48,10 @@ import android.content.pm.UserInfo;
 import android.content.pm.UserProperties;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.os.Looper;
 import android.os.Process;
+import android.os.ResultReceiver;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.platform.test.flag.junit.SetFlagsRule;
@@ -147,6 +150,7 @@ public class StylusDevicesControllerTest {
         when(mContext.getSystemService(RoleManager.class)).thenReturn(mRm);
         when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         doNothing().when(mContext).startActivity(any());
+        doNothing().when(mContext).sendBroadcast(any(Intent.class));
 
         when(mImm.getCurrentInputMethodInfo()).thenReturn(mInputMethodInfo);
         when(mInputMethodInfo.createStylusHandwritingSettingsActivityIntent())
@@ -693,7 +697,23 @@ public class StylusDevicesControllerTest {
         assertThat(intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class))
                 .isEqualTo(mBluetoothDevice);
 
+        ArgumentCaptor<Intent> query = ArgumentCaptor.forClass(Intent.class);
+        verify(mContext).sendBroadcast(query.capture());
+        assertThat(query.getValue().getPackage()).isEqualTo("test.pen");
+        ResultReceiver reply = query.getValue().getParcelableExtra(
+                Intent.EXTRA_RESULT_RECEIVER, ResultReceiver.class);
+        assertThat(reply.getClass()).isEqualTo(ResultReceiver.class);
+        Bundle label = new Bundle();
+        label.putString(Intent.EXTRA_TITLE, "Press side button");
+        reply.send(0, label);
+        org.robolectric.Shadows.shadowOf(Looper.getMainLooper()).idle();
+        Preference notes = mScreen.findPreference(StylusDevicesController.KEY_DEFAULT_NOTES);
+        assertThat(notes.getTitle()).isEqualTo("Press side button");
+
         controller.onResume();
+        reply.send(0, label);
+        org.robolectric.Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertThat(notes.getTitle()).isEqualTo(mContext.getString(R.string.stylus_default_notes_app));
         assertNull(mScreen.findPreference(StylusDevicesController.KEY_STYLUS_SETTINGS));
         controller.onResume();
         assertNull(mScreen.findPreference(StylusDevicesController.KEY_STYLUS_SETTINGS));
