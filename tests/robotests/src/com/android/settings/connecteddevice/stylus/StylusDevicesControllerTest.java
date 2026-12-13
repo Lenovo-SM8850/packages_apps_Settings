@@ -39,14 +39,19 @@ import android.app.role.RoleManager;
 import android.bluetooth.BluetoothDevice;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.content.pm.UserInfo;
 import android.content.pm.UserProperties;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.os.Looper;
 import android.os.Process;
+import android.os.ResultReceiver;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.platform.test.flag.junit.SetFlagsRule;
@@ -145,6 +150,7 @@ public class StylusDevicesControllerTest {
         when(mContext.getSystemService(RoleManager.class)).thenReturn(mRm);
         when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         doNothing().when(mContext).startActivity(any());
+        doNothing().when(mContext).sendBroadcast(any(Intent.class));
 
         when(mImm.getCurrentInputMethodInfo()).thenReturn(mInputMethodInfo);
         when(mInputMethodInfo.createStylusHandwritingSettingsActivityIntent())
@@ -661,6 +667,56 @@ public class StylusDevicesControllerTest {
         assertThat(stylusPointerIconPref.isChecked()).isEqualTo(true);
         assertThat(Settings.Secure.getInt(mContext.getContentResolver(),
                 Secure.STYLUS_POINTER_ICON_ENABLED, -1)).isEqualTo(1);
+    }
+
+    @Test
+    public void stylusSettings_singleSystemHandler_passesSelectedDeviceAndUpdatesOnResume() {
+        when(mBluetoothDevice.getMetadata(BluetoothDevice.METADATA_DEVICE_TYPE)).thenReturn(
+                BluetoothDevice.DEVICE_TYPE_STYLUS.getBytes());
+        ResolveInfo handler = new ResolveInfo();
+        handler.activityInfo = new ActivityInfo();
+        handler.activityInfo.exported = true;
+        handler.activityInfo.name = "test.pen.Settings";
+        handler.activityInfo.packageName = "test.pen";
+        handler.nonLocalizedLabel = "Pen settings";
+        when(mPm.queryIntentActivities(
+                argThat((Intent i) -> "com.android.settings.action.STYLUS_SETTINGS"
+                        .equals(i.getAction())),
+                eq(PackageManager.MATCH_SYSTEM_ONLY | PackageManager.MATCH_DEFAULT_ONLY)))
+                .thenReturn(Collections.singletonList(handler))
+                .thenReturn(Arrays.asList(handler, handler))
+                .thenReturn(Collections.emptyList());
+        StylusDevicesController controller = new StylusDevicesController(
+                mContext, null, mCachedBluetoothDevice, mLifecycle);
+
+        showScreen(controller);
+        Preference entry = mScreen.findPreference(StylusDevicesController.KEY_STYLUS_SETTINGS);
+        assertThat(entry.getTitle()).isEqualTo("Pen settings");
+        Intent intent = entry.getIntent();
+        assertThat(intent.getComponent().getClassName()).isEqualTo("test.pen.Settings");
+        assertThat(intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class))
+                .isEqualTo(mBluetoothDevice);
+
+        ArgumentCaptor<Intent> query = ArgumentCaptor.forClass(Intent.class);
+        verify(mContext).sendBroadcast(query.capture());
+        assertThat(query.getValue().getPackage()).isEqualTo("test.pen");
+        ResultReceiver reply = query.getValue().getParcelableExtra(
+                Intent.EXTRA_RESULT_RECEIVER, ResultReceiver.class);
+        assertThat(reply.getClass()).isEqualTo(ResultReceiver.class);
+        Bundle label = new Bundle();
+        label.putString(Intent.EXTRA_TITLE, "Press side button");
+        reply.send(0, label);
+        org.robolectric.Shadows.shadowOf(Looper.getMainLooper()).idle();
+        Preference notes = mScreen.findPreference(StylusDevicesController.KEY_DEFAULT_NOTES);
+        assertThat(notes.getTitle()).isEqualTo("Press side button");
+
+        controller.onResume();
+        reply.send(0, label);
+        org.robolectric.Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertThat(notes.getTitle()).isEqualTo(mContext.getString(R.string.stylus_default_notes_app));
+        assertNull(mScreen.findPreference(StylusDevicesController.KEY_STYLUS_SETTINGS));
+        controller.onResume();
+        assertNull(mScreen.findPreference(StylusDevicesController.KEY_STYLUS_SETTINGS));
     }
 
     private void showScreen(StylusDevicesController controller) {
