@@ -39,9 +39,11 @@ import android.app.role.RoleManager;
 import android.bluetooth.BluetoothDevice;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.content.pm.UserInfo;
 import android.content.pm.UserProperties;
 import android.content.res.Resources;
@@ -661,6 +663,40 @@ public class StylusDevicesControllerTest {
         assertThat(stylusPointerIconPref.isChecked()).isEqualTo(true);
         assertThat(Settings.Secure.getInt(mContext.getContentResolver(),
                 Secure.STYLUS_POINTER_ICON_ENABLED, -1)).isEqualTo(1);
+    }
+
+    @Test
+    public void stylusSettings_singleSystemHandler_passesSelectedDeviceAndUpdatesOnResume() {
+        when(mBluetoothDevice.getMetadata(BluetoothDevice.METADATA_DEVICE_TYPE)).thenReturn(
+                BluetoothDevice.DEVICE_TYPE_STYLUS.getBytes());
+        ResolveInfo handler = new ResolveInfo();
+        handler.activityInfo = new ActivityInfo();
+        handler.activityInfo.exported = true;
+        handler.activityInfo.name = "test.pen.Settings";
+        handler.activityInfo.packageName = "test.pen";
+        handler.nonLocalizedLabel = "Pen settings";
+        when(mPm.queryIntentActivities(
+                argThat((Intent i) -> "com.android.settings.action.STYLUS_SETTINGS"
+                        .equals(i.getAction())),
+                eq(PackageManager.MATCH_SYSTEM_ONLY | PackageManager.MATCH_DEFAULT_ONLY)))
+                .thenReturn(Collections.singletonList(handler))
+                .thenReturn(Arrays.asList(handler, handler))
+                .thenReturn(Collections.emptyList());
+        StylusDevicesController controller = new StylusDevicesController(
+                mContext, null, mCachedBluetoothDevice, mLifecycle);
+
+        showScreen(controller);
+        Preference entry = mScreen.findPreference(StylusDevicesController.KEY_STYLUS_SETTINGS);
+        assertThat(entry.getTitle()).isEqualTo("Pen settings");
+        Intent intent = entry.getIntent();
+        assertThat(intent.getComponent().getClassName()).isEqualTo("test.pen.Settings");
+        assertThat(intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class))
+                .isEqualTo(mBluetoothDevice);
+
+        controller.onResume();
+        assertNull(mScreen.findPreference(StylusDevicesController.KEY_STYLUS_SETTINGS));
+        controller.onResume();
+        assertNull(mScreen.findPreference(StylusDevicesController.KEY_STYLUS_SETTINGS));
     }
 
     private void showScreen(StylusDevicesController controller) {
