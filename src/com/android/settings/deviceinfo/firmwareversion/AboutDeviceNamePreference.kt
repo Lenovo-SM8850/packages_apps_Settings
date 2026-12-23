@@ -46,12 +46,9 @@ class AboutDeviceNamePreference :
 
     override fun tags(context: Context) = arrayOf(TAG_DEVICE_STATE_PREFERENCE)
 
-    // Tapping the entry launches the device changelog (nothing swallows the click).
+    // Tapping the entry opens the changelog in the updater (nothing swallows the click).
     override fun intent(context: Context): Intent? =
-        Intent().setClassName(
-            "com.android.settings",
-            "org.synkaeon.settings.fragments.about.ChangelogActivity",
-        )
+        Intent("org.synkaeon.updater.action.SHOW_CHANGELOG").setPackage("org.synkaeon.updater")
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
