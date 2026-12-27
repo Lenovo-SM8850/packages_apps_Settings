@@ -56,11 +56,17 @@ public class LongPressPowerIllustrationPreferenceController extends BasePreferen
     public void updateState(Preference preference) {
         super.updateState(preference);
 
-        ((IllustrationPreference) preference)
-                .setLottieAnimationResId(
-                        PowerMenuSettingsUtils.isLongPressPowerForAssistantEnabled(mContext)
-                                ? R.raw.lottie_long_press_power_for_assistant
-                                : R.raw.lottie_long_press_power_for_power_menu);
+        final boolean isAssistant =
+                PowerMenuSettingsUtils.isLongPressPowerForAssistantEnabled(mContext);
+        final IllustrationPreference illustration = (IllustrationPreference) preference;
+        illustration.setLottieAnimationResId(isAssistant
+                ? R.raw.lottie_long_press_power_for_assistant
+                : R.raw.lottie_long_press_power_for_power_menu);
+        illustration.setContentDescription(mContext.getString(
+                R.string.accessibility_illustration_content_description,
+                mContext.getText(isAssistant
+                        ? R.string.power_menu_long_press_for_assistant_title
+                        : R.string.power_menu_long_press_for_power_menu_title)));
     }
 
     @Override
