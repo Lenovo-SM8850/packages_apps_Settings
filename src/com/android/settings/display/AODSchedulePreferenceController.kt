@@ -25,7 +25,7 @@ import android.provider.Settings
 import com.android.settings.R
 import com.android.settings.core.BasePreferenceController
 
-class AODSchedulePreferenceController(
+open class AODSchedulePreferenceController(
     context: Context,
     key: String,
 ) : BasePreferenceController(context, key) {
