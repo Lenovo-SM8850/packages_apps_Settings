@@ -105,15 +105,15 @@ open class DisplayScreen :
                 {
                     +DarkModeScreen.KEY
                     +TextReadingScreen.KEY
+                    if (Flags.catalystScreensaver()) +ScreensaverScreen.KEY
                 }
             +Category(
                 "category_other",
                 R.string.category_other_purpose,
-                R.string.category_name_display_controls,
+                R.string.power_screen,
             ) order -150 +=
                 {
                     +PeakRefreshRateSwitchPreference()
-                    if (Flags.catalystScreensaver()) +ScreensaverScreen.KEY
                 }
         }
 

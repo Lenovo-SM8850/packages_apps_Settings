@@ -61,6 +61,8 @@ public class DisplaySettings extends DashboardFragment {
     static final String KEY_CATEGORY_OTHER = "category_other";
     @VisibleForTesting
     static final String KEY_CATEGORY_BRIGHTNESS = "category_brightness";
+    private static final String KEY_CATEGORY_TOUCH = "category_touch";
+    private static final String KEY_CATEGORY_WAKE = "category_wake";
 
     @Override
     public int getMetricsCategory() {
@@ -100,6 +102,8 @@ public class DisplaySettings extends DashboardFragment {
         super.onResume();
         updatePreferenceCategoryVisibility(KEY_CATEGORY_BRIGHTNESS);
         updatePreferenceCategoryVisibility(KEY_CATEGORY_OTHER);
+        updatePreferenceCategoryVisibility(KEY_CATEGORY_TOUCH);
+        updatePreferenceCategoryVisibility(KEY_CATEGORY_WAKE);
     }
 
     @Override
