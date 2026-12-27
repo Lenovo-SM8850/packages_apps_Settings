@@ -60,19 +60,18 @@
             settings:keywords="@string/keywords_language_and_region"
             settings:controller="com.android.settings.language.LanguageAndRegionPreferenceController"/>
 
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="interaction_category"
-        android:title="@string/interaction_category_title"
-        android:order="-380">
-
         <Preference
             android:key="game_controller_settings"
             android:title="@string/game_controller_settings_title"
             android:icon="@drawable/ic_default_controller"
             android:fragment="com.android.settings.input.gamecontroller.GameControllerListFragment"
             settings:controller="com.android.settings.input.gamecontroller.GameControllerSettingsController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="interaction_category"
+        android:title="@string/interaction_category_title"
+        android:order="-380">
 
         <Preference
             android:key="gesture_settings"
