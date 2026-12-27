@@ -6886,6 +6886,30 @@
                 android:value="org.synkaeon.settings.fragments.miscellaneous.SmartPixels" />
         </activity>
 
+        <!-- Wallpaper effects -->
+        <activity android:name=".Settings$WallpaperEffectsActivity"
+            android:label="@string/wallpaper_styles_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.settings.WALLPAPER_EFFECTS_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                android:value="org.synkaeon.settings.fragments.themes.Wallpaper" />
+        </activity>
+
+        <!-- Wallpaper Glymps -->
+        <activity android:name=".Settings$WallpaperGlympsActivity"
+            android:label="@string/lock_glymps_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.settings.WALLPAPER_GLYMPS_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                android:value="org.synkaeon.settings.fragments.themes.LockGlympsSettings" />
+        </activity>
+
         <!-- Provide direct entry into Dev settings - Running Services -->
         <activity android:name="Settings$DevRunningServicesActivity"
                 android:label="@string/runningservices_settings_title"

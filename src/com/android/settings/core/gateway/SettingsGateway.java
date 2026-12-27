@@ -256,6 +256,8 @@ import org.synkaeon.settings.SynkaeonSettings;
 import org.synkaeon.settings.display.refreshrate.ScreenRefreshRateFragment;
 import org.synkaeon.settings.fragments.miscellaneous.CloneManagerFragment;
 import org.synkaeon.settings.fragments.miscellaneous.SmartPixels;
+import org.synkaeon.settings.fragments.themes.LockGlympsSettings;
+import org.synkaeon.settings.fragments.themes.Wallpaper;
 
 public class SettingsGateway {
 
@@ -492,6 +494,8 @@ public class SettingsGateway {
         RunningServices.class.getName(),
         ScreenRefreshRateFragment.class.getName(),
         CloneManagerFragment.class.getName(),
+        Wallpaper.class.getName(),
+        LockGlympsSettings.class.getName(),
         AudioStreamsDashboardFragment.class.getName(),
         SystemHighlightPreferenceFragment.class.getName(),
         AppLockFragment.class.getName(),
