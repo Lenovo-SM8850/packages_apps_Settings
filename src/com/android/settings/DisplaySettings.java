@@ -28,11 +28,8 @@ import androidx.preference.PreferenceScreen;
 
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.display.BrightnessLevelPreferenceController;
-import com.android.settings.display.CameraGesturePreferenceController;
 import com.android.settings.display.DisplayScreen;
 import com.android.settings.display.ExternalDisplayPreferenceController;
-import com.android.settings.display.LiftToWakePreferenceController;
-import com.android.settings.display.TapToWakePreferenceController;
 import com.android.settings.display.BlurSettingsPreferenceController;
 import com.android.settings.display.ThemePreferenceController;
 import com.android.settings.display.VrDisplayPreferenceController;
@@ -64,7 +61,6 @@ public class DisplaySettings extends DashboardFragment {
     @VisibleForTesting
     static final String KEY_CATEGORY_BRIGHTNESS = "category_brightness";
     private static final String KEY_CATEGORY_TOUCH = "category_touch";
-    private static final String KEY_CATEGORY_WAKE = "category_wake";
 
     @Override
     public int getMetricsCategory() {
@@ -106,7 +102,6 @@ public class DisplaySettings extends DashboardFragment {
         updatePreferenceCategoryVisibility(KEY_CATEGORY_BRIGHTNESS);
         updatePreferenceCategoryVisibility(KEY_CATEGORY_OTHER);
         updatePreferenceCategoryVisibility(KEY_CATEGORY_TOUCH);
-        updatePreferenceCategoryVisibility(KEY_CATEGORY_WAKE);
     }
 
     @Override
@@ -154,9 +149,6 @@ public class DisplaySettings extends DashboardFragment {
     private static List<AbstractPreferenceController> buildPreferenceControllers(
             Context context, Lifecycle lifecycle) {
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
-        controllers.add(new CameraGesturePreferenceController(context));
-        controllers.add(new LiftToWakePreferenceController(context));
-        controllers.add(new TapToWakePreferenceController(context));
         controllers.add(new BlurSettingsPreferenceController(context));
         controllers.add(new VrDisplayPreferenceController(context));
         controllers.add(new ThemePreferenceController(context));

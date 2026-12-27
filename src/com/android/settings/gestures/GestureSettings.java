@@ -22,9 +22,14 @@ import android.hardware.display.AmbientDisplayConfiguration;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.display.CameraGesturePreferenceController;
+import com.android.settings.display.LiftToWakePreferenceController;
+import com.android.settings.display.TapToWakePreferenceController;
 import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.search.SearchIndexable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // LINT.IfChange
@@ -33,6 +38,8 @@ public class GestureSettings extends DashboardFragment {
 
     private static final String TAG = "GestureSettings";
     private static final String PREF_KEY_PREVENT_RINGING = "gesture_prevent_ringing_summary";
+    private static final String KEY_DOUBLE_TAP_SLEEP = "double_tap_sleep_gesture";
+    private static final String KEY_WAKE_WHEN_PLUGGED = "wake_when_plugged_or_unplugged";
 
     private AmbientDisplayConfiguration mAmbientDisplayConfig;
 
@@ -58,6 +65,19 @@ public class GestureSettings extends DashboardFragment {
         use(DoubleTapScreenPreferenceController.class).setConfig(getConfig(context));
     }
 
+    @Override
+    protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
+        return buildPreferenceControllers(context);
+    }
+
+    private static List<AbstractPreferenceController> buildPreferenceControllers(Context context) {
+        final List<AbstractPreferenceController> controllers = new ArrayList<>();
+        controllers.add(new TapToWakePreferenceController(context));
+        controllers.add(new LiftToWakePreferenceController(context));
+        controllers.add(new CameraGesturePreferenceController(context));
+        return controllers;
+    }
+
     private AmbientDisplayConfiguration getConfig(Context context) {
         if (mAmbientDisplayConfig == null) {
             mAmbientDisplayConfig = new AmbientDisplayConfiguration(context);
@@ -72,7 +92,21 @@ public class GestureSettings extends DashboardFragment {
                     final List<String> keys = super.getNonIndexableKeys(context);
                     // de-duplicated due to another same entry in Sound page
                     keys.add(PREF_KEY_PREVENT_RINGING);
+                    if (!context.getResources().getBoolean(
+                            org.lineageos.platform.internal.R.bool.config_dt2sGestureAvailable)) {
+                        keys.add(KEY_DOUBLE_TAP_SLEEP);
+                    }
+                    if (!context.getResources().getBoolean(
+                            R.bool.config_show_top_level_battery)) {
+                        keys.add(KEY_WAKE_WHEN_PLUGGED);
+                    }
                     return keys;
+                }
+
+                @Override
+                public List<AbstractPreferenceController> createPreferenceControllers(
+                        Context context) {
+                    return buildPreferenceControllers(context);
                 }
             };
 }

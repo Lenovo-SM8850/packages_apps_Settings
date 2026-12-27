@@ -1,0 +1,74 @@
+/*
+ * SPDX-FileCopyrightText: Evolution X
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.android.settings.core;
+
+import android.content.ContentResolver;
+import android.content.Context;
+import android.provider.Settings;
+
+import com.android.settings.R;
+
+/**
+ * A switch on a stored setting, with the default the setting's reader uses. Nothing is written
+ * until the user flips the switch.
+ */
+public class SettingSwitchPreferenceController extends TogglePreferenceController {
+
+    private enum Store { SYSTEM }
+
+    private record Setting(Store store, String name, boolean defaultValue, int menuKey) {}
+
+    private final Setting mSetting;
+
+    public SettingSwitchPreferenceController(Context context, String key) {
+        super(context, key);
+        mSetting = getSetting(key);
+    }
+
+    private static Setting getSetting(String key) {
+        return switch (key) {
+            case "gesture_shake_gestures_summary", "shake_gestures_enabled" ->
+                    new Setting(Store.SYSTEM, "shake_gestures_enabled", false,
+                            R.string.menu_key_system);
+            case "gesture_status_bar_brightness_summary", "status_bar_brightness_control" ->
+                    new Setting(Store.SYSTEM, "status_bar_brightness_control", false,
+                            R.string.menu_key_system);
+            case "status_bar_brightness_control_lockscreen" ->
+                    new Setting(Store.SYSTEM, key, false, R.string.menu_key_system);
+            default -> throw new IllegalArgumentException("No setting for " + key);
+        };
+    }
+
+    @Override
+    public int getAvailabilityStatus() {
+        return AVAILABLE;
+    }
+
+    @Override
+    public boolean isChecked() {
+        final ContentResolver resolver = mContext.getContentResolver();
+        final String name = mSetting.name();
+        final int fallback = mSetting.defaultValue() ? 1 : 0;
+        return switch (mSetting.store()) {
+            case SYSTEM -> Settings.System.getInt(resolver, name, fallback) != 0;
+        };
+    }
+
+    @Override
+    public boolean setChecked(boolean isChecked) {
+        final ContentResolver resolver = mContext.getContentResolver();
+        final String name = mSetting.name();
+        final int value = isChecked ? 1 : 0;
+        return switch (mSetting.store()) {
+            case SYSTEM -> Settings.System.putInt(resolver, name, value);
+        };
+    }
+
+    @Override
+    public int getSliceHighlightMenuRes() {
+        return mSetting.menuKey();
+    }
+}

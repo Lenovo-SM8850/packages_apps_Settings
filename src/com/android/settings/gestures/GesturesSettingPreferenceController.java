@@ -22,6 +22,9 @@ import android.hardware.display.AmbientDisplayConfiguration;
 import androidx.annotation.NonNull;
 
 import com.android.settings.core.BasePreferenceController;
+import com.android.settings.display.CameraGesturePreferenceController;
+import com.android.settings.display.LiftToWakePreferenceController;
+import com.android.settings.display.TapToWakePreferenceController;
 import com.android.settingslib.core.AbstractPreferenceController;
 
 import java.util.ArrayList;
@@ -85,6 +88,11 @@ public class GesturesSettingPreferenceController extends BasePreferenceControlle
         controllers.add(new DoubleTapScreenPreferenceController(context, FAKE_PREF_KEY)
                 .setConfig(ambientDisplayConfiguration));
         controllers.add(new PreventRingingParentPreferenceController(context, FAKE_PREF_KEY));
+        controllers.add(new TapToWakePreferenceController(context));
+        controllers.add(new LiftToWakePreferenceController(context));
+        controllers.add(new CameraGesturePreferenceController(context));
+        // Available on every device, as are the shake and status bar gestures.
+        controllers.add(new ThreeFingerSwipePreferenceController(context, FAKE_PREF_KEY));
         return controllers;
     }
 }

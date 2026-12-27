@@ -358,39 +358,4 @@
             settings:searchable="false"
             settings:controller="com.android.settings.gestures.GesturesSettingPreferenceController"/>
     </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="category_wake"
-        android:title="@string/screen_on_off_category_title"
-        android:order="-140">
-
-        <SwitchPreferenceCompat
-            android:key="tap_to_wake"
-            android:title="@string/tap_to_wake"
-            android:summary="@string/tap_to_wake_summary"/>
-
-        <SwitchPreferenceCompat
-            android:key="lift_to_wake"
-            android:title="@string/lift_to_wake_title"/>
-
-        <!-- Double tap to sleep -->
-        <lineageos.preference.LineageSystemSettingSwitchPreference
-            android:key="double_tap_sleep_gesture"
-            android:title="@string/status_bar_double_tap_to_sleep_title"
-            android:summary="@string/status_bar_double_tap_to_sleep_summary"
-            android:defaultValue="@*lineageos.platform:bool/config_dt2sGestureEnabledByDefault"
-            settings:requiresConfig="@*lineageos.platform:bool/config_dt2sGestureAvailable" />
-
-        <lineageos.preference.LineageGlobalSettingSwitchPreference
-            android:key="wake_when_plugged_or_unplugged"
-            android:title="@string/wake_when_plugged_or_unplugged_title"
-            android:summary="@string/wake_when_plugged_or_unplugged_summary"
-            android:defaultValue="@*android:bool/config_unplugTurnsOnScreen"
-            settings:requiresConfig="@bool/config_show_top_level_battery" />
-
-        <SwitchPreferenceCompat
-            android:key="camera_gesture"
-            android:title="@string/camera_gesture_title"
-            android:summary="@string/camera_gesture_desc"/>
-    </PreferenceCategory>
 </PreferenceScreen>

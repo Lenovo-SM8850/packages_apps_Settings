@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="three_finger_swipe_settings"
+    android:title="@string/three_fingers_swipe_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="three_finger_swipe_video"
+        settings:searchable="false"
+        settings:lottie_rawRes="@raw/lottie_three_finger_swipe" />
+
+    <org.synkaeon.settings.preferences.PickerListPreference
+        android:key="three_fingers_swipe"
+        android:dialogTitle="@string/three_fingers_swipe_title"
+        android:title="@string/three_fingers_swipe_title"
+        android:entries="@array/three_fingers_swipe_action_entries"
+        android:entryValues="@array/three_fingers_swipe_action_values"
+        android:persistent="false" />
+
+</PreferenceScreen>

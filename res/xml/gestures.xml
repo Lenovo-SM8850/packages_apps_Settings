@@ -49,12 +49,29 @@
         android:key="gesture_screen_on_off_category"
         android:title="@string/screen_on_off_category_title"
         settings:controller="com.android.settings.widget.SystemCategoryController">
+        <SwitchPreferenceCompat
+            android:key="tap_to_wake"
+            android:title="@string/tap_to_wake"
+            android:summary="@string/tap_to_wake_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="lift_to_wake"
+            android:title="@string/lift_to_wake_title" />
+
         <Preference
             android:key="gesture_double_tap_screen_to_sleep_summary"
             android:title="@string/double_tap_screen_to_sleep_title"
             android:fragment="com.android.settings.gestures.DoubleTapScreenToSleepSettings"
             settings:searchable="false"
             settings:controller="com.android.settings.gestures.DoubleTapScreenToSleepPreferenceController" />
+
+        <!-- Double tap to sleep -->
+        <lineageos.preference.LineageSystemSettingSwitchPreference
+            android:key="double_tap_sleep_gesture"
+            android:title="@string/status_bar_double_tap_to_sleep_title"
+            android:summary="@string/status_bar_double_tap_to_sleep_summary"
+            android:defaultValue="@*lineageos.platform:bool/config_dt2sGestureEnabledByDefault"
+            settings:requiresConfig="@*lineageos.platform:bool/config_dt2sGestureAvailable" />
 
         <com.android.settingslib.PrimarySwitchPreference
             android:key="gesture_tap"
@@ -83,12 +100,53 @@
             android:fragment="com.android.settings.gestures.PickupGestureSettings"
             settings:searchable="false"
             settings:controller="com.android.settings.gestures.PickupGesturePreferenceController" />
+
+        <lineageos.preference.LineageGlobalSettingSwitchPreference
+            android:key="wake_when_plugged_or_unplugged"
+            android:title="@string/wake_when_plugged_or_unplugged_title"
+            android:summary="@string/wake_when_plugged_or_unplugged_summary"
+            android:defaultValue="@*android:bool/config_unplugTurnsOnScreen"
+            settings:requiresConfig="@bool/config_show_top_level_battery" />
     </PreferenceCategory>
 
     <PreferenceCategory
         android:key="gesture_gestures_category"
         android:title="@string/gesture_preference_title"
         settings:controller="com.android.settings.widget.SystemCategoryController">
+        <Preference
+            android:key="gesture_three_finger_swipe_summary"
+            android:title="@string/three_fingers_swipe_title"
+            android:fragment="com.android.settings.gestures.ThreeFingerSwipeSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.ThreeFingerSwipePreferenceController" />
+
+        <com.android.settingslib.PrimarySwitchPreference
+            android:key="gesture_shake_gestures_summary"
+            android:title="@string/shake_gestures_enabled_title"
+            android:summary="@string/shake_gestures_enabled_summary"
+            android:fragment="com.android.settings.gestures.ShakeGestureSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.core.SettingSwitchPreferenceController" />
+
+        <!-- Triple tap status bar action -->
+        <org.synkaeon.settings.preferences.SystemSettingListPreference
+            android:key="status_bar_triple_tap_action"
+            android:title="@string/status_bar_triple_tap_title"
+            android:dialogTitle="@string/status_bar_triple_tap_title"
+            android:entries="@array/gesture_action_entries"
+            android:entryValues="@array/gesture_action_values"
+            android:summary="%s"
+            android:defaultValue="0" />
+
+        <!-- Status bar brightness control -->
+        <com.android.settingslib.PrimarySwitchPreference
+            android:key="gesture_status_bar_brightness_summary"
+            android:title="@string/status_bar_toggle_brightness_title"
+            android:summary="@string/status_bar_toggle_brightness_summary"
+            android:fragment="com.android.settings.gestures.StatusBarBrightnessSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.core.SettingSwitchPreferenceController" />
+
         <Preference
             android:key="gesture_swipe_down_fingerprint_input_summary"
             android:title="@string/fingerprint_swipe_for_notifications_title"
@@ -102,6 +160,11 @@
             android:fragment="com.android.settings.gestures.DoubleTwistGestureSettings"
             settings:searchable="false"
             settings:controller="com.android.settings.gestures.DoubleTwistPreferenceController" />
+
+        <SwitchPreferenceCompat
+            android:key="camera_gesture"
+            android:title="@string/camera_gesture_title"
+            android:summary="@string/camera_gesture_desc" />
 
         <Preference
             android:key="gesture_one_handed"

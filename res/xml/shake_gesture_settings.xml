@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="shake_gesture_settings"
+    android:title="@string/shake_gestures_enabled_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="shake_gestures_enabled"
+        android:title="@string/shake_gestures_enabled_title"
+        android:summary="@string/shake_gestures_enabled_summary"
+        android:persistent="false"
+        settings:controller="com.android.settings.core.SettingSwitchPreferenceController" />
+
+    <org.synkaeon.settings.preferences.LineageSystemSettingPickerListPreference
+        android:key="shake_gestures_action"
+        android:title="@string/shake_gestures_action_title"
+        android:summary="%s"
+        android:dialogTitle="@string/shake_gestures_action_title"
+        android:entries="@array/gesture_action_entries"
+        android:entryValues="@array/gesture_action_values"
+        android:defaultValue="0"
+        android:dependency="shake_gestures_enabled" />
+
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+        android:key="shake_gestures_intensity"
+        android:title="@string/shake_gestures_intensity_title"
+        android:summary="@string/shake_gestures_intensity_summary"
+        android:dependency="shake_gestures_enabled"
+        android:defaultValue="3"
+        settings:interval="1"
+        android:max="12"
+        android:min="1" />
+
+</PreferenceScreen>

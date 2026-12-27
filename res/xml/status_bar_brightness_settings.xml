@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="status_bar_brightness_settings"
+    android:title="@string/status_bar_toggle_brightness_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="status_bar_brightness_video"
+        settings:searchable="false"
+        settings:lottie_rawRes="@raw/lottie_status_bar_brightness" />
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="status_bar_brightness_control"
+        android:title="@string/status_bar_toggle_brightness_title"
+        android:summary="@string/status_bar_toggle_brightness_summary"
+        android:persistent="false"
+        settings:controller="com.android.settings.core.SettingSwitchPreferenceController" />
+
+    <SwitchPreferenceCompat
+        android:key="status_bar_brightness_control_lockscreen"
+        android:title="@string/status_bar_toggle_brightness_lockscreen_title"
+        android:summary="@string/status_bar_toggle_brightness_lockscreen_summary"
+        android:persistent="false"
+        settings:controller="com.android.settings.core.SettingSwitchPreferenceController"
+        android:dependency="status_bar_brightness_control" />
+
+</PreferenceScreen>
