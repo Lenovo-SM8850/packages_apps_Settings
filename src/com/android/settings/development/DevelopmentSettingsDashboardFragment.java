@@ -680,6 +680,11 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
         controllers.add(new GrammaticalGenderPreferenceController(context));
         controllers.add(new SensitiveContentProtectionPreferenceController(context));
         controllers.add(new ShadeDisplayAwarenessPreferenceController(context));
+        controllers.add(new SelfStoredPreferenceController(context, "pm_downgrade_allowed"));
+        controllers.add(new SelfStoredPreferenceController(context,
+                "persist.sys.pairip.activity.block"));
+        controllers.add(new SelfStoredPreferenceController(context, "hide_screen_capture_status"));
+        controllers.add(new SelfStoredPreferenceController(context, "window_ignore_secure"));
 
         return controllers;
     }

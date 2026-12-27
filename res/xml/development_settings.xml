@@ -651,6 +651,18 @@
             android:title="@string/enable_webapp_minter_title"
             android:summary="@string/enable_webapp_minter_summary" />
 
+        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
+            android:key="pm_downgrade_allowed"
+            android:title="@string/miscellaneous_app_downgrade_title"
+            android:summary="@string/miscellaneous_app_downgrade_summary"
+            android:defaultValue="false" />
+
+        <org.synkaeon.settings.preferences.SystemPropertySwitchPreference
+            android:key="persist.sys.pairip.activity.block"
+            android:title="@string/miscellaneous_pairip_activity_block_title"
+            android:summary="@string/miscellaneous_pairip_activity_block_summary"
+            android:defaultValue="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -683,6 +695,18 @@
         <SwitchPreferenceCompat
             android:key="force_desktop_mode_on_external_displays"
             android:title="@string/enable_desktop_mode_on_secondary_display"/>
+
+        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
+            android:key="hide_screen_capture_status"
+            android:title="@string/hide_screen_capture_status_title"
+            android:summary="@string/hide_screen_capture_status_summary"
+            android:defaultValue="false" />
+
+        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
+            android:key="window_ignore_secure"
+            android:title="@string/miscellaneous_ignore_window_secure_title"
+            android:summary="@string/miscellaneous_ignore_window_secure_summary"
+            android:defaultValue="false" />
 
 
     </PreferenceCategory>
