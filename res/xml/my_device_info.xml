@@ -165,6 +165,14 @@
             settings:isPreferenceVisible="@bool/config_show_sim_info"
             settings:controller="com.android.settings.deviceinfo.imei.ImeiInfoPreferenceController"/>
 
+        <!-- Synkaeon -->
+        <Preference
+            android:key="about"
+            android:order="40"
+            android:title="@string/about_title"
+            android:summary="@string/about_summary"
+            android:fragment="org.synkaeon.settings.fragments.about.About"/>
+
         <!-- Android version -->
         <Preference
             android:key="firmware_version"
