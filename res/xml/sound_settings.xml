@@ -261,6 +261,22 @@
             android:title="@string/screen_locking_sounds_title"
             android:order="-45"/>
 
+        <!-- Lock sound -->
+        <org.synkaeon.settings.preferences.SoundPickerPreference
+            android:key="lock_sound"
+            android:title="@string/themes_lock_sound_title"
+            android:defaultValue="/product/media/audio/ui/Lock.ogg"
+            android:order="-44"
+            settings:controller="com.android.settings.notification.LockSoundPreferenceController"/>
+
+        <!-- Unlock sound -->
+        <org.synkaeon.settings.preferences.SoundPickerPreference
+            android:key="unlock_sound"
+            android:title="@string/themes_unlock_sound_title"
+            android:defaultValue="/product/media/audio/ui/Unlock.ogg"
+            android:order="-43"
+            settings:controller="com.android.settings.notification.LockSoundPreferenceController"/>
+
         <!-- Charging sounds -->
         <SwitchPreferenceCompat
             android:key="charging_sounds_enabled"
