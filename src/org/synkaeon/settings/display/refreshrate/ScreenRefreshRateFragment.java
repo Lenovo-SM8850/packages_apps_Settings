@@ -23,6 +23,7 @@ import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
+import com.android.settingslib.widget.IllustrationPreference;
 
 @SearchIndexable
 public class ScreenRefreshRateFragment extends DashboardFragment {
@@ -61,6 +62,13 @@ public class ScreenRefreshRateFragment extends DashboardFragment {
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         mObserver.register(getContext().getContentResolver());
+
+        final IllustrationPreference illustration = findPreference("screen_refresh_rate");
+        if (illustration != null) {
+            illustration.setContentDescription(getString(
+                    R.string.accessibility_illustration_content_description,
+                    getText(R.string.screen_refresh_rate_title)));
+        }
     }
 
     @Override
