@@ -17,4 +17,11 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/usb_pref">
+
+    <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+        android:key="usb_mode_picker_enabled"
+        android:title="@string/usb_mode_picker_enabled_title"
+        android:summary="@string/usb_mode_picker_enabled_summary"
+        android:defaultValue="true" />
+
 </PreferenceScreen>

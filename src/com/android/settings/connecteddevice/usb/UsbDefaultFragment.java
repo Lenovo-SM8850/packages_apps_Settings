@@ -33,8 +33,10 @@ import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.Utils;
+import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.widget.RadioButtonPickerFragment;
 import com.android.settingslib.RestrictedSelectorWithWidgetPreference;
+import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.CandidateInfo;
 import com.android.settingslib.widget.FooterPreference;
 
@@ -45,6 +47,7 @@ import java.util.List;
 /**
  * Provides options for selecting the default USB mode.
  */
+@SearchIndexable
 public class UsbDefaultFragment extends RadioButtonPickerFragment {
 
     private static final String TAG = "UsbDefaultFragment";
@@ -118,6 +121,12 @@ public class UsbDefaultFragment extends RadioButtonPickerFragment {
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.usb_default_fragment;
+    }
+
+    @Override
+    protected void addStaticPreferences(PreferenceScreen screen) {
+        // The picker clears the screen, including the rows inflated from the page XML.
+        addPreferencesFromResource(getPreferenceScreenResId());
     }
 
     @Override
@@ -229,4 +238,7 @@ public class UsbDefaultFragment extends RadioButtonPickerFragment {
             }
         }
     }
+
+    public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
+            new BaseSearchIndexProvider(R.xml.usb_default_fragment);
 }
