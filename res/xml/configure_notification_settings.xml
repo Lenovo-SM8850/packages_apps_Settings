@@ -33,6 +33,7 @@
                 android:name="classname"
                 android:value="com.android.settings.Settings$NotificationAppListActivity"/>
         </Preference>
+
         <Preference
             android:key="notification_history"
             android:order="2"
@@ -45,9 +46,17 @@
         </Preference>
 
         <Preference
+            android:key="notification_access"
+            android:order="3"
+            android:title="@string/manage_notification_access_title"
+            android:summary="@string/manage_notification_access_summary"
+            android:fragment="com.android.settings.notification.NotificationAccessSettings"
+            settings:controller="com.android.settings.applications.specialaccess.notificationaccess.NotificationAccessController" />
+
+        <Preference
             android:fragment="com.android.settings.notification.IntelligencePreferenceFragment"
             android:key="intelligence_notifications_preference"
-            android:order="3"
+            android:order="4"
             android:persistent="false"
             android:title="@string/notification_intelligence_title"
             settings:controller="com.android.settings.notification.IntelligencePreferenceController"/>
@@ -55,7 +64,7 @@
         <Preference
             android:fragment="com.android.settings.notification.SummarizationPreferenceFragment"
             android:key="summarization_notifications_preference"
-            android:order="4"
+            android:order="5"
             android:persistent="false"
             android:title="@string/notification_summarization_title"
             settings:controller="com.android.settings.notification.SummarizationPreferenceController"/>
@@ -64,9 +73,28 @@
             android:fragment="com.android.settings.notification.BundlePreferenceFragment"
             android:key="bundle_notifications_preference"
             android:persistent="false"
-            android:order="5"
+            android:order="6"
             android:title="@string/notification_bundle_title"
             settings:controller="com.android.settings.notification.BundlePreferenceController"/>
+
+        <SwitchPreferenceCompat
+            android:key="notification_assistant"
+            android:order="7"
+            android:title="@string/notification_assistant_title"
+            android:summary="@string/notification_assistant_summary"
+            settings:controller="com.android.settings.notification.NotificationAssistantPreferenceController"/>
+
+        <com.android.settingslib.RestrictedPreference
+            android:key="app_and_notif_cell_broadcast_settings"
+            android:order="8"
+            android:title="@string/cell_broadcast_settings"
+            settings:useAdminDisabledSummary="true">
+
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="@string/config_cell_broadcast_receiver_package"
+                android:targetClass="com.android.cellbroadcastreceiver.CellBroadcastSettings"/>
+        </com.android.settingslib.RestrictedPreference>
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -92,25 +120,18 @@
 
     <PreferenceCategory
         android:key="configure_notifications_lock"
-        android:title="@string/lock_screen_notifications_title">
-        <Preference
-            android:key="notification_access"
-            android:order="12"
-            android:title="@string/manage_notification_access_title"
-            android:summary="@string/manage_notification_access_summary"
-            android:fragment="com.android.settings.notification.NotificationAccessSettings"
-            settings:controller="com.android.settings.applications.specialaccess.notificationaccess.NotificationAccessController" />
+        android:title="@string/lockscreen_settings_title">
         <!-- When device is locked -->
         <com.android.settings.RestrictedListPreference
             android:key="lock_screen_notifications"
-            android:order="13"
+            android:order="11"
             android:title="@string/lock_screen_notifs_title"
             android:singleLineTitle="false"
             android:summary="@string/summary_placeholder" />
 
         <Preference
             android:key="lock_screen_notifications_page"
-            android:order="14"
+            android:order="12"
             android:persistent="false"
             android:title="@string/lock_screen_notifs_title"
             android:fragment="com.android.settings.notification.LockScreenNotificationsPreferencePageFragment"
@@ -118,17 +139,33 @@
 
         <com.android.settingslib.RestrictedSwitchPreference
             android:key="lock_screen_redact"
-            android:order="15"
+            android:order="13"
             android:title="@string/lock_screen_notifs_redact"
             android:summary="@string/lock_screen_notifs_redact_summary"
             settings:controller="com.android.settings.notification.RedactNotificationPreferenceController" />
 
         <com.android.settingslib.RestrictedSwitchPreference
             android:key="lock_screen_work_redact"
-            android:order="16"
+            android:order="14"
             android:title="@string/lock_screen_notifs_redact_work"
             android:summary="@string/lock_screen_notifs_redact_work_summary"
             settings:controller="com.android.settings.notification.RedactNotificationPreferenceController" />
+
+        <SwitchPreferenceCompat
+            android:key="lock_screen_notif_minimalism"
+            android:order="15"
+            android:title="@string/lock_screen_notif_minimalism"
+            android:summary="@string/lock_screen_notif_minimalism_summary"
+            settings:controller="com.android.settings.notification.LockscreenNotificationMinimalismPreferenceController"
+            />
+
+        <SwitchPreferenceCompat
+            android:key="lock_screen_show_only_unseen_notifs"
+            android:order="16"
+            android:title="@string/unseen_notifs_lock_screen"
+            android:summary="@string/unseen_notifs_lock_screen_summary"
+            settings:controller="com.android.settings.notification.ShowOnlyUnseenNotificationsOnLockscreenPreferenceController"
+        />
 
         <com.android.settingslib.RestrictedSwitchPreference
             android:key="notification_lockscreen_bypass"
@@ -137,7 +174,6 @@
             android:summary="@string/lockscreen_bypass_summary"
             settings:searchable="false"
             settings:controller="com.android.settings.biometrics.face.FaceSettingsLockscreenBypassPreferenceController" />
-
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -146,42 +182,21 @@
         settings:controller="com.android.settings.notification.syncacrossdevices.SyncAcrossDevicesPreferenceController"/>
 
     <PreferenceCategory
-        android:key="advanced_section_header"
-        android:title="@string/advanced_section_header">
-
-        <!--Adaptive Notifications-->
-        <Preference
-            android:fragment="com.android.settings.notification.PoliteNotificationsPreferenceFragment"
-            android:key="polite_notifications_preference"
-            android:order="18"
-            android:persistent="false"
-            android:title="@string/notification_polite_title"
-            settings:controller="com.android.settings.notification.PoliteNotificationsPreferenceController" />
-
-        <SwitchPreferenceCompat
-            android:key="lock_screen_notif_minimalism"
-            android:order="20"
-            android:title="@string/lock_screen_notif_minimalism"
-            android:summary="@string/lock_screen_notif_minimalism_summary"
-            settings:controller="com.android.settings.notification.LockscreenNotificationMinimalismPreferenceController"
-            />
-
-        <SwitchPreferenceCompat
-            android:key="lock_screen_show_only_unseen_notifs"
+        android:key="notification_display_category"
+        android:title="@string/display_category_title">
+        <!-- Heads up -->
+        <lineageos.preference.GlobalSettingSwitchPreference
+            android:key="heads_up_notifications_enabled"
             android:order="21"
-            android:title="@string/unseen_notifs_lock_screen"
-            android:summary="@string/unseen_notifs_lock_screen_summary"
-            settings:controller="com.android.settings.notification.ShowOnlyUnseenNotificationsOnLockscreenPreferenceController"
-        />
+            android:title="@string/heads_up_notifications_enabled_title"
+            android:summary="@string/heads_up_notifications_enabled_summary" />
 
         <Preference
-            android:fragment="com.android.settings.accessibility.FlashNotificationsPreferenceFragment"
-            android:key="flash_notifications_preference"
+            android:key="shade_panels_settings"
+            android:title="@string/shade_panels_title"
             android:order="22"
-            android:persistent="false"
-            android:title="@string/flash_notifications_title"
-            settings:searchable="false"
-            settings:controller="com.android.settings.accessibility.FlashNotificationsPreferenceController" />
+            android:fragment="com.android.settings.system.ShadePanelsFragment"
+            settings:controller="com.android.settings.system.ShadePanelsPreferenceController"/>
 
         <Preference
             android:key="status_bar_settings"
@@ -190,65 +205,54 @@
             android:fragment="com.android.settings.notification.StatusBarSettings"
             settings:controller="com.android.settings.notification.StatusBarSettingsPreferenceController" />
 
-
-        <com.android.settingslib.RestrictedPreference
-            android:key="app_and_notif_cell_broadcast_settings"
-            android:order="24"
-            android:title="@string/cell_broadcast_settings"
-            settings:useAdminDisabledSummary="true">
-
-            <intent
-                android:action="android.intent.action.MAIN"
-                android:targetPackage="@string/config_cell_broadcast_receiver_package"
-                android:targetClass="com.android.cellbroadcastreceiver.CellBroadcastSettings"/>
-        </com.android.settingslib.RestrictedPreference>
-
-        <Preference
-            android:key="shade_panels_settings"
-            android:title="@string/shade_panels_title"
-            android:order="24"
-            android:fragment="com.android.settings.system.ShadePanelsFragment"
-            settings:controller="com.android.settings.system.ShadePanelsPreferenceController"/>
-
         <SwitchPreferenceCompat
              android:key="silent_icons"
-             android:order="25"
+             android:order="24"
              android:title="@string/silent_notifications_status_bar"
              settings:controller="com.android.settings.notification.SilentStatusBarPreferenceController"/>
+
+        <!-- Notification badging -->
+        <SwitchPreferenceCompat
+            android:key="notification_badging"
+            android:order="25"
+            android:title="@string/notification_badging_title"
+            settings:controller="com.android.settings.notification.BadgingNotificationPreferenceController"/>
 
         <SwitchPreferenceCompat
             android:key="show_snooze_options"
             android:order="26"
             android:title="@string/snooze_options_title"
             settings:controller="com.android.settings.notification.SnoozeNotificationPreferenceController" />
+    </PreferenceCategory>
 
-        <!-- Notification badging -->
-        <SwitchPreferenceCompat
-            android:key="notification_badging"
-            android:order="27"
-            android:title="@string/notification_badging_title"
-            settings:controller="com.android.settings.notification.BadgingNotificationPreferenceController"/>
+    <PreferenceCategory
+        android:key="advanced_section_header"
+        android:title="@string/sound_and_lights_category_title">
+
+        <!--Adaptive Notifications-->
+        <Preference
+            android:fragment="com.android.settings.notification.PoliteNotificationsPreferenceFragment"
+            android:key="polite_notifications_preference"
+            android:order="31"
+            android:persistent="false"
+            android:title="@string/notification_polite_title"
+            settings:controller="com.android.settings.notification.PoliteNotificationsPreferenceController" />
+
+        <Preference
+            android:fragment="com.android.settings.accessibility.FlashNotificationsPreferenceFragment"
+            android:key="flash_notifications_preference"
+            android:order="32"
+            android:persistent="false"
+            android:title="@string/flash_notifications_title"
+            settings:searchable="false"
+            settings:controller="com.android.settings.accessibility.FlashNotificationsPreferenceController" />
 
         <!-- Pulse notification light, on devices that support it -->
         <SwitchPreferenceCompat
             android:key="notification_pulse"
-            android:order="28"
+            android:order="33"
             android:title="@string/notification_pulse_title"
             settings:controller="com.android.settings.notification.PulseNotificationPreferenceController"/>
-
-        <SwitchPreferenceCompat
-            android:key="notification_assistant"
-            android:order="29"
-            android:title="@string/notification_assistant_title"
-            android:summary="@string/notification_assistant_summary"
-            settings:controller="com.android.settings.notification.NotificationAssistantPreferenceController"/>
-
-        <!-- Heads up -->
-        <lineageos.preference.GlobalSettingSwitchPreference
-            android:key="heads_up_notifications_enabled"
-            android:order="30"
-            android:title="@string/heads_up_notifications_enabled_title"
-            android:summary="@string/heads_up_notifications_enabled_summary" />
 
         <!-- Notification lights -->
         <lineageos.preference.LineagePartsPreference
