@@ -286,6 +286,12 @@
             android:key="vr_display_pref"
             android:title="@string/display_vr_pref_title"
             android:fragment="com.android.settings.display.VrDisplayPreferencePicker"/>
+
+        <Preference
+            android:key="lights_settings"
+            android:title="@string/lights_settings_title"
+            android:fragment="com.android.settings.display.LightsSettings"
+            settings:controller="com.android.settings.display.LightsSettingsPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory

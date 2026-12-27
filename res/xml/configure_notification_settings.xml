@@ -246,18 +246,5 @@
             android:title="@string/flash_notifications_title"
             settings:searchable="false"
             settings:controller="com.android.settings.accessibility.FlashNotificationsPreferenceController" />
-
-        <!-- Pulse notification light, on devices that support it -->
-        <SwitchPreferenceCompat
-            android:key="notification_pulse"
-            android:order="33"
-            android:title="@string/notification_pulse_title"
-            settings:controller="com.android.settings.notification.PulseNotificationPreferenceController"/>
-
-        <!-- Notification lights -->
-        <lineageos.preference.LineagePartsPreference
-            android:key="notification_lights"
-            settings:requiresConfig="@*android:bool/config_intrusiveNotificationLed"
-            settings:replacesKey="notification_pulse" />
     </PreferenceCategory>
 </PreferenceScreen>

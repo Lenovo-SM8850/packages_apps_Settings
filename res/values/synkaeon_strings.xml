@@ -53,6 +53,9 @@
     <!-- Notification settings screen, category for sounds and lights -->
     <string name="sound_and_lights_category_title">Sound &amp; lights</string>
 
+    <!-- Display settings screen, lights page -->
+    <string name="lights_settings_title">Lights</string>
+
     <!-- Ambient wake toggles -->
     <string name="doze_gesture_ambient_title">Show Ambient</string>
     <string name="doze_gesture_ambient_summary">Show Ambient Display instead of fully waking the screen up</string>

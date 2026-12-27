@@ -427,6 +427,11 @@ public class Settings extends SettingsActivity {
         /* empty */
     }
 
+    /** Activity for the lights settings. */
+    public static class LightsSettingsActivity extends SettingsActivity {
+        /* empty */
+    }
+
     /** Activity for the security dashboard. */
     public static class SecurityDashboardActivity extends SettingsActivity {
 
