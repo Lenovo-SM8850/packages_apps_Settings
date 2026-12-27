@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="heads_up_notification_settings"
+    android:title="@string/heads_up_notifications_enabled_title">
+
+    <!-- Its own key keeps the row that opens this page in search -->
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="heads_up_notifications_main_switch"
+        android:title="@string/heads_up_notifications_enabled_title"
+        settings:searchable="false"
+        settings:controller="com.android.settings.notification.HeadsUpNotificationPreferenceController" />
+
+    <SwitchPreferenceCompat
+        android:key="persist.sys.compact_heads_up_notification.always_show"
+        android:title="@string/compact_heads_up_notifications_enabled_title"
+        android:summary="@string/compact_heads_up_notifications_enabled_summary"
+        android:persistent="false"
+        settings:controller="com.android.settings.core.SettingSwitchPreferenceController"
+        android:dependency="heads_up_notifications_main_switch" />
+
+    <SwitchPreferenceCompat
+        android:key="less_boring_heads_up"
+        android:title="@string/notifications_less_boring_heads_up_title"
+        android:summary="@string/notifications_less_boring_heads_up_summary"
+        android:persistent="false"
+        settings:controller="com.android.settings.core.SettingSwitchPreferenceController"
+        android:dependency="heads_up_notifications_main_switch" />
+
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+        android:key="heads_up_timeout"
+        android:title="@string/notification_heads_up_timeout_title"
+        android:summary="@string/notification_heads_up_timeout_summary"
+        android:defaultValue="5"
+        android:max="10"
+        settings:min="1"
+        settings:units="@string/unit_seconds"
+        android:dependency="heads_up_notifications_main_switch" />
+
+</PreferenceScreen>

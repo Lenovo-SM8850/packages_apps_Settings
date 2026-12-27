@@ -7,9 +7,11 @@ package com.android.settings.core;
 
 import android.content.ContentResolver;
 import android.content.Context;
+import android.os.SystemProperties;
 import android.provider.Settings;
 
 import com.android.settings.R;
+import com.android.settingslib.development.SystemPropPoker;
 
 import lineageos.providers.LineageSettings;
 
@@ -19,7 +21,7 @@ import lineageos.providers.LineageSettings;
  */
 public class SettingSwitchPreferenceController extends TogglePreferenceController {
 
-    private enum Store { SYSTEM, SECURE, GLOBAL, LINEAGE_SECURE }
+    private enum Store { SYSTEM, SECURE, GLOBAL, LINEAGE_SECURE, PROPERTY }
 
     private record Setting(Store store, String name, boolean defaultValue, int menuKey) {}
 
@@ -52,6 +54,10 @@ public class SettingSwitchPreferenceController extends TogglePreferenceControlle
                     new Setting(Store.SYSTEM, key, true, R.string.menu_key_system);
             case "screenshot_flash_enabled" ->
                     new Setting(Store.GLOBAL, key, true, R.string.menu_key_system);
+            case "less_boring_heads_up" ->
+                    new Setting(Store.SYSTEM, key, false, R.string.menu_key_notifications);
+            case "persist.sys.compact_heads_up_notification.always_show" ->
+                    new Setting(Store.PROPERTY, key, false, R.string.menu_key_notifications);
             default -> throw new IllegalArgumentException("No setting for " + key);
         };
     }
@@ -72,6 +78,7 @@ public class SettingSwitchPreferenceController extends TogglePreferenceControlle
             case GLOBAL -> Settings.Global.getInt(resolver, name, fallback) != 0;
             case LINEAGE_SECURE ->
                     LineageSettings.Secure.getInt(resolver, name, fallback) != 0;
+            case PROPERTY -> SystemProperties.getBoolean(name, mSetting.defaultValue());
         };
     }
 
@@ -85,6 +92,11 @@ public class SettingSwitchPreferenceController extends TogglePreferenceControlle
             case SECURE -> Settings.Secure.putInt(resolver, name, value);
             case GLOBAL -> Settings.Global.putInt(resolver, name, value);
             case LINEAGE_SECURE -> LineageSettings.Secure.putInt(resolver, name, value);
+            case PROPERTY -> {
+                SystemProperties.set(name, Boolean.toString(isChecked));
+                SystemPropPoker.getInstance().poke();
+                yield true;
+            }
         };
     }
 
