@@ -21,8 +21,8 @@
     android:title="@string/lockscreen_settings_title">
 
     <PreferenceCategory
-        android:key="lockscreen_what_to_show"
-        android:title="@string/lockscreen_settings_what_to_show_category">
+        android:key="lockscreen_notifications_category"
+        android:title="@string/configure_notification_settings">
         <com.android.settings.RestrictedListPreference
             android:key="security_setting_lock_screen_notif"
             android:title="@string/lock_screen_notifications_title"
@@ -34,7 +34,11 @@
             android:title="@string/lock_screen_notifs_title"
             android:fragment="com.android.settings.notification.LockScreenNotificationsPreferencePageFragment"
             settings:controller="com.android.settings.notification.LockScreenNotificationsPreferencePageController" />
+    </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="lockscreen_what_to_show"
+        android:title="@string/lockscreen_settings_what_to_show_category">
         <com.android.settingslib.RestrictedSwitchPreference
             android:key="security_display_lockscreen_bypass"
             android:title="@string/lockscreen_bypass_title"
