@@ -20,6 +20,7 @@ import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.hardware.display.AmbientDisplayConfiguration;
+import android.os.Bundle;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
@@ -27,6 +28,7 @@ import com.android.settings.dashboard.suggestions.SuggestionFeatureProvider;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
+import com.android.settingslib.widget.IllustrationPreference;
 
 // LINT.IfChange
 @SearchIndexable
@@ -47,6 +49,18 @@ public class DoubleTapScreenSettings extends DashboardFragment {
 
         use(DoubleTapScreenPreferenceController.class)
                 .setConfig(new AmbientDisplayConfiguration(context));
+    }
+
+    @Override
+    public void onCreate(Bundle icicle) {
+        super.onCreate(icicle);
+        final IllustrationPreference illustration =
+                findPreference("gesture_double_tap_screen_video");
+        if (illustration != null) {
+            illustration.setContentDescription(getString(
+                    R.string.accessibility_illustration_content_description,
+                    getText(R.string.ambient_display_title)));
+        }
     }
 
     @Override

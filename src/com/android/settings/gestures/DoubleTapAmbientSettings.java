@@ -23,6 +23,7 @@ import androidx.preference.Preference;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
+import com.android.settingslib.widget.IllustrationPreference;
 
 public class DoubleTapAmbientSettings extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
@@ -31,6 +32,13 @@ public class DoubleTapAmbientSettings extends SettingsPreferenceFragment impleme
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.double_tap_ambient_screen_settings);
+
+        final IllustrationPreference illustration = findPreference("gesture_tap_screen_video");
+        if (illustration != null) {
+            illustration.setContentDescription(getString(
+                    R.string.accessibility_illustration_content_description,
+                    getText(R.string.double_tap_title)));
+        }
 
         getActivity().getActionBar().setTitle(R.string.double_tap_title);
     }
