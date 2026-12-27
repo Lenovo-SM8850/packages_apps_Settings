@@ -25,12 +25,14 @@ import static org.mockito.Mockito.when;
 
 import android.content.Context;
 import android.content.res.Resources;
+import android.telephony.TelephonyManager;
 
 import com.android.settings.R;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
@@ -42,6 +44,8 @@ public class PremiumSmsScreenPreferenceControllerTest {
     private Context mContext;
     private Resources mResources;
     private PremiumSmsScreenPreferenceController mController;
+    @Mock
+    private TelephonyManager mTelephonyManager;
 
     @Before
     public void setUp() {
@@ -50,6 +54,12 @@ public class PremiumSmsScreenPreferenceControllerTest {
 
         mResources = spy(mContext.getResources());
         when(mContext.getResources()).thenReturn(mResources);
+        when(mResources.getBoolean(R.bool.config_show_sim_info)).thenReturn(true);
+
+        when(mContext.getSystemServiceName(TelephonyManager.class))
+                .thenReturn(Context.TELEPHONY_SERVICE);
+        when(mContext.getSystemService(Context.TELEPHONY_SERVICE)).thenReturn(mTelephonyManager);
+        when(mTelephonyManager.isDeviceSmsCapable()).thenReturn(true);
 
         mController = new PremiumSmsScreenPreferenceController(mContext, "key");
     }
@@ -69,6 +79,13 @@ public class PremiumSmsScreenPreferenceControllerTest {
     @Test
     public void getAvailability_disabled_returnUnavailable() {
         when(mResources.getBoolean(R.bool.config_show_premium_sms)).thenReturn(false);
+        assertThat(mController.isAvailable()).isFalse();
+    }
+
+    @Test
+    public void getAvailability_notSmsCapable_returnUnavailable() {
+        when(mResources.getBoolean(R.bool.config_show_premium_sms)).thenReturn(true);
+        when(mTelephonyManager.isDeviceSmsCapable()).thenReturn(false);
         assertThat(mController.isAvailable()).isFalse();
     }
 }
