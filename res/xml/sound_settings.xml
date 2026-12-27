@@ -303,11 +303,13 @@
             android:order="-30"/>
 
         <!-- Screenshot sound -->
-        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
-            android:key="screenshot_shutter_sound"
-            android:title="@string/screenshot_shutter_sound_title"
-            android:defaultValue="1"
-            android:order="-28" />
+        <Preference
+            android:key="screenshot_settings"
+            android:title="@string/power_menu_actions_screenshot_title"
+            android:summary="@string/screenshot_shutter_sound_title"
+            android:fragment="com.android.settings.system.ScreenshotSettings"
+            android:order="-28"
+            settings:searchable="false" />
 
         <!-- Dock speaker plays -->
         <DropDownPreference

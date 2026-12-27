@@ -80,6 +80,13 @@
             android:fragment="com.android.settings.gestures.GestureSettings"
             settings:controller="com.android.settings.gestures.GesturesSettingPreferenceController" />
 
+        <Preference
+            android:key="screenshot_settings"
+            android:title="@string/power_menu_actions_screenshot_title"
+            android:icon="@*android:drawable/ic_screenshot"
+            android:fragment="com.android.settings.system.ScreenshotSettings"
+            settings:searchable="false" />
+
         <SwitchPreferenceCompat
             android:key="search_gesture_press_hold"
             android:title="@string/search_gesture_feature_title"

@@ -19,7 +19,7 @@ import lineageos.providers.LineageSettings;
  */
 public class SettingSwitchPreferenceController extends TogglePreferenceController {
 
-    private enum Store { SYSTEM, SECURE, LINEAGE_SECURE }
+    private enum Store { SYSTEM, SECURE, GLOBAL, LINEAGE_SECURE }
 
     private record Setting(Store store, String name, boolean defaultValue, int menuKey) {}
 
@@ -46,6 +46,12 @@ public class SettingSwitchPreferenceController extends TogglePreferenceControlle
                     new Setting(Store.SECURE, key, false, R.string.menu_key_system);
             case "lockscreen_enable_power_menu" ->
                     new Setting(Store.SYSTEM, key, true, R.string.menu_key_system);
+            case "screenshot_clipboard_only", "hide_status_bar_in_screenshot" ->
+                    new Setting(Store.SYSTEM, key, false, R.string.menu_key_system);
+            case "screenshot_shutter_sound" ->
+                    new Setting(Store.SYSTEM, key, true, R.string.menu_key_system);
+            case "screenshot_flash_enabled" ->
+                    new Setting(Store.GLOBAL, key, true, R.string.menu_key_system);
             default -> throw new IllegalArgumentException("No setting for " + key);
         };
     }
@@ -63,6 +69,7 @@ public class SettingSwitchPreferenceController extends TogglePreferenceControlle
         return switch (mSetting.store()) {
             case SYSTEM -> Settings.System.getInt(resolver, name, fallback) != 0;
             case SECURE -> Settings.Secure.getInt(resolver, name, fallback) != 0;
+            case GLOBAL -> Settings.Global.getInt(resolver, name, fallback) != 0;
             case LINEAGE_SECURE ->
                     LineageSettings.Secure.getInt(resolver, name, fallback) != 0;
         };
@@ -76,6 +83,7 @@ public class SettingSwitchPreferenceController extends TogglePreferenceControlle
         return switch (mSetting.store()) {
             case SYSTEM -> Settings.System.putInt(resolver, name, value);
             case SECURE -> Settings.Secure.putInt(resolver, name, value);
+            case GLOBAL -> Settings.Global.putInt(resolver, name, value);
             case LINEAGE_SECURE -> LineageSettings.Secure.putInt(resolver, name, value);
         };
     }

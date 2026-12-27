@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="screenshot_settings_screen"
+    android:title="@string/power_menu_actions_screenshot_title">
+
+    <SwitchPreferenceCompat
+        android:key="screenshot_clipboard_only"
+        android:title="@string/screenshot_clipboard_only_title"
+        android:summary="@string/screenshot_clipboard_only_summary"
+        android:persistent="false"
+        settings:controller="com.android.settings.core.SettingSwitchPreferenceController" />
+
+    <SwitchPreferenceCompat
+        android:key="hide_status_bar_in_screenshot"
+        android:title="@string/hide_status_bar_in_screenshot_title"
+        android:summary="@string/hide_status_bar_in_screenshot_summary"
+        android:persistent="false"
+        settings:controller="com.android.settings.core.SettingSwitchPreferenceController" />
+
+    <SwitchPreferenceCompat
+        android:key="screenshot_flash_enabled"
+        android:title="@string/miscellaneous_screenshot_flash_title"
+        android:summary="@string/miscellaneous_screenshot_flash_summary"
+        android:persistent="false"
+        settings:controller="com.android.settings.core.SettingSwitchPreferenceController" />
+
+    <SwitchPreferenceCompat
+        android:key="screenshot_shutter_sound"
+        android:title="@string/screenshot_shutter_sound_title"
+        android:persistent="false"
+        settings:controller="com.android.settings.core.SettingSwitchPreferenceController" />
+
+</PreferenceScreen>

@@ -22,4 +22,10 @@
         android:entryValues="@array/three_fingers_swipe_action_values"
         android:persistent="false" />
 
+    <Preference
+        android:key="screenshot_settings"
+        android:title="@string/power_menu_actions_screenshot_title"
+        android:fragment="com.android.settings.system.ScreenshotSettings"
+        settings:searchable="false" />
+
 </PreferenceScreen>
