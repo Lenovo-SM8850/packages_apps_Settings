@@ -90,6 +90,17 @@ open class FlashNotificationsScreen :
                     +ScreenFlashSwitchPreference()
                 }
             +FlashNotificationsPreviewPreference()
+            if (FlashlightOnCallPreference.isAvailable(context)) {
+                +UntitledPreferenceCategoryMetadata(
+                    CALL_CATEGORY_KEY,
+                    purpose = R.string.flashlight_on_call_title,
+                ) +=
+                    {
+                        +FlashlightOnCallPreference()
+                        +FlashlightOnCallIgnoreDndPreference()
+                        +FlashlightOnCallRatePreference()
+                    }
+            }
             +FlashNotificationsFooterPreference()
         }
 
@@ -146,5 +157,6 @@ open class FlashNotificationsScreen :
     companion object {
         const val KEY = "flash_notifications"
         const val CATEGORY_KEY = "flash_notifications_category"
+        const val CALL_CATEGORY_KEY = "flashlight_on_call_category"
     }
 }
