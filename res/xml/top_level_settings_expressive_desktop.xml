@@ -39,6 +39,20 @@
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-140"
+        android:key="top_level_synkaeon_category">
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="org.synkaeon.settings.SynkaeonSettings"
+            android:icon="@drawable/ic_homepage_synkaeon"
+            android:key="top_level_aeonlab"
+            android:order="-160"
+            android:title="@string/aeonlab_dashboard_title"
+            android:summary="@string/aeonlab_dashboard_summary"
+            settings:highlightableMenuKey="@string/menu_key_aeonlab"
+            settings:controller="org.synkaeon.settings.TopLevelSynkaeonSettingsPreferenceController"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-125"
         android:key="top_level_connectivity_category">
         <com.android.settings.widget.HomepagePreference
