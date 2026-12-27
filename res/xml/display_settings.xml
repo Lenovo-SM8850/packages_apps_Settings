@@ -249,6 +249,13 @@
             settings:keywords="@string/keywords_screen_resolution"
             settings:controller="com.android.settings.display.ScreenResolutionController"/>
 
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="show_rotation_suggestions"
+            android:order="-101"
+            android:title="@string/floating_rotation_button_title"
+            android:summary="@string/floating_rotation_button_summary"
+            android:defaultValue="true" />
+
         <Preference
             android:key="screen_refresh_rate"
             android:title="@string/screen_refresh_rate_title"
@@ -292,6 +299,23 @@
             android:title="@string/lights_settings_title"
             android:fragment="com.android.settings.display.LightsSettings"
             settings:controller="com.android.settings.display.LightsSettingsPreferenceController" />
+
+        <org.synkaeon.settings.preferences.SystemSettingListPreference
+            android:key="app_handle_mode"
+            android:title="@string/app_handle_mode_title"
+            android:summary="%s"
+            android:entries="@array/app_handle_mode_entries"
+            android:entryValues="@array/app_handle_mode_values"
+            android:defaultValue="0"
+            settings:controller="com.android.settings.display.AppHandlePreferenceController" />
+
+        <org.synkaeon.settings.preferences.SecureSettingPrimarySwitchPreference
+            android:key="smart_pixel_filter_enabled"
+            android:title="@string/smart_pixels_title"
+            android:summary="@string/smart_pixels_summary"
+            android:fragment="org.synkaeon.settings.fragments.miscellaneous.SmartPixels"
+            android:defaultValue="false"
+            settings:controller="com.android.settings.display.SmartPixelsPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory

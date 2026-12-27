@@ -35,4 +35,7 @@
 
     <!-- Device image for HW info -->
     <string name="config_deviceImageDrawable" translatable="false"></string>
+
+    <!-- Whether to offer Smart Pixels, which saves power only on a panel that lights each pixel by itself. -->
+    <bool name="config_showSmartPixels">true</bool>
 </resources>

@@ -48,6 +48,8 @@ import lineageos.hardware.LineageHardwareManager;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.synkaeon.settings.utils.PreferenceUtils;
+
 // LINT.IfChange
 @SearchIndexable(forTarget = SearchIndexable.ALL & ~SearchIndexable.ARC)
 public class DisplaySettings extends DashboardFragment {
@@ -100,6 +102,7 @@ public class DisplaySettings extends DashboardFragment {
     @Override
     public void onResume() {
         super.onResume();
+        PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
         updatePreferenceCategoryVisibility(KEY_CATEGORY_BRIGHTNESS);
         updatePreferenceCategoryVisibility(KEY_CATEGORY_OTHER);
         updatePreferenceCategoryVisibility(KEY_CATEGORY_TOUCH);
