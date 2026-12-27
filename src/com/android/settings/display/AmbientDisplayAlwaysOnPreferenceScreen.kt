@@ -66,6 +66,7 @@ import com.android.settingslib.metadata.preferencesapi.Stability
 import com.android.settingslib.preference.PreferenceBinding
 import com.android.systemui.shared.Flags.aodInactivityDetection
 import kotlinx.coroutines.CoroutineScope
+import org.synkaeon.settings.fragments.lockscreen.AodImageSettings
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
 
 // LINT.IfChange
@@ -186,6 +187,7 @@ open class AmbientDisplayAlwaysOnPreferenceScreen(context: Context) :
             if (context.isAmbientInactivityDetectionAvailable) {
                 +AmbientInactivityDetectionPreference(context)
             }
+            +AmbientDisplayImagePreference()
             if (context.isAmbientWallpaperOptionsAvailable) {
                 +Category(
                     "ambient_wallpaperGroup",
@@ -277,6 +279,26 @@ class AmbientDisplaySchedulePreference(context: Context) :
 
     override fun onResume(context: PreferenceLifecycleContext) {
         context.notifyPreferenceChange(key)
+    }
+}
+
+class AmbientDisplayImagePreference : PreferenceMetadata, PreferenceBinding {
+
+    override val key: String
+        get() = "aod_image_settings"
+
+    override val purpose: Int
+        get() = summary
+
+    override val title: Int
+        get() = R.string.lockscreen_custom_image_enabled_title
+
+    override val summary: Int
+        get() = R.string.lockscreen_custom_image_summary
+
+    override fun bind(preference: Preference, metadata: PreferenceMetadata) {
+        super.bind(preference, metadata)
+        preference.fragment = AodImageSettings::class.java.name
     }
 }
 
