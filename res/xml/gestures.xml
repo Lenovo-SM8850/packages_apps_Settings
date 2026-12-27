@@ -21,77 +21,92 @@
     android:key="gesture_settings_screen"
     android:title="@string/gesture_preference_title">
 
-    <Preference
-        android:key="gesture_swipe_down_fingerprint_input_summary"
-        android:title="@string/fingerprint_swipe_for_notifications_title"
-        android:fragment="com.android.settings.gestures.SwipeToNotificationSettings"
-        settings:searchable="false"
-        settings:controller="com.android.settings.gestures.SwipeToNotificationPreferenceController" />
+    <PreferenceCategory
+        android:key="gesture_buttons_category"
+        android:title="@string/game_controller_key_remapping_category"
+        settings:controller="com.android.settings.widget.SystemCategoryController">
+        <Preference
+            android:key="gesture_power_menu_summary"
+            android:title="@string/power_menu_setting_name"
+            android:fragment="com.android.settings.gestures.PowerMenuSettings"
+            settings:controller="com.android.settings.gestures.PowerMenuPreferenceController" />
 
-    <Preference
-        android:key="gesture_double_tap_power_input_summary"
-        android:title="@string/double_tap_power_title"
-        android:fragment="com.android.settings.gestures.DoubleTapPowerSettings"
-        settings:searchable="false"
-        settings:controller="com.android.settings.gestures.DoubleTapPowerPreferenceController" />
+        <Preference
+            android:key="gesture_double_tap_power_input_summary"
+            android:title="@string/double_tap_power_title"
+            android:fragment="com.android.settings.gestures.DoubleTapPowerSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.DoubleTapPowerPreferenceController" />
 
-    <Preference
-        android:key="gesture_double_twist_input_summary"
-        android:title="@string/double_twist_for_camera_mode_title"
-        android:fragment="com.android.settings.gestures.DoubleTwistGestureSettings"
-        settings:searchable="false"
-        settings:controller="com.android.settings.gestures.DoubleTwistPreferenceController" />
+        <com.android.settingslib.PrimarySwitchPreference
+            android:key="gesture_prevent_ringing_summary"
+            android:title="@string/gesture_prevent_ringing_screen_title"
+            android:fragment="com.android.settings.gestures.PreventRingingGestureSettings"
+            settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController" />
+    </PreferenceCategory>
 
-    <Preference
-        android:key="gesture_double_tap_screen_to_sleep_summary"
-        android:title="@string/double_tap_screen_to_sleep_title"
-        android:fragment="com.android.settings.gestures.DoubleTapScreenToSleepSettings"
-        settings:searchable="false"
-        settings:controller="com.android.settings.gestures.DoubleTapScreenToSleepPreferenceController" />
+    <PreferenceCategory
+        android:key="gesture_screen_on_off_category"
+        android:title="@string/screen_on_off_category_title"
+        settings:controller="com.android.settings.widget.SystemCategoryController">
+        <Preference
+            android:key="gesture_double_tap_screen_to_sleep_summary"
+            android:title="@string/double_tap_screen_to_sleep_title"
+            android:fragment="com.android.settings.gestures.DoubleTapScreenToSleepSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.DoubleTapScreenToSleepPreferenceController" />
 
-    <Preference
-        android:key="gesture_one_handed"
-        android:title="@string/one_handed_title"
-        android:fragment="com.android.settings.gestures.OneHandedSettings"
-        settings:controller="com.android.settings.gestures.OneHandedEnablePreferenceController" />
+        <com.android.settingslib.PrimarySwitchPreference
+            android:key="gesture_tap"
+            android:title="@string/ambient_display_tap_screen_title"
+            android:fragment="com.android.settings.gestures.TapScreenGestureSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.TapScreenGesturePreferenceController" />
 
-    <com.android.settingslib.PrimarySwitchPreference
-        android:key="gesture_tap"
-        android:title="@string/ambient_display_tap_screen_title"
-        android:fragment="com.android.settings.gestures.TapScreenGestureSettings"
-        settings:searchable="false"
-        settings:controller="com.android.settings.gestures.TapScreenGesturePreferenceController" />
+        <Preference
+            android:key="double_tap"
+            android:title="@string/doze_double_tap_title"
+            android:fragment="com.android.settings.gestures.DoubleTapAmbientSettings"
+            settings:controller="com.android.settings.gestures.DoubleTapAmbientSettingsPreferenceController"
+            settings:userRestriction="no_ambient_display" />
 
-    <Preference
-        android:key="double_tap"
-        android:title="@string/doze_double_tap_title"
-        android:fragment="com.android.settings.gestures.DoubleTapAmbientSettings"
-        settings:controller="com.android.settings.gestures.DoubleTapAmbientSettingsPreferenceController"
-        settings:userRestriction="no_ambient_display" />
+        <Preference
+            android:key="gesture_double_tap_screen_input_summary"
+            android:title="@string/ambient_display_title"
+            android:fragment="com.android.settings.gestures.DoubleTapScreenSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.DoubleTapScreenPreferenceController" />
 
-    <Preference
-        android:key="gesture_double_tap_screen_input_summary"
-        android:title="@string/ambient_display_title"
-        android:fragment="com.android.settings.gestures.DoubleTapScreenSettings"
-        settings:searchable="false"
-        settings:controller="com.android.settings.gestures.DoubleTapScreenPreferenceController" />
+        <com.android.settingslib.PrimarySwitchPreference
+            android:key="gesture_pick_up_input_summary"
+            android:title="@string/ambient_display_pickup_title"
+            android:fragment="com.android.settings.gestures.PickupGestureSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.PickupGesturePreferenceController" />
+    </PreferenceCategory>
 
-    <com.android.settingslib.PrimarySwitchPreference
-        android:key="gesture_pick_up_input_summary"
-        android:title="@string/ambient_display_pickup_title"
-        android:fragment="com.android.settings.gestures.PickupGestureSettings"
-        settings:searchable="false"
-        settings:controller="com.android.settings.gestures.PickupGesturePreferenceController" />
+    <PreferenceCategory
+        android:key="gesture_gestures_category"
+        android:title="@string/gesture_preference_title"
+        settings:controller="com.android.settings.widget.SystemCategoryController">
+        <Preference
+            android:key="gesture_swipe_down_fingerprint_input_summary"
+            android:title="@string/fingerprint_swipe_for_notifications_title"
+            android:fragment="com.android.settings.gestures.SwipeToNotificationSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.SwipeToNotificationPreferenceController" />
 
-    <Preference
-        android:key="gesture_power_menu_summary"
-        android:title="@string/power_menu_setting_name"
-        android:fragment="com.android.settings.gestures.PowerMenuSettings"
-        settings:controller="com.android.settings.gestures.PowerMenuPreferenceController" />
+        <Preference
+            android:key="gesture_double_twist_input_summary"
+            android:title="@string/double_twist_for_camera_mode_title"
+            android:fragment="com.android.settings.gestures.DoubleTwistGestureSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.DoubleTwistPreferenceController" />
 
-    <com.android.settingslib.PrimarySwitchPreference
-        android:key="gesture_prevent_ringing_summary"
-        android:title="@string/gesture_prevent_ringing_screen_title"
-        android:fragment="com.android.settings.gestures.PreventRingingGestureSettings"
-        settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController" />
+        <Preference
+            android:key="gesture_one_handed"
+            android:title="@string/one_handed_title"
+            android:fragment="com.android.settings.gestures.OneHandedSettings"
+            settings:controller="com.android.settings.gestures.OneHandedEnablePreferenceController" />
+    </PreferenceCategory>
 </PreferenceScreen>
