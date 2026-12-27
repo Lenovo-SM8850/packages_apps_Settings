@@ -95,6 +95,13 @@
                 android:targetPackage="@string/config_cell_broadcast_receiver_package"
                 android:targetClass="com.android.cellbroadcastreceiver.CellBroadcastSettings"/>
         </com.android.settingslib.RestrictedPreference>
+
+        <!--<Preference
+            android:key="essential_notifications"
+            android:order="9"
+            android:title="@string/essential_notifications"
+            android:summary="@string/essential_notifications_summary"
+            android:fragment="org.synkaeon.settings.fragments.notifications.EssentialNotificationsSettings" />-->
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -116,6 +123,13 @@
             settings:controller="com.android.settings.notification.BubbleSummaryNotificationPreferenceController"
             android:fragment="com.android.settings.notification.BubbleNotificationSettings"
         />
+
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="notification_bubble_apps"
+            android:order="3"
+            android:title="@string/notification_bubble_apps_title"
+            android:summary="@string/notification_bubble_apps_summary"
+            android:defaultValue="false" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -193,49 +207,70 @@
             android:fragment="com.android.settings.notification.HeadsUpNotificationSettings"
             settings:controller="com.android.settings.notification.HeadsUpNotificationPreferenceController" />
 
+        <org.synkaeon.settings.preferences.SystemSettingPrimarySwitchPreference
+            android:key="edge_light_enabled"
+            android:order="22"
+            android:title="@string/edge_light_title"
+            android:summary="@string/edge_light_summary"
+            android:fragment="org.synkaeon.settings.fragments.lockscreen.EdgeLightSettings"
+            android:defaultValue="false" />
+
         <Preference
             android:key="shade_panels_settings"
             android:title="@string/shade_panels_title"
-            android:order="22"
+            android:order="23"
             android:fragment="com.android.settings.system.ShadePanelsFragment"
             settings:controller="com.android.settings.system.ShadePanelsPreferenceController"/>
 
         <Preference
             android:key="status_bar_settings"
-            android:order="23"
+            android:order="24"
             android:title="@string/status_bar_settings_title"
             android:fragment="com.android.settings.notification.StatusBarSettings"
             settings:controller="com.android.settings.notification.StatusBarSettingsPreferenceController" />
 
         <SwitchPreferenceCompat
              android:key="silent_icons"
-             android:order="24"
+             android:order="25"
              android:title="@string/silent_notifications_status_bar"
              settings:controller="com.android.settings.notification.SilentStatusBarPreferenceController"/>
 
         <!-- Notification badging -->
         <SwitchPreferenceCompat
             android:key="notification_badging"
-            android:order="25"
+            android:order="26"
             android:title="@string/notification_badging_title"
             settings:controller="com.android.settings.notification.BadgingNotificationPreferenceController"/>
 
         <SwitchPreferenceCompat
             android:key="show_snooze_options"
-            android:order="26"
+            android:order="27"
             android:title="@string/snooze_options_title"
             settings:controller="com.android.settings.notification.SnoozeNotificationPreferenceController" />
+
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="notification_guts_kill_app_button"
+            android:order="28"
+            android:title="@string/notifications_kill_app_button_title"
+            android:summary="@string/notifications_kill_app_button_summary"
+            android:defaultValue="false" />
     </PreferenceCategory>
 
     <PreferenceCategory
         android:key="advanced_section_header"
         android:title="@string/sound_and_lights_category_title">
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="notification_sound_vib_screen_on"
+            android:order="31"
+            android:title="@string/notifications_alert_display_on_title"
+            android:summary="@string/notifications_alert_display_on_summary"
+            android:defaultValue="true" />
 
         <!--Adaptive Notifications-->
         <Preference
             android:fragment="com.android.settings.notification.PoliteNotificationsPreferenceFragment"
             android:key="polite_notifications_preference"
-            android:order="31"
+            android:order="32"
             android:persistent="false"
             android:title="@string/notification_polite_title"
             settings:controller="com.android.settings.notification.PoliteNotificationsPreferenceController" />
@@ -243,10 +278,18 @@
         <Preference
             android:fragment="com.android.settings.accessibility.FlashNotificationsPreferenceFragment"
             android:key="flash_notifications_preference"
-            android:order="32"
+            android:order="33"
             android:persistent="false"
             android:title="@string/flash_notifications_title"
             settings:searchable="false"
             settings:controller="com.android.settings.accessibility.FlashNotificationsPreferenceController" />
+
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="disable_flash_sms"
+            android:order="34"
+            android:title="@string/disable_flash_sms_title"
+            android:summary="@string/disable_flash_sms_summary"
+            android:defaultValue="false"
+            settings:controller="com.android.settings.notification.FlashSmsPreferenceController" />
     </PreferenceCategory>
 </PreferenceScreen>

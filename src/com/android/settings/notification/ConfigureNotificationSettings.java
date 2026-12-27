@@ -41,6 +41,8 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.search.SearchIndexable;
 
+import org.synkaeon.settings.utils.PreferenceUtils;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -81,6 +83,12 @@ public class ConfigureNotificationSettings extends DashboardFragment implements
         replaceEnterpriseStringSummary("lock_screen_work_redact",
                 WORK_PROFILE_LOCK_SCREEN_REDACT_NOTIFICATION_SUMMARY,
                 R.string.lock_screen_notifs_redact_work_summary);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }
 
     @Override
