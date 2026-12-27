@@ -6041,7 +6041,7 @@
 
         <activity android:name="Settings$PowerMenuSettingsActivity"
                   android:exported="true"
-                  android:label="@string/power_menu_setting_name">
+                  android:label="@string/power_button_settings_title">
             <intent-filter>
                 <action android:name="android.settings.ACTION_POWER_MENU_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />

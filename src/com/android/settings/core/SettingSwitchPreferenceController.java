@@ -11,13 +11,15 @@ import android.provider.Settings;
 
 import com.android.settings.R;
 
+import lineageos.providers.LineageSettings;
+
 /**
  * A switch on a stored setting, with the default the setting's reader uses. Nothing is written
  * until the user flips the switch.
  */
 public class SettingSwitchPreferenceController extends TogglePreferenceController {
 
-    private enum Store { SYSTEM }
+    private enum Store { SYSTEM, SECURE, LINEAGE_SECURE }
 
     private record Setting(Store store, String name, boolean defaultValue, int menuKey) {}
 
@@ -38,6 +40,12 @@ public class SettingSwitchPreferenceController extends TogglePreferenceControlle
                             R.string.menu_key_system);
             case "status_bar_brightness_control_lockscreen" ->
                     new Setting(Store.SYSTEM, key, false, R.string.menu_key_system);
+            case "advanced_reboot_secured" ->
+                    new Setting(Store.LINEAGE_SECURE, key, true, R.string.menu_key_system);
+            case "global_actions_use_compose_dialog" ->
+                    new Setting(Store.SECURE, key, false, R.string.menu_key_system);
+            case "lockscreen_enable_power_menu" ->
+                    new Setting(Store.SYSTEM, key, true, R.string.menu_key_system);
             default -> throw new IllegalArgumentException("No setting for " + key);
         };
     }
@@ -54,6 +62,9 @@ public class SettingSwitchPreferenceController extends TogglePreferenceControlle
         final int fallback = mSetting.defaultValue() ? 1 : 0;
         return switch (mSetting.store()) {
             case SYSTEM -> Settings.System.getInt(resolver, name, fallback) != 0;
+            case SECURE -> Settings.Secure.getInt(resolver, name, fallback) != 0;
+            case LINEAGE_SECURE ->
+                    LineageSettings.Secure.getInt(resolver, name, fallback) != 0;
         };
     }
 
@@ -64,6 +75,8 @@ public class SettingSwitchPreferenceController extends TogglePreferenceControlle
         final int value = isChecked ? 1 : 0;
         return switch (mSetting.store()) {
             case SYSTEM -> Settings.System.putInt(resolver, name, value);
+            case SECURE -> Settings.Secure.putInt(resolver, name, value);
+            case LINEAGE_SECURE -> LineageSettings.Secure.putInt(resolver, name, value);
         };
     }
 

@@ -27,8 +27,9 @@
         settings:controller="com.android.settings.widget.SystemCategoryController">
         <Preference
             android:key="gesture_power_menu_summary"
-            android:title="@string/power_menu_setting_name"
+            android:title="@string/power_button_settings_title"
             android:fragment="com.android.settings.gestures.PowerMenuSettings"
+            settings:searchable="false"
             settings:controller="com.android.settings.gestures.PowerMenuPreferenceController" />
 
         <Preference

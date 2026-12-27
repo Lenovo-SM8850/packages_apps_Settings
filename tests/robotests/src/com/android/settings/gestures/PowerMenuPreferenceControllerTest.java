@@ -71,7 +71,7 @@ public class PowerMenuPreferenceControllerTest {
     }
 
     @Test
-    public void getAvailabilityStatus_settingsNotAvailable_returnsNotAvailable() {
+    public void getAvailabilityStatus_settingsNotAvailable_returnsAvailable() {
         when(mResources.getBoolean(
                         com.android.internal.R.bool
                                 .config_longPressOnPowerForAssistantSettingAvailable))
@@ -80,11 +80,11 @@ public class PowerMenuPreferenceControllerTest {
                 .thenReturn(1); // Default to power menu
 
         assertThat(mController.getAvailabilityStatus())
-                .isEqualTo(BasePreferenceController.UNSUPPORTED_ON_DEVICE);
+                .isEqualTo(BasePreferenceController.AVAILABLE);
     }
 
     @Test
-    public void getAvailabilityStatus_longPressPowerSettingNotAvailable_returnsNotAvailable() {
+    public void getAvailabilityStatus_longPressPowerSettingNotAvailable_returnsAvailable() {
         when(mResources.getBoolean(
                         com.android.internal.R.bool
                                 .config_longPressOnPowerForAssistantSettingAvailable))
@@ -93,7 +93,7 @@ public class PowerMenuPreferenceControllerTest {
                 .thenReturn(3); // Default to power off (unsupported setup)
 
         assertThat(mController.getAvailabilityStatus())
-                .isEqualTo(BasePreferenceController.UNSUPPORTED_ON_DEVICE);
+                .isEqualTo(BasePreferenceController.AVAILABLE);
     }
 
     @Test

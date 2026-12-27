@@ -49,6 +49,8 @@
 
     <!-- Gesture settings screen, category for turning the screen on and off -->
     <string name="screen_on_off_category_title">Turn screen on &amp; off</string>
+    <!-- Gesture settings screen, page for the power button and the power menu -->
+    <string name="power_button_settings_title">Power button</string>
     <!-- Gesture settings screen, action to run when the status bar is tapped three times -->
     <string name="status_bar_triple_tap_title">Triple-tap status bar</string>
 
