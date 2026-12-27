@@ -19,6 +19,7 @@ package com.android.settings.applications.specialaccess.premiumsms;
 import android.content.Context;
 
 import com.android.settings.R;
+import com.android.settings.Utils;
 import com.android.settings.core.BasePreferenceController;
 
 public class PremiumSmsScreenPreferenceController extends BasePreferenceController {
@@ -30,6 +31,7 @@ public class PremiumSmsScreenPreferenceController extends BasePreferenceControll
     @AvailabilityStatus
     public int getAvailabilityStatus() {
         return mContext.getResources().getBoolean(R.bool.config_show_premium_sms)
+                && Utils.isSmsMessagingCapable(mContext)
                 ? AVAILABLE
                 : UNSUPPORTED_ON_DEVICE;
     }
