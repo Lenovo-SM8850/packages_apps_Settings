@@ -12,6 +12,7 @@ import static android.provider.Settings.System.EXTREME_REFRESH_RATE;
 
 import android.app.settings.SettingsEnums;
 import android.content.ContentResolver;
+import android.content.Context;
 import android.database.ContentObserver;
 import android.net.Uri;
 import android.os.Bundle;
@@ -20,7 +21,10 @@ import android.provider.Settings;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settingslib.search.SearchIndexable;
 
+@SearchIndexable
 public class ScreenRefreshRateFragment extends DashboardFragment {
 
     private static final String TAG = "ScreenRefreshRateFragment";
@@ -79,4 +83,13 @@ public class ScreenRefreshRateFragment extends DashboardFragment {
     protected int getPreferenceScreenResId() {
         return R.xml.screen_refresh_rate;
     }
+
+    public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
+            new BaseSearchIndexProvider(R.xml.screen_refresh_rate) {
+                @Override
+                protected boolean isPageSearchEnabled(Context context) {
+                    return new ScreenRefreshRateController(context, "screen_refresh_rate")
+                            .isAvailable();
+                }
+            };
 }

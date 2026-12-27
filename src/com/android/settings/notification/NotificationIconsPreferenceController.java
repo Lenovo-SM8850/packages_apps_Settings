@@ -33,6 +33,8 @@ import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.RestrictedSelectorWithWidgetPreference;
 import com.android.settingslib.widget.SelectorWithWidgetPreference;
 
+import java.util.List;
+
 public class NotificationIconsPreferenceController extends BasePreferenceController
         implements SelectorWithWidgetPreference.OnClickListener {
 
@@ -50,6 +52,16 @@ public class NotificationIconsPreferenceController extends BasePreferenceControl
     @Override
     public int getAvailabilityStatus() {
         return Flags.statusBarSettings() ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
+    }
+
+    @Override
+    public void updateNonIndexableKeys(List<String> keys) {
+        super.updateNonIndexableKeys(keys);
+        if (!isAvailable()) {
+            keys.add(KEY_SHOW_ALL);
+            keys.add(KEY_HIDE_SILENT);
+            keys.add(KEY_SHOW_NONE);
+        }
     }
 
     @Override

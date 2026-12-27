@@ -6,7 +6,9 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
-    android:title="@string/screen_refresh_rate_title">
+    android:key="screen_refresh_rate_screen"
+    android:title="@string/screen_refresh_rate_title"
+    settings:searchable="false">
 
     <com.android.settingslib.widget.IllustrationPreference
         android:key="screen_refresh_rate"
