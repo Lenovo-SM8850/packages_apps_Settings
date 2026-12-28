@@ -122,24 +122,20 @@
             settings:controller="com.android.settings.core.SettingSwitchPreferenceController" />
 
         <!-- Double tap status bar action -->
-        <org.synkaeon.settings.preferences.SystemSettingListPreference
+        <org.synkaeon.settings.preferences.KeyActionListPreference
             android:key="status_bar_double_tap_action"
             android:title="@string/status_bar_double_tap_title"
             android:dialogTitle="@string/status_bar_double_tap_title"
-            android:entries="@array/gesture_action_entries"
-            android:entryValues="@array/gesture_action_values"
-            android:summary="%s"
-            android:defaultValue="7" />
+            android:defaultValue="7"
+            settings:controller="com.android.settings.gestures.KeyActionPreferenceController" />
 
         <!-- Triple tap status bar action -->
-        <org.synkaeon.settings.preferences.SystemSettingListPreference
+        <org.synkaeon.settings.preferences.KeyActionListPreference
             android:key="status_bar_triple_tap_action"
             android:title="@string/status_bar_triple_tap_title"
             android:dialogTitle="@string/status_bar_triple_tap_title"
-            android:entries="@array/gesture_action_entries"
-            android:entryValues="@array/gesture_action_values"
-            android:summary="%s"
-            android:defaultValue="0" />
+            android:defaultValue="0"
+            settings:controller="com.android.settings.gestures.KeyActionPreferenceController" />
 
         <!-- Status bar brightness control -->
         <com.android.settingslib.PrimarySwitchPreference

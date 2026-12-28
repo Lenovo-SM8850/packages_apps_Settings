@@ -39,11 +39,11 @@ public class ShakeGestureSettings extends DashboardFragment {
     public void onResume() {
         super.onResume();
         updateIntensity(LineageSettings.System.getInt(getContentResolver(),
-                LineageSettings.System.KEY_SHAKE_GESTURE_ACTION, Action.NOTHING.ordinal()));
+                LineageSettings.System.KEY_SHAKE_GESTURE_ACTION, Action.NOTHING.getValue()));
     }
 
     private void updateIntensity(int action) {
-        final boolean hasAction = action != Action.NOTHING.ordinal();
+        final boolean hasAction = action != Action.NOTHING.getValue();
         final Preference intensity = findPreference(KEY_INTENSITY);
         intensity.setEnabled(hasAction);
         intensity.setSummary(hasAction ? R.string.shake_gestures_intensity_summary

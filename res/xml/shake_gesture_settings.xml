@@ -16,15 +16,13 @@
         android:persistent="false"
         settings:controller="com.android.settings.core.SettingSwitchPreferenceController" />
 
-    <org.synkaeon.settings.preferences.LineageSystemSettingPickerListPreference
+    <org.synkaeon.settings.preferences.KeyActionListPreference
         android:key="shake_gestures_action"
         android:title="@string/shake_gestures_action_title"
-        android:summary="%s"
         android:dialogTitle="@string/shake_gestures_action_title"
-        android:entries="@array/gesture_action_entries"
-        android:entryValues="@array/gesture_action_values"
         android:defaultValue="0"
-        android:dependency="shake_gestures_enabled" />
+        android:dependency="shake_gestures_enabled"
+        settings:controller="com.android.settings.gestures.KeyActionPreferenceController" />
 
     <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="shake_gestures_intensity"
