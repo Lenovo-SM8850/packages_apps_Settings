@@ -202,7 +202,7 @@
         <!-- Device deep sleep time -->
         <Preference
             android:key="sleep_time"
-            android:order="45"
+            android:order="46"
             android:title="@string/status_sleep_time"
             android:summary="@string/summary_placeholder"
             android:selectable="false"/>
