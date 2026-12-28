@@ -302,15 +302,6 @@
             android:title="@string/touch_sounds_title"
             android:order="-30"/>
 
-        <!-- Screenshot sound -->
-        <Preference
-            android:key="screenshot_settings"
-            android:title="@string/power_menu_actions_screenshot_title"
-            android:summary="@string/screenshot_shutter_sound_title"
-            android:fragment="com.android.settings.system.ScreenshotSettings"
-            android:order="-28"
-            settings:searchable="false" />
-
         <!-- Dock speaker plays -->
         <DropDownPreference
             android:key="dock_audio_media"
@@ -345,4 +336,17 @@
             android:order="100"
             settings:controller="com.android.settings.notification.WorkSoundsPreferenceController"/>
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="screenshot_from_sound_settings"
+            android:title="@string/screenshot_shutter_sound_title"
+            android:fragment="com.android.settings.system.ScreenshotSettings"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>
