@@ -72,7 +72,7 @@
 
     <!-- Pulse on music track change -->
     <string name="pulse_on_new_tracks_title">Music ticker</string>
-    <string name="pulse_on_new_tracks_summary">Show Ambient Display when a new music track is played</string>
+    <string name="pulse_on_new_tracks_summary">Briefly light up the screen when a new track starts while the screen is off</string>
     <string name="pulse_on_new_tracks_unavailable_summary">Turn off Always-on display to use this</string>
 
     <!-- Screenshot shutter -->
@@ -137,8 +137,8 @@
     <string name="custom_timeout_summary_1hour_def">1 hour (Default)</string>
 
     <!-- IME button space -->
-    <string name="show_ime_space_title">Show IME button space</string>
-    <string name="show_ime_space_summary">Enable the input method quick switch feature to switch input methods or hide the on-screen keyboard from the feature bar at the bottom of the screen when typing</string>
+    <string name="show_ime_space_title">Buttons below keyboard</string>
+    <string name="show_ime_space_summary">Switch or hide the keyboard from the bottom of the screen while typing</string>
 
     <!-- Reality Display Engine -->
     <string name="display_engine_category">Display engine</string>
@@ -150,7 +150,7 @@
     <string name="cinema_engine_mode_title">Cinema display</string>
     <string name="reading_engine_mode_title">Comfort display (Reading mode)</string>
     <string name="display_engine_default">Default</string>
-    <string name="display_engine_mode_footer_text">Inspired by Sony\'s Bravia/X-Reality engine, the Display Engine features Vivid mode for enhanced brightness and color saturation, X-Reality mode for improved detail and color accuracy, and Triluminous mode for a wider color range.</string>
+    <string name="display_engine_mode_footer_text">Each mode applies its own white balance, saturation and contrast. Default leaves the screen colors unchanged.</string>
 
     <!-- Copy to clipboard -->
     <string name="copied_to_clipboard">Copied to clipboard</string>
@@ -237,7 +237,7 @@
 
     <!-- Volume Steps -->
     <string name="volume_steps_title">Volume Steps</string>
-    <string name="volume_steps_summary">Control the granularity of each stream</string>
+    <string name="volume_steps_summary">Choose how many volume levels each type of sound has</string>
     <string name="max_music_volume_title">Media</string>
     <string name="max_call_volume_title">Calls</string>
     <string name="max_alarm_volume_title">Alarms</string>
@@ -247,7 +247,7 @@
 
     <!-- Force LTE_CA -->
     <string name="force_lte_ca_title">Carrier aggregation</string>
-    <string name="force_lte_ca_summary">Enhances LTE bandwidth by aggregating supported bands</string>
+    <string name="force_lte_ca_summary">Show LTE connections as LTE+ in the status bar</string>
     <string name="force_lte_ca_unavailable_summary">Choose LTE or higher in Preferred network type to use this</string>
 
     <!-- Incall vibrate options -->
@@ -265,7 +265,7 @@
     <string name="pattern_da_dzzz_da">da-dzzz-da</string>
     <string name="pattern_custom">Custom</string>
     <string name="custom_vibration_pattern_title">Custom pattern</string>
-    <string name="custom_vibration_pattern_summary">Set a custom vibration pattern</string>
+    <string name="custom_vibration_pattern_summary">Set the length of each of the three vibrations</string>
     <string name="vibration_pattern_unavailable_summary">Turn on Ring vibration to use this</string>
 
     <!-- Smart 5G -->
@@ -285,7 +285,7 @@
 
     <!-- Doze brightness -->
     <string name="doze_brightness_force_title">Force brightness values</string>
-    <string name="doze_brightness_force_summary">Use custom brightness values instead of screen brightness</string>
+    <string name="doze_brightness_force_summary">Use the brightness set here even when screen brightness is lower</string>
     <string name="doze_brightness_force_unavailable_summary">Turn off Adaptive brightness to use this</string>
     <string name="ambient_pulse_brightness_title">Ambient display brightness</string>
     <string name="ambient_doze_brightness_title">Always-on display brightness</string>
@@ -306,7 +306,7 @@
     <string name="min_refresh_rate_title">Minimum refresh rate</string>
     <string name="max_refresh_rate_title">Maximum refresh rate</string>
     <string name="battery_saver_refresh_rate_title">Reduce refresh rate</string>
-    <string name="battery_saver_refresh_rate_summary">Use 60 Hz screen refresh rate to save power when Battery Saver is on</string>
+    <string name="battery_saver_refresh_rate_summary">Limit the refresh rate to 60 Hz while Battery Saver is on</string>
     <string name="battery_saver_refresh_rate_disabled_summary">Extreme refresh rate is on</string>
 
     <!-- Extreme refresh rate -->
@@ -329,13 +329,13 @@
 
     <!-- Doze on double tap -->
     <string name="double_tap_title">Double tap</string>
-    <string name="doze_double_tap_title">Double tap to check phone</string>
-    <string name="doze_double_tap_summary">Pulse notifications by a double tap</string>
+    <string name="doze_double_tap_title">Double tap to check device</string>
+    <string name="doze_double_tap_summary">Double tap while the screen is off to briefly show notifications</string>
     <string name="doze_double_tap_unavailable_summary">Turn off Tap to wake to use this</string>
 
     <!-- Doze on charge -->
     <string name="doze_on_charge_title">Always show when charging</string>
-    <string name="doze_on_charge_summary">Display info when device is charging</string>
+    <string name="doze_on_charge_summary">Show Always-on display while charging even when it is turned off</string>
 
     <!-- No storage restrict -->
     <string name="no_storage_restrict_title">No storage restrict</string>
@@ -422,8 +422,8 @@
     <string name="string_disabled">Disabled</string>
     <string name="always_on_display_schedule_sunset">Sunset</string>
     <string name="always_on_display_schedule_sunrise">Sunrise</string>
-    <string name="always_on_display_schedule_mixed_sunset">Turns on from sunset till a time</string>
-    <string name="always_on_display_schedule_mixed_sunrise">Turns on from a time till sunrise</string>
+    <string name="always_on_display_schedule_mixed_sunset">Turns on from sunset until a set time</string>
+    <string name="always_on_display_schedule_mixed_sunrise">Turns on from a set time until sunrise</string>
 
     <!-- Title for the Bluetooth device details preference that chooses which audio codec a paired device is played with. [CHAR LIMIT=40] -->
     <string name="bluetooth_details_audio_codec_title">Audio codec</string>
@@ -480,7 +480,7 @@
     <string name="clipboard_auto_clear_title">Clipboard auto clear</string>
     <string name="clipboard_auto_clear_summary">Automatically clear clipboard at the scheduled time</string>
     <string name="clipboard_auto_clear_enabled_title">Use clipboard auto clear</string>
-    <string name="clipboard_auto_clear_timeout_disable_clipboard">Disable clipboard</string>
+    <string name="clipboard_auto_clear_timeout_disable_clipboard">Clear immediately</string>
 
     <!-- Cycle through ringer modes gesture -->
     <string name="prevent_ringing_option_cycle">Cycle through modes</string>
