@@ -266,6 +266,7 @@ public abstract class BiometricEnrollBase extends InstrumentedActivity {
     protected void onPostCreate(@Nullable Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
         initViews();
+        updateTextColors();
 
         if (mShouldSetFooterBarBackground) {
             @SuppressLint("VisibleForTests")
@@ -317,6 +318,27 @@ public abstract class BiometricEnrollBase extends InstrumentedActivity {
 
     protected void initViews() {
         getWindow().setStatusBarColor(Color.TRANSPARENT);
+    }
+
+    /**
+     * The setup wizard can hand out text colors for the other day/night mode, which makes the
+     * title unreadable. Use the colors that belong to our own background.
+     */
+    private void updateTextColors() {
+        final GlifLayout layout = getLayout();
+        if (layout == null) {
+            return;
+        }
+        final ColorStateList color = getColorStateList(
+                com.android.internal.R.color.materialColorOnSurface);
+        final TextView title = layout.getHeaderTextView();
+        if (title != null) {
+            title.setTextColor(color);
+        }
+        final TextView description = layout.getDescriptionTextView();
+        if (description != null) {
+            description.setTextColor(color);
+        }
     }
 
     protected GlifLayout getLayout() {
