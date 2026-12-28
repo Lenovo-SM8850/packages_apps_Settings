@@ -38,7 +38,6 @@ public class GestureSettings extends DashboardFragment {
 
     private static final String TAG = "GestureSettings";
     private static final String PREF_KEY_PREVENT_RINGING = "gesture_prevent_ringing_summary";
-    private static final String KEY_DOUBLE_TAP_SLEEP = "double_tap_sleep_gesture";
     private static final String KEY_WAKE_WHEN_PLUGGED = "wake_when_plugged_or_unplugged";
 
     private AmbientDisplayConfiguration mAmbientDisplayConfig;
@@ -92,10 +91,6 @@ public class GestureSettings extends DashboardFragment {
                     final List<String> keys = super.getNonIndexableKeys(context);
                     // de-duplicated due to another same entry in Sound page
                     keys.add(PREF_KEY_PREVENT_RINGING);
-                    if (!context.getResources().getBoolean(
-                            org.lineageos.platform.internal.R.bool.config_dt2sGestureAvailable)) {
-                        keys.add(KEY_DOUBLE_TAP_SLEEP);
-                    }
                     if (!context.getResources().getBoolean(
                             R.bool.config_show_top_level_battery)) {
                         keys.add(KEY_WAKE_WHEN_PLUGGED);
