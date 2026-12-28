@@ -49,7 +49,9 @@ public class LockscreenClockPreferenceController extends TogglePreferenceControl
 
     @Override
     public CharSequence getSummary() {
-        return mContext.getText(R.string.lockscreen_double_line_clock_summary);
+        return mContext.getText(isLockscreenWidgetsEnabled()
+                ? R.string.lockscreen_double_line_clock_unavailable_summary
+                : R.string.lockscreen_double_line_clock_summary);
     }
 
     @Override
@@ -60,13 +62,19 @@ public class LockscreenClockPreferenceController extends TogglePreferenceControl
     @Override
     public void updateState(Preference preference) {
         super.updateState(preference);
-        preference.setEnabled(true);
+        preference.setEnabled(!isLockscreenWidgetsEnabled());
         refreshSummary(preference);
     }
 
     @Override
     public int getSliceHighlightMenuRes() {
         return R.string.menu_key_display;
+    }
+
+    // The lock screen keeps the small clock while it shows widgets.
+    private boolean isLockscreenWidgetsEnabled() {
+        return Settings.System.getInt(mContext.getContentResolver(),
+                "lockscreen_widgets_enabled", 0) != 0;
     }
 
     protected int getDoublelineClockDefault() {

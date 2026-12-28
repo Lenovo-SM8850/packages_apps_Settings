@@ -507,4 +507,5 @@
     <string name="power_menu_screen_lock_required_summary">Set a screen lock to use this</string>
     <string name="advanced_reboot_secured_unavailable_summary">Turn on Power menu to use this</string>
     <string name="lock_sound_unavailable_summary">Turn on Screen locking sound to use this</string>
+    <string name="lockscreen_double_line_clock_unavailable_summary">Turn off lock screen widgets to use this</string>
 </resources>
