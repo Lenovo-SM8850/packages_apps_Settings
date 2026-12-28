@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Colors of the themed Synkaeon logo, taken from the wallpaper. -->
+<resources>
+    <color name="synkaeon_logo_outline_top">@android:color/system_neutral1_50</color>
+    <color name="synkaeon_logo_outline_middle">@android:color/system_accent1_300</color>
+    <color name="synkaeon_logo_outline_bottom">@android:color/system_accent1_500</color>
+    <color name="synkaeon_logo_plate">@android:color/system_neutral1_1000</color>
+    <color name="synkaeon_logo_first_1">@android:color/system_neutral1_0</color>
+    <color name="synkaeon_logo_first_2">@android:color/system_neutral1_200</color>
+    <color name="synkaeon_logo_first_line">@android:color/system_neutral1_500</color>
+    <color name="synkaeon_logo_first_3">@android:color/system_neutral1_50</color>
+    <color name="synkaeon_logo_first_4">@android:color/system_neutral1_300</color>
+    <color name="synkaeon_logo_second_1">@android:color/system_accent1_50</color>
+    <color name="synkaeon_logo_second_2">@android:color/system_accent1_300</color>
+    <color name="synkaeon_logo_second_line">@android:color/system_accent1_600</color>
+    <color name="synkaeon_logo_second_3">@android:color/system_accent1_200</color>
+    <color name="synkaeon_logo_second_4">@android:color/system_accent1_400</color>
+</resources>
