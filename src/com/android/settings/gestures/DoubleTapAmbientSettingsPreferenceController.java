@@ -18,6 +18,7 @@ package com.android.settings.gestures;
 
 import android.content.Context;
 import android.hardware.display.AmbientDisplayConfiguration;
+import android.os.UserHandle;
 import android.provider.Settings;
 
 import androidx.annotation.NonNull;
@@ -52,9 +53,26 @@ public class DoubleTapAmbientSettingsPreferenceController extends BasePreference
     }
 
     @Override
+    public void updateState(@NonNull Preference preference) {
+        super.updateState(preference);
+        preference.setEnabled(!isReplacedByTapToWake());
+    }
+
+    @Override
     @NonNull
     public CharSequence getSummary() {
-        return mContext.getText(com.android.settings.R.string.doze_double_tap_summary);
+        return mContext.getText(isReplacedByTapToWake()
+                ? R.string.doze_double_tap_unavailable_summary
+                : R.string.doze_double_tap_summary);
+    }
+
+    /** Tap to wake takes the double tap unless an always-on display can be showing. */
+    private boolean isReplacedByTapToWake() {
+        final int userId = UserHandle.myUserId();
+        return Settings.Secure.getInt(mContext.getContentResolver(),
+                Settings.Secure.DOUBLE_TAP_TO_WAKE, 0) != 0
+                && !getAmbientConfig().alwaysOnEnabledSetting(userId)
+                && !getAmbientConfig().alwaysOnChargingEnabledSetting(userId);
     }
     
     private AmbientDisplayConfiguration getAmbientConfig() {

@@ -24,6 +24,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SwitchPreferenceCompat;
 
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnResume;
@@ -90,7 +91,19 @@ public class OverrideMockLocationPreferenceController extends BasePreferenceCont
             // Get current state from system property
             final boolean enabled = SystemProperties.getBoolean(PROPERTY_OVERRIDE_MOCK, false);
             mPreference.setChecked(enabled);
-            mPreference.setEnabled(hasSelectedMockLocationApp());
+            final boolean available = hasSelectedMockLocationApp();
+            mPreference.setEnabled(available);
+            if (available) {
+                mPreference.setSummaryOn(mContext.getText(
+                        R.string.override_mock_location_summary_on));
+                mPreference.setSummaryOff(mContext.getText(
+                        R.string.override_mock_location_summary_off));
+            } else {
+                final CharSequence reason = mContext.getText(
+                        R.string.override_mock_location_unavailable_summary);
+                mPreference.setSummaryOn(reason);
+                mPreference.setSummaryOff(reason);
+            }
         }
     }
 

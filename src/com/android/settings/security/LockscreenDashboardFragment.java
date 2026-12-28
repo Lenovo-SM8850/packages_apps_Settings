@@ -27,11 +27,13 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.UserHandle;
 import android.provider.Settings;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import androidx.preference.Preference;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
@@ -67,6 +69,7 @@ public class LockscreenDashboardFragment extends DashboardFragment
     @VisibleForTesting
     static final String KEY_ADD_USER_FROM_LOCK_SCREEN =
             "security_lockscreen_add_users_when_locked";
+    private static final String KEY_PULSE_ON_NEW_TRACKS = "pulse_on_new_tracks";
 
 
     private AmbientDisplayConfiguration mConfig;
@@ -122,6 +125,20 @@ public class LockscreenDashboardFragment extends DashboardFragment
         context.getContentResolver().registerContentObserver(
                 Settings.Secure.getUriFor(Settings.Secure.LOCKSCREEN_SHOW_CONTROLS),
                 false /* notifyForDescendants */, mControlsContentObserver);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        final Preference musicTicker = findPreference(KEY_PULSE_ON_NEW_TRACKS);
+        if (musicTicker != null) {
+            // SystemUI does not pulse while the always-on display is showing.
+            final boolean alwaysOn = getConfig(getContext())
+                    .alwaysOnEnabledSetting(UserHandle.myUserId());
+            musicTicker.setEnabled(!alwaysOn);
+            musicTicker.setSummary(alwaysOn ? R.string.pulse_on_new_tracks_unavailable_summary
+                    : R.string.pulse_on_new_tracks_summary);
+        }
     }
 
     @Override

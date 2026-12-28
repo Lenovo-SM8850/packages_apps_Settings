@@ -477,6 +477,8 @@ public class MobileNetworkSettings extends AbstractMobileNetworkSettings impleme
             mForceLteCAPreference.setChecked(enabled);
             mForceLteCAPreference.setEnabled(
                     MobileNetworkUtils.isLteOrAboveAllowedNetworkTypes(mTelephonyManager));
+            mForceLteCAPreference.setSummary(mForceLteCAPreference.isEnabled()
+                    ? R.string.force_lte_ca_summary : R.string.force_lte_ca_unavailable_summary);
         }
     }
 

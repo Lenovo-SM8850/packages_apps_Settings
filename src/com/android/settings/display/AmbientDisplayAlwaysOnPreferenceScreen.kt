@@ -22,6 +22,7 @@ import android.hardware.display.AmbientDisplayConfiguration
 import android.os.SystemProperties
 import android.os.UserHandle
 import android.os.UserManager
+import android.provider.Settings
 import android.provider.Settings.Secure.DOZE_ALWAYS_ON
 import androidx.fragment.app.Fragment
 import androidx.preference.Preference
@@ -244,10 +245,11 @@ class AmbientPreferenceFragment : CatalystFragment() {
     }
 }
 
-/** Greys the controls that only apply to the always-on display while its main switch is off. */
-private fun Context.isAlwaysOnEnabled() = AmbientDisplayStorage(this).getBoolean(DOZE_ALWAYS_ON) == true
-
-private const val ALWAYS_ON_REQUIRED = "Always-on display must be enabled."
+/** Whether the always-on display is on, or can come on by itself while charging or on schedule. */
+private fun Context.isAlwaysOnUsed() =
+    AmbientDisplayStorage(this).getBoolean(DOZE_ALWAYS_ON) == true ||
+        Settings.Secure.getInt(contentResolver, Settings.Secure.DOZE_ON_CHARGE, 0) != 0 ||
+        Settings.Secure.getInt(contentResolver, Settings.Secure.DOZE_ALWAYS_ON_AUTO_MODE, 0) != 0
 
 class AmbientDisplaySchedulePreference(context: Context) :
     PreferenceMetadata, PreferenceBinding, PreferenceSummaryProvider, PreferenceLifecycleProvider {
@@ -262,14 +264,6 @@ class AmbientDisplaySchedulePreference(context: Context) :
     override val title: Int
         get() = R.string.always_on_display_schedule_title
 
-    override fun dependencies(context: Context) = arrayOf(AmbientDisplayMainSwitchPreference.KEY)
-
-    override fun getEnabledDescription(): String = ALWAYS_ON_REQUIRED
-
-    override fun getEnabledStability() = Stability.UNSTABLE
-
-    override fun isEnabled(context: Context) = context.isAlwaysOnEnabled()
-
     override fun getSummary(context: Context): CharSequence = controller.getSummary()
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
@@ -282,23 +276,42 @@ class AmbientDisplaySchedulePreference(context: Context) :
     }
 }
 
-class AmbientDisplayImagePreference : PreferenceMetadata, PreferenceBinding {
+class AmbientDisplayImagePreference :
+    PreferenceMetadata, PreferenceBinding, PreferenceSummaryProvider, PreferenceLifecycleProvider {
 
     override val key: String
         get() = "aod_image_settings"
 
     override val purpose: Int
-        get() = summary
+        get() = R.string.lockscreen_custom_image_summary
 
     override val title: Int
         get() = R.string.lockscreen_custom_image_enabled_title
 
-    override val summary: Int
-        get() = R.string.lockscreen_custom_image_summary
+    override fun getEnabledDescription(): String = "A custom clock style must be selected."
+
+    override fun getEnabledStability() = Stability.UNSTABLE
+
+    override fun isEnabled(context: Context) =
+        Settings.Secure.getInt(
+            context.contentResolver,
+            Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE,
+            0,
+        ) != 0
+
+    override fun getSummary(context: Context): CharSequence =
+        context.getText(
+            if (isEnabled(context)) R.string.lockscreen_custom_image_summary
+            else R.string.lockscreen_custom_clock_required_summary
+        )
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
         preference.fragment = AodImageSettings::class.java.name
+    }
+
+    override fun onResume(context: PreferenceLifecycleContext) {
+        context.notifyPreferenceChange(key)
     }
 }
 
@@ -318,10 +331,33 @@ class AmbientDisplayForceBrightnessPreference :
         key = "doze_brightness_force",
         purpose = R.string.doze_brightness_force_summary,
         title = R.string.doze_brightness_force_title,
-        summary = R.string.doze_brightness_force_summary,
-    ) {
+    ),
+    PreferenceSummaryProvider,
+    PreferenceLifecycleProvider {
     override fun storage(context: Context) =
         SettingsSystemStore.get(context).apply { setDefaultValue(key, false) }
+
+    override fun getEnabledDescription(): String = "Adaptive brightness must be turned off."
+
+    override fun getEnabledStability() = Stability.UNSTABLE
+
+    // Only a manual screen brightness limits the custom values.
+    override fun isEnabled(context: Context) =
+        Settings.System.getInt(
+            context.contentResolver,
+            Settings.System.SCREEN_BRIGHTNESS_MODE,
+            Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL,
+        ) != Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC
+
+    override fun getSummary(context: Context): CharSequence =
+        context.getText(
+            if (isEnabled(context)) R.string.doze_brightness_force_summary
+            else R.string.doze_brightness_force_unavailable_summary
+        )
+
+    override fun onResume(context: PreferenceLifecycleContext) {
+        context.notifyPreferenceChange(key)
+    }
 }
 
 class AmbientDisplayBrightnessPreference(
@@ -347,14 +383,16 @@ class AmbientDisplayBrightnessPreference(
 
     // The pulse brightness applies to ambient display wake-ups, not only to always-on.
     override fun dependencies(context: Context) =
-        if (key == "pulse_brightness") arrayOf() else arrayOf(AmbientDisplayMainSwitchPreference.KEY)
+        if (key == "pulse_brightness") arrayOf()
+        else arrayOf(AmbientDisplayMainSwitchPreference.KEY, Settings.Secure.DOZE_ON_CHARGE)
 
     override fun getEnabledDescription(): String? =
-        if (key == "pulse_brightness") null else ALWAYS_ON_REQUIRED
+        if (key == "pulse_brightness") null
+        else "Always-on display must be turned on, scheduled or set to show when charging."
 
     override fun getEnabledStability() = Stability.UNSTABLE
 
-    override fun isEnabled(context: Context) = key == "pulse_brightness" || context.isAlwaysOnEnabled()
+    override fun isEnabled(context: Context) = key == "pulse_brightness" || context.isAlwaysOnUsed()
 
     override fun createWidget(context: Context) =
         SystemSettingSeekBarPreference(context).apply {

@@ -5,11 +5,13 @@
 
 package com.android.settings.gestures;
 
+import android.app.KeyguardManager;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.database.ContentObserver;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.UserHandle;
 import android.provider.Settings;
 
 import androidx.preference.Preference;
@@ -33,6 +35,7 @@ public class AdvancedRestartPreferenceController extends TogglePreferenceControl
     private static final String REDESIGNED_MENU = "global_actions_use_compose_dialog";
     private static final String REDESIGNED_MENU_ADVANCED_RESTART = "advanced_reboot";
     private static final String KEY_ADVANCED_RESTART_LOCKED = "advanced_reboot_secured";
+    private static final String KEY_MENU_LOCKED = Settings.System.LOCKSCREEN_ENABLE_POWER_MENU;
 
     private final ContentObserver mMenuObserver =
             new ContentObserver(new Handler(Looper.getMainLooper())) {
@@ -46,6 +49,7 @@ public class AdvancedRestartPreferenceController extends TogglePreferenceControl
 
     private Preference mPreference;
     private Preference mLockedPreference;
+    private Preference mLockedMenuPreference;
 
     public AdvancedRestartPreferenceController(Context context, String key) {
         super(context, key);
@@ -53,7 +57,8 @@ public class AdvancedRestartPreferenceController extends TogglePreferenceControl
 
     @Override
     public int getAvailabilityStatus() {
-        return AVAILABLE;
+        // SystemUI reads the setting of the system user for every user.
+        return UserHandle.myUserId() == UserHandle.USER_SYSTEM ? AVAILABLE : DISABLED_FOR_USER;
     }
 
     @Override
@@ -61,14 +66,34 @@ public class AdvancedRestartPreferenceController extends TogglePreferenceControl
         super.displayPreference(screen);
         mPreference = screen.findPreference(getPreferenceKey());
         mLockedPreference = screen.findPreference(KEY_ADVANCED_RESTART_LOCKED);
+        mLockedMenuPreference = screen.findPreference(KEY_MENU_LOCKED);
     }
 
     @Override
     public void updateState(Preference preference) {
         super.updateState(preference);
+        updateLockedPreferences();
+    }
+
+    private void updateLockedPreferences() {
+        final boolean secure =
+                mContext.getSystemService(KeyguardManager.class).isDeviceSecure();
+        if (mLockedMenuPreference != null) {
+            mLockedMenuPreference.setEnabled(secure);
+            mLockedMenuPreference.setSummary(secure
+                    ? R.string.power_menu_lock_screen_secure_summary
+                    : R.string.power_menu_screen_lock_required_summary);
+        }
         if (mLockedPreference != null) {
+            final boolean menuEnabled = Settings.System.getInt(
+                    mContext.getContentResolver(), KEY_MENU_LOCKED, 1) != 0;
             // The redesigned menu never offers advanced restart while the device is locked.
-            mLockedPreference.setEnabled(!isRedesignedMenu());
+            mLockedPreference.setVisible(isAvailable() && !isRedesignedMenu());
+            mLockedPreference.setEnabled(secure && menuEnabled);
+            mLockedPreference.setSummary(!secure
+                    ? R.string.power_menu_screen_lock_required_summary
+                    : menuEnabled ? R.string.advanced_reboot_secured_summary
+                    : R.string.advanced_reboot_secured_unavailable_summary);
         }
     }
 
@@ -100,6 +125,10 @@ public class AdvancedRestartPreferenceController extends TogglePreferenceControl
     public void onStart() {
         mContext.getContentResolver().registerContentObserver(
                 Settings.Secure.getUriFor(REDESIGNED_MENU), false, mMenuObserver);
+        mContext.getContentResolver().registerContentObserver(
+                Settings.System.getUriFor(KEY_MENU_LOCKED), false, mMenuObserver);
+        // The dashboard skips updateState() where advanced restart itself is unavailable.
+        updateLockedPreferences();
     }
 
     @Override

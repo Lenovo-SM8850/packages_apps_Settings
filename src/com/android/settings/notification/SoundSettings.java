@@ -166,6 +166,10 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
                     UserHandle.of(mRequestPreference.getUserId()));
             return true;
         }
+        if (Settings.System.LOCKSCREEN_SOUNDS_ENABLED.equals(preference.getKey())) {
+            // It decides whether the lock and unlock sounds are available.
+            updatePreferenceStates();
+        }
         return super.onPreferenceTreeClick(preference);
     }
 

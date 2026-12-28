@@ -24,8 +24,7 @@ import android.content.Context;
 import android.os.UserHandle;
 import android.provider.Settings;
 
-import androidx.preference.PreferenceScreen;
-import androidx.preference.SwitchPreferenceCompat;
+import androidx.preference.Preference;
 
 import com.android.internal.util.synkaeon.DisplayRefreshRateHelper;
 
@@ -36,25 +35,22 @@ public class BatterySaverRefreshRatePreferenceController extends TogglePreferenc
 
     private final DisplayRefreshRateHelper mHelper;
 
-    private SwitchPreferenceCompat mPreference;
-
     public BatterySaverRefreshRatePreferenceController(Context context, String key) {
         super(context, key);
         mHelper = DisplayRefreshRateHelper.getInstance(context);
     }
 
     @Override
-    public void displayPreference(PreferenceScreen screen) {
-        super.displayPreference(screen);
+    public void updateState(Preference preference) {
+        super.updateState(preference);
 
         final boolean extremeRefreshRateEnabled =
                 Settings.System.getIntForUser(mContext.getContentResolver(),
                 EXTREME_REFRESH_RATE, 0, UserHandle.USER_CURRENT) == 1;
-        mPreference = screen.findPreference(getPreferenceKey());
-        mPreference.setSummary(extremeRefreshRateEnabled ?
+        preference.setSummary(extremeRefreshRateEnabled ?
                 R.string.battery_saver_refresh_rate_disabled_summary :
                 R.string.battery_saver_refresh_rate_summary);
-        mPreference.setEnabled(!extremeRefreshRateEnabled);
+        preference.setEnabled(!extremeRefreshRateEnabled);
     }
 
     @Override

@@ -138,14 +138,28 @@ public class VibrationPatternPreferenceController extends AbstractPreferenceCont
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
         mVibPattern = (ListPreference) screen.findPreference(KEY_VIB_PATTERN);
-        int vibPattern = Settings.System.getInt(mContext.getContentResolver(),
-                Settings.System.RINGTONE_VIBRATION_PATTERN, 0);
-        mVibPattern.setValueIndex(vibPattern);
-        mVibPattern.setSummary(mVibPattern.getEntries()[vibPattern]);
         mVibPattern.setOnPreferenceChangeListener(this);
-
         mCustomVibCategory = screen.findPreference(KEY_CUSTOM_VIB_CATEGORY);
+        updateState(mVibPattern);
+    }
+
+    @Override
+    public void updateState(Preference preference) {
+        super.updateState(preference);
+        final ContentResolver resolver = mContext.getContentResolver();
+        final int vibPattern = Settings.System.getInt(resolver,
+                Settings.System.RINGTONE_VIBRATION_PATTERN, 0);
+        final boolean ringVibration = Settings.System.getInt(resolver,
+                Settings.System.RING_VIBRATION_INTENSITY, Vibrator.VIBRATION_INTENSITY_MEDIUM)
+                != Vibrator.VIBRATION_INTENSITY_OFF;
+        mVibPattern.setValueIndex(vibPattern);
+        mVibPattern.setEnabled(ringVibration);
+        mVibPattern.setSummary(ringVibration ? mVibPattern.getEntries()[vibPattern]
+                : mContext.getText(R.string.vibration_pattern_unavailable_summary));
         mCustomVibCategory.setVisible(vibPattern == 5);
+        mCustomVibCategory.setEnabled(ringVibration);
+        mCustomVibCategory.setSummary(ringVibration ? R.string.custom_vibration_pattern_summary
+                : R.string.vibration_pattern_unavailable_summary);
     }
 
     @Override

@@ -20,6 +20,8 @@ import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.hardware.display.AmbientDisplayConfiguration;
 
+import androidx.preference.Preference;
+
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.display.CameraGesturePreferenceController;
@@ -38,6 +40,7 @@ public class GestureSettings extends DashboardFragment {
 
     private static final String TAG = "GestureSettings";
     private static final String PREF_KEY_PREVENT_RINGING = "gesture_prevent_ringing_summary";
+    private static final String KEY_TAP_TO_WAKE = "tap_to_wake";
     private static final String KEY_WAKE_WHEN_PLUGGED = "wake_when_plugged_or_unplugged";
 
     private AmbientDisplayConfiguration mAmbientDisplayConfig;
@@ -62,6 +65,15 @@ public class GestureSettings extends DashboardFragment {
         super.onAttach(context);
         use(PickupGesturePreferenceController.class).setConfig(getConfig(context));
         use(DoubleTapScreenPreferenceController.class).setConfig(getConfig(context));
+    }
+
+    @Override
+    public boolean onPreferenceTreeClick(Preference preference) {
+        if (KEY_TAP_TO_WAKE.equals(preference.getKey())) {
+            // It decides whether double tap to check phone is available.
+            updatePreferenceStates();
+        }
+        return super.onPreferenceTreeClick(preference);
     }
 
     @Override

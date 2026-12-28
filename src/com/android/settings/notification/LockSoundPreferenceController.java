@@ -6,7 +6,9 @@
 package com.android.settings.notification;
 
 import android.content.Context;
+import android.provider.Settings;
 
+import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
@@ -42,5 +44,18 @@ public class LockSoundPreferenceController extends BasePreferenceController {
         preference.defaultValue = unlock
                 ? "/product/media/audio/ui/Unlock.ogg" : "/product/media/audio/ui/Lock.ogg";
         preference.applyConfig();
+    }
+
+    @Override
+    public void updateState(Preference preference) {
+        super.updateState(preference);
+        final boolean soundsEnabled = Settings.System.getInt(mContext.getContentResolver(),
+                Settings.System.LOCKSCREEN_SOUNDS_ENABLED, 1) != 0;
+        preference.setEnabled(soundsEnabled);
+        if (soundsEnabled) {
+            ((SoundPickerPreference) preference).applyConfig();
+        } else {
+            preference.setSummary(R.string.lock_sound_unavailable_summary);
+        }
     }
 }

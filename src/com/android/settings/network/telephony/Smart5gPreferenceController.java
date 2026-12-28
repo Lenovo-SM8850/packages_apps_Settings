@@ -30,6 +30,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SwitchPreferenceCompat;
 
+import com.android.settings.R;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnStart;
 import com.android.settingslib.core.lifecycle.events.OnStop;
@@ -116,6 +117,8 @@ public class Smart5gPreferenceController extends TelephonyTogglePreferenceContro
         }
         final SwitchPreferenceCompat switchPreferenceCompat = (SwitchPreferenceCompat) preference;
         switchPreferenceCompat.setEnabled(isUserControlAllowed());
+        switchPreferenceCompat.setSummary(isUserControlAllowed()
+                ? R.string.smart_5g_summary : R.string.smart_5g_unavailable_summary);
     }
 
     @Override

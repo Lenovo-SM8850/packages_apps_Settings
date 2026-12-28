@@ -209,6 +209,9 @@ public class PrivateDnsPreferenceController extends BasePreferenceController
         if (mEnforcePreference == null) return;
         final int mode = ConnectivitySettingsManager.getPrivateDnsMode(mContext);
         mEnforcePreference.setEnabled(!isManaged && mode != PRIVATE_DNS_MODE_OFF);
+        mEnforcePreference.setSummary(isManaged ? R.string.disabled_by_admin_summary_text
+                : mode == PRIVATE_DNS_MODE_OFF ? R.string.vpn_enforce_dns_unavailable_summary
+                : R.string.vpn_enforce_dns_summary);
     }
 
     private boolean isManagedByAdmin() {
