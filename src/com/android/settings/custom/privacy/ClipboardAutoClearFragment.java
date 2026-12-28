@@ -39,7 +39,7 @@ public class ClipboardAutoClearFragment extends SettingsPreferenceFragment {
 
     @Override
     public int getMetricsCategory() {
-        return MetricsProto.MetricsEvent.EVOLVER;
+        return MetricsProto.MetricsEvent.AEONLAB;
     }
 
     /**

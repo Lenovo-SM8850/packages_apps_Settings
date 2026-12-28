@@ -96,7 +96,7 @@
             settings:controller="com.android.settings.display.FoldLockBehaviorPreferenceController"
             settings:keywords="@string/keywords_fold_lock_behavior" />
 
-        <org.evolution.settings.preferences.SystemSettingListPreference
+        <org.synkaeon.settings.preferences.SystemSettingListPreference
             android:key="lockscreen_display_timeout"
             android:title="@string/lockscreen_display_timeout_title"
             android:summary="%s"
@@ -111,13 +111,13 @@
             android:fragment="com.android.settings.display.ScreenTimeoutSettings"
             settings:controller="com.android.settings.display.ScreenTimeoutPreferenceController"/>
 
-        <org.evolution.settings.preferences.SystemSettingSwitchPreference
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="pocket_judge"
             android:title="@string/proximity_wake_title"
             android:summary="@string/proximity_wake_summary"
             settings:requiresConfig="@*android:bool/config_pocketModeSupported" />
 
-        <org.evolution.settings.preferences.SystemSettingSwitchPreference
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="face_down_detection"
             android:title="@string/face_down_sleep_title"
             android:summary="@string/face_down_sleep_summary"
@@ -232,8 +232,8 @@
         <Preference
             android:key="screen_refresh_rate"
             android:title="@string/screen_refresh_rate_title"
-            android:fragment="org.evolution.settings.display.refreshrate.ScreenRefreshRateFragment"
-            settings:controller="org.evolution.settings.display.refreshrate.ScreenRefreshRateController"/>
+            android:fragment="org.synkaeon.settings.display.refreshrate.ScreenRefreshRateFragment"
+            settings:controller="org.synkaeon.settings.display.refreshrate.ScreenRefreshRateController"/>
 
         <SwitchPreferenceCompat
             android:key="display_white_balance"

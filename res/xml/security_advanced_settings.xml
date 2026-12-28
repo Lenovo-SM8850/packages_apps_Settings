@@ -122,7 +122,7 @@
         android:fragment="com.android.settings.security.MemtagPage"
         settings:controller="com.android.settings.security.MemtagPagePreferenceController" />
 
-    <org.evolution.settings.preferences.GlobalSettingSwitchPreference
+    <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
         android:order="96"
         android:key="no_storage_restrict"
         android:title="@string/no_storage_restrict_title"

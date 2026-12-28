@@ -252,9 +252,9 @@ import com.android.settings.wifi.p2p.WifiP2pSettings;
 import com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2;
 import com.android.settings.wifi.tether.WifiTetherSettings;
 
-import org.evolution.settings.EvolutionSettings;
-import org.evolution.settings.display.refreshrate.ScreenRefreshRateFragment;
-import org.evolution.settings.fragments.miscellaneous.SmartPixels;
+import org.synkaeon.settings.SynkaeonSettings;
+import org.synkaeon.settings.display.refreshrate.ScreenRefreshRateFragment;
+import org.synkaeon.settings.fragments.miscellaneous.SmartPixels;
 
 public class SettingsGateway {
 
@@ -413,7 +413,7 @@ public class SettingsGateway {
         AutomaticStorageManagerSettings.class.getName(),
         StorageDashboardFragment.class.getName(),
         SystemDashboardFragment.class.getName(),
-        EvolutionSettings.class.getName(),
+        SynkaeonSettings.class.getName(),
         NetworkDashboardFragment.class.getName(),
         ConnectedDeviceDashboardFragment.class.getName(),
         UsbDetailsFragment.class.getName(),
@@ -502,7 +502,7 @@ public class SettingsGateway {
 
     public static final String[] SETTINGS_FOR_RESTRICTED = {
         // Home page
-        Settings.EvolutionSettingsActivity.class.getName(),
+        Settings.SynkaeonSettingsActivity.class.getName(),
         Settings.NetworkDashboardActivity.class.getName(),
         Settings.BluetoothSettingsDesktopActivity.class.getName(),
         Settings.ConnectedDeviceDashboardActivity.class.getName(),
@@ -547,7 +547,7 @@ public class SettingsGateway {
         Settings.MemtagPageActivity.class.getName(),
         Settings.NavigationModeSettingsActivity.class.getName(),
         Settings.ShadeSettingsActivity.class.getName(),
-        // Evolution X additions
+        // Synkaeon additions
         Settings.PrivateDnsSettingsActivity.class.getName(),
         Settings.SmartPixelsActivity.class.getName(),
         Settings.DevRunningServicesActivity.class.getName(),

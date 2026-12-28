@@ -192,14 +192,14 @@
         <!-- Live Caption -110 and Now Playing -105-->
 
         <!-- Multi Audio Focus -->
-        <org.evolution.settings.preferences.SystemSettingSwitchPreference
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="multi_audio_focus_enabled"
             android:title="@string/multi_audio_focus_title"
             android:summary="@string/multi_audio_focus_summary"
             android:defaultValue="false"
             android:order="-111"/>
 
-        <org.evolution.settings.preferences.SystemSettingSwitchPreference
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="show_app_volume"
             android:title="@string/app_volume_title"
             android:summary="@string/app_volume_summary"
@@ -287,7 +287,7 @@
             android:order="-30"/>
 
         <!-- Screenshot sound -->
-        <org.evolution.settings.preferences.SystemSettingSwitchPreference
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="screenshot_shutter_sound"
             android:title="@string/screenshot_shutter_sound_title"
             android:defaultValue="1"

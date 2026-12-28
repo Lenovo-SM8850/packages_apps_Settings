@@ -1197,7 +1197,7 @@ public class Settings extends SettingsActivity {
     }
 
     // Top level categories for new IA
-    public static class EvolutionSettingsActivity extends SettingsActivity {}
+    public static class SynkaeonSettingsActivity extends SettingsActivity {}
     public static class NetworkDashboardActivity extends SettingsActivity {
         private static final String TAG = "NetworkDashboardActivity";
 
@@ -1484,7 +1484,7 @@ public class Settings extends SettingsActivity {
         }
     }
 
-    /** Evolution X additions */
+    /** Synkaeon additions */
     public static class PrivateDnsSettingsActivity extends SettingsActivity { /* empty */ }
 
     public static class SmartPixelsActivity extends SettingsActivity {}

@@ -30,7 +30,7 @@
         android:title="@string/clipboard_auto_clear_enabled_title"
         android:defaultValue="true"/>
 
-    <org.evolution.settings.preferences.SecureSettingListPreference
+    <org.synkaeon.settings.preferences.SecureSettingListPreference
         android:key="clipboard_auto_clear_timeout"
         android:title="@string/clipboard_auto_clear_timeout_title"
         android:summary="%s"

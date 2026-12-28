@@ -56,11 +56,11 @@ import com.android.settings.deviceinfo.batteryinfo.BatteryDesignCapacityPreferen
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settingslib.widget.LayoutPreference;
 
-import org.evolution.settings.fragments.about.GithubAvatarLoader;
-import org.evolution.settings.utils.HttpCachePrefs;
-import org.evolution.settings.utils.NetworkUtils;
-import org.evolution.settings.utils.OtaEntry;
-import org.evolution.settings.utils.UrlUtils;
+import org.synkaeon.settings.fragments.about.GithubAvatarLoader;
+import org.synkaeon.settings.utils.HttpCachePrefs;
+import org.synkaeon.settings.utils.NetworkUtils;
+import org.synkaeon.settings.utils.OtaEntry;
+import org.synkaeon.settings.utils.UrlUtils;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -87,10 +87,10 @@ import static com.android.settings.deviceinfo.hardwareinfo.ModelPageMotion.SLOW_
  * Unified controller for the hardware info card layout.
  *
  * Owns three visual sections, all inside preference_hardware_info.xml:
- *   1. Device image    — LineageOS wiki (variant aware) > Evolution-X gitres >
+ *   1. Device image    — LineageOS wiki (variant aware) > OTA repo >
  *                        Wikipedia; the image tile is hidden if none is found
  *   2. Maintainer card — sourced from:
- *        a) Evolution-X OTA JSON (official builds): github → avatar,
+ *        a) Synkaeon OTA JSON (official builds): github → avatar,
  *           maintainer → name, currently_maintained → badge, paypal → link.
  *           Tapping the card opens the GitHub profile; the Support button
  *           opens the donate URL (hidden when none is set).
@@ -114,8 +114,8 @@ public class ModelPageController extends BasePreferenceController {
     // URL templates
     // -------------------------------------------------------------------------
 
-    private static final String EVO_IMAGE_URL =
-            "https://raw.githubusercontent.com/Evolution-X/www_gitres/main/devices/images/%s.webp";
+    private static final String SYNK_IMAGE_URL =
+            "https://raw.githubusercontent.com/Synkaeon/OTA/cnb/images/%s.webp";
     private static final String LINEAGE_IMAGE_URL =
             "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/images/devices/%s";
     private static final String LINEAGE_DEVICE_YML_URL =
@@ -127,8 +127,8 @@ public class ModelPageController extends BasePreferenceController {
             + "&srlimit=1&srnamespace=0&srsearch=%s";
     // Lineage wiki names variant files <codename>_variant1 .. <codename>_variantN.
     private static final int LINEAGE_MAX_VARIANTS = 8;
-    private static final String EVO_OTA_URL =
-            "https://raw.githubusercontent.com/Evolution-X/OTA/%s/builds/%s.json";
+    private static final String SYNK_OTA_URL =
+            "https://raw.githubusercontent.com/Synkaeon/OTA/%s/builds/%s.json";
 
     // Branch lookup order for OTA JSON resolution. CNB (Android 17) is tried
     // first; bka (Android 16) is the legacy fallback for devices that don't
@@ -139,7 +139,7 @@ public class ModelPageController extends BasePreferenceController {
     // Disk-cache SharedPreferences name
     // -------------------------------------------------------------------------
 
-    private static final String PREFS_NAME            = "evolution_maintainer_cache";
+    private static final String PREFS_NAME            = "synkaeon_maintainer_cache";
     private static final int    CACHE_VERSION          = 3;
     private static final String KEY_CACHE_VERSION      = "cache_version";
     private static final String KEY_HAS_ENTRY_PREFIX   = "has_entry_";
@@ -192,7 +192,7 @@ public class ModelPageController extends BasePreferenceController {
 
     private boolean isOfficialBuild() {
         return "Official".equalsIgnoreCase(
-                SystemProperties.get("ro.evolution.build.type", ""));
+                SystemProperties.get("ro.synkaeon.build.type", ""));
     }
 
     // -------------------------------------------------------------------------
@@ -201,8 +201,8 @@ public class ModelPageController extends BasePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
-        String evoDevice = SystemProperties.get("ro.evolution.device", "");
-        if (!evoDevice.isEmpty()) return AVAILABLE;
+        String synkDevice = SystemProperties.get("ro.synkaeon.device", "");
+        if (!synkDevice.isEmpty()) return AVAILABLE;
         return SystemProperties.get("ro.product.device", "").isEmpty()
                 ? UNSUPPORTED_ON_DEVICE : AVAILABLE;
     }
@@ -278,7 +278,7 @@ public class ModelPageController extends BasePreferenceController {
             return;
         }
 
-        // ── Step 3: network (LineageOS variant -> EVO -> Wikipedia) ──────────
+        // ── Step 3: network (LineageOS variant -> SYNK -> Wikipedia) ──────────
         if (mExecutor.isShutdown()) return;
         if (knownOem.equalsIgnoreCase(mImageTriedOem)) return; // in flight / already failed
         if (mImageAttempts >= MAX_IMAGE_ATTEMPTS) return;
@@ -293,7 +293,7 @@ public class ModelPageController extends BasePreferenceController {
             final String lineageUrl = resolveLineageImageUrl(codename, oem);
             if (lineageUrl != null) bmp = NetworkUtils.fetchBitmap(lineageUrl);
             if (bmp == null && !mDestroyed) {
-                bmp = NetworkUtils.fetchBitmap(String.format(EVO_IMAGE_URL, codename));
+                bmp = NetworkUtils.fetchBitmap(String.format(SYNK_IMAGE_URL, codename));
             }
             if (bmp == null && !mDestroyed) bmp = fetchWikipediaImage(oem);
             final Bitmap result = bmp;
@@ -650,7 +650,7 @@ public class ModelPageController extends BasePreferenceController {
     }
 
     private String getCodename() {
-        String c = SystemProperties.get("ro.evolution.device", "");
+        String c = SystemProperties.get("ro.synkaeon.device", "");
         return c.isEmpty() ? SystemProperties.get("ro.product.device", "") : c;
     }
 
@@ -1385,7 +1385,7 @@ public class ModelPageController extends BasePreferenceController {
             String cacheSuffix, HttpCachePrefs cache) {
         try {
             NetworkUtils.FetchResult r = NetworkUtils.fetchWithStatus(
-                    String.format(EVO_OTA_URL, branch, codename),
+                    String.format(SYNK_OTA_URL, branch, codename),
                     cache.buildHeaders(null));
 
             if (r.isNotModified()) {
@@ -1457,7 +1457,7 @@ public class ModelPageController extends BasePreferenceController {
 
     private Set<String> getCodenameCandidates(String primary) {
         Set<String> result = new LinkedHashSet<>();
-        addIfNotEmpty(result, SystemProperties.get("ro.evolution.device", null));
+        addIfNotEmpty(result, SystemProperties.get("ro.synkaeon.device", null));
         addIfNotEmpty(result, primary);
         addIfNotEmpty(result, SystemProperties.get("ro.product.vendor.device", null));
         addIfNotEmpty(result, SystemProperties.get("ro.build.product", null));

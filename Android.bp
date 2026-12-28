@@ -49,24 +49,24 @@ android_library {
         "src/**/*.java",
         "src/**/*.kt",
         "src/**/*.aidl",
-        "Evolver/src/**/*.java",
-        "Evolver/src/**/*.kt",
+        "AeonLab/src/**/*.java",
+        "AeonLab/src/**/*.kt",
     ],
     exclude_srcs: [
     ],
     javac_shard_size: 50,
     use_resource_processor: true,
 
-    aaptflags: ["--extra-packages org.evolution.settings"],
+    aaptflags: ["--extra-packages org.synkaeon.settings"],
 
     resource_dirs: [
         "res",
         "res-export", // for external usage
         "res-product",
-        "Evolver/res",
+        "AeonLab/res",
     ],
 
-    asset_dirs: ["Evolver/assets"],
+    asset_dirs: ["AeonLab/assets"],
 
     optional_uses_libs: ["com.android.extensions.appfunctions"],
     static_libs: [

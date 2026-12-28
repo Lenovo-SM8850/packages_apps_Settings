@@ -35,13 +35,13 @@
         android:key="gesture_tap_category"
         android:title="@string/ambient_display_tap_screen_summary" />
 
-    <org.evolution.settings.preferences.SecureSettingSwitchPreference
+    <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
         android:key="doze_tap_gesture_ambient"
         android:title="@string/doze_gesture_ambient_title"
         android:summary="@string/doze_gesture_ambient_summary"
         android:defaultValue="true" />
 
-    <org.evolution.settings.preferences.SecureSettingSwitchPreference
+    <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
         android:key="doze_tap_gesture_vibrate"
         android:title="@string/doze_gesture_vibrate_title"
         android:summary="@string/doze_gesture_vibrate_summary"

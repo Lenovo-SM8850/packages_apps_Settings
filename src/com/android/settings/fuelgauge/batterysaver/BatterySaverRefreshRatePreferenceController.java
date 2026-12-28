@@ -27,7 +27,7 @@ import android.provider.Settings;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SwitchPreferenceCompat;
 
-import com.android.internal.util.evolution.DisplayRefreshRateHelper;
+import com.android.internal.util.synkaeon.DisplayRefreshRateHelper;
 
 import com.android.settings.R;
 import com.android.settings.core.TogglePreferenceController;

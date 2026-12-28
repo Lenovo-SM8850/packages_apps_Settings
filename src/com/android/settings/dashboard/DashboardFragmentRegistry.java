@@ -62,7 +62,7 @@ import com.android.settings.system.SystemDashboardFragment;
 import com.android.settings.utils.DesktopSettingsUtils;
 import com.android.settingslib.drawer.CategoryKey;
 
-import org.evolution.settings.EvolutionSettings;
+import org.synkaeon.settings.SynkaeonSettings;
 
 import java.util.Map;
 
@@ -87,8 +87,8 @@ public class DashboardFragmentRegistry {
         PARENT_TO_CATEGORY_KEY_MAP = new ArrayMap<>();
         PARENT_TO_CATEGORY_KEY_MAP.put(TopLevelSettings.class.getName(),
                 CategoryKey.CATEGORY_HOMEPAGE);
-        PARENT_TO_CATEGORY_KEY_MAP.put(EvolutionSettings.class.getName(),
-                CategoryKey.CATEGORY_EVOLVER);
+        PARENT_TO_CATEGORY_KEY_MAP.put(SynkaeonSettings.class.getName(),
+                CategoryKey.CATEGORY_AEONLAB);
         PARENT_TO_CATEGORY_KEY_MAP.put(NetworkDashboardFragment.class.getName(),
                 CategoryKey.CATEGORY_NETWORK);
         PARENT_TO_CATEGORY_KEY_MAP.put(MobileNetworkSettings.class.getName(),

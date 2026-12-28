@@ -17,7 +17,6 @@
 package com.android.settings.deviceinfo.firmwareversion;
 
 import android.content.Context;
-import android.content.Intent;
 import android.os.Build;
 import android.os.SystemClock;
 import android.os.SystemProperties;
@@ -43,10 +42,6 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
     private static final int ACTIVITY_TRIGGER_COUNT = 3;
 
     private static final String KEY_LINEAGE_VERSION_PROP = "ro.modversion";
-
-    private static final String PLATLOGO_PACKAGE_NAME = "org.evolution.easteregg";
-    private static final String PLATLOGO_ACTIVITY_CLASS =
-            PLATLOGO_PACKAGE_NAME + ".EasterEgg";
 
     private final UserManager mUserManager;
     private final long[] mHits = new long[ACTIVITY_TRIGGER_COUNT];
@@ -99,14 +94,6 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
                 }
                 Log.d(TAG, "Sorry, no fun for you!");
                 return true;
-            }
-
-            final Intent intent = new Intent(Intent.ACTION_MAIN)
-                     .setClassName(PLATLOGO_PACKAGE_NAME, PLATLOGO_ACTIVITY_CLASS);
-            try {
-                mContext.startActivity(intent);
-            } catch (Exception e) {
-                Log.e(TAG, "Unable to start activity " + intent.toString());
             }
         }
         return true;
