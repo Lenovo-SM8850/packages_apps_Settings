@@ -72,7 +72,6 @@
     <string name="radio_info_title">Info radio</string>
     <!-- USB configuration -->
     <string name="usb_default_config_title">Konfigurasi USB</string>
-    <string name="usb_default_config_summary">Pilih perilaku bawaan saat terhubung ke perangkat melalui USB</string>
     <!-- App details: open play store link if app is user installed -->
     <string name="app_play_store">Google Play</string>
     <!-- Menu option for not validating the EAP server -->
@@ -155,8 +154,6 @@
     <string name="always_on_display_schedule_mixed_sunset">Menyala dari matahari terbenam sampai waktu tertentu</string>
     <string name="always_on_display_schedule_mixed_sunrise">Menyala dari waktu tertentu sampai matahari terbit</string>
     <!-- Fingerprint lockout -->
-    <string name="fingerprint_lockout_title">Nonaktifkan penguncian sidik jari</string>
-    <string name="fingerprint_lockout_summary">Menonaktifkan batas waktu 30 detik serta penguncian permanen setelah beberapa kali upaya membuka kunci sidik jari yang gagal</string>
     <!-- Long press navbar to search -->
     <string name="navbar_long_press_gesture_title">Tekan lama untuk cari</string>
     <string name="navbar_long_press_gesture_summary">Tahan tombol Beranda atau pegangan navigasi untuk mencari berdasarkan tampilan layar</string>

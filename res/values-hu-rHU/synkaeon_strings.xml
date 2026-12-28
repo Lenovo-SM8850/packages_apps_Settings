@@ -72,7 +72,6 @@
     <string name="radio_info_title">Rádióinformációk</string>
     <!-- USB configuration -->
     <string name="usb_default_config_title">USB-konfiguráció</string>
-    <string name="usb_default_config_summary">Alapértelmezett mód beállítása USB-re való csatlakozáskor</string>
     <!-- App details: open play store link if app is user installed -->
     <string name="app_play_store">Google Play Áruház</string>
     <!-- Menu option for not validating the EAP server -->
@@ -156,8 +155,6 @@
     <string name="always_on_display_schedule_mixed_sunset">Napnyugtától egy bizonyos ideig bekapcsol</string>
     <string name="always_on_display_schedule_mixed_sunrise">Egy adott időponttól Napkeltéig kapcsol be</string>
     <!-- Fingerprint lockout -->
-    <string name="fingerprint_lockout_title">Az ujjlenyomat-zárolás letiltása</string>
-    <string name="fingerprint_lockout_summary">Deaktiválja a 30 másodperces időtúllépést, valamint a többszöri sikertelen ujjlenyomat-feloldási kísérlet utáni állandó zárolást</string>
     <!-- Long press navbar to search -->
     <string name="navbar_long_press_gesture_title">Keresés nyomvatartással</string>
     <string name="navbar_long_press_gesture_summary">Érintse meg és tartsa lenyomva a Kezdőlap gombját vagy a navigációs gombot, ha a képernyőn megjelenő tartalom alapján szeretne keresni</string>

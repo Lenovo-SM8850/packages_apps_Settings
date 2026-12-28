@@ -21,7 +21,6 @@
     <string name="hardware_sku">Hardware SKU</string>
     <!-- USB configuration -->
     <string name="usb_default_config_title">Configuração USB</string>
-    <string name="usb_default_config_summary">Escolha o comportamento padrão quando conectado a um dispositivo via USB</string>
     <!-- Deep Sleep percentage in device info -->
     <string name="status_sleep_time">Suspensão profunda</string>
     <!-- Face enroll finish text -->
@@ -184,8 +183,6 @@
     <string name="game_space_title">Espaço de jogo</string>
     <string name="game_space_summary">Melhore sua experiência de jogo</string>
     <!-- Fingerprint lockout -->
-    <string name="fingerprint_lockout_title">Desativar bloqueio de impressão digital</string>
-    <string name="fingerprint_lockout_summary">Desativa o tempo limite de 30 segundos, bem como o bloqueio permanente após várias tentativas malsucedidas de desbloqueio de impressão digital</string>
     <!-- Multi Audio Focus -->
     <string name="multi_audio_focus_title">Foco multiáudio</string>
     <string name="multi_audio_focus_summary">Permitir que vários aplicativos reproduzam áudio simultaneamente</string>

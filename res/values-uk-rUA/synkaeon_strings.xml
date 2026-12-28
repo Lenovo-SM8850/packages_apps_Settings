@@ -21,7 +21,6 @@
     <string name="hardware_sku">Апаратний SKU</string>
     <!-- USB configuration -->
     <string name="usb_default_config_title">Конфігурація USB</string>
-    <string name="usb_default_config_summary">Вибрати поведінку за замовчуванням під час підключення пристрою через USB</string>
     <!-- Deep Sleep percentage in device info -->
     <string name="status_sleep_time">Глибокий сон</string>
     <!-- Face enroll finish text -->
@@ -186,8 +185,6 @@
     <string name="game_space_title">Ігровий простір</string>
     <string name="game_space_summary">Покращіть свій ігровий досвід</string>
     <!-- Fingerprint lockout -->
-    <string name="fingerprint_lockout_title">Вимкнути блокування відбитком пальця</string>
-    <string name="fingerprint_lockout_summary">Деактивує 30 секунд і постійне блокування після декількох невдалих спроб розблокування відбитком пальця</string>
     <!-- Multi Audio Focus -->
     <string name="multi_audio_focus_title">Мультиаудіофокус</string>
     <string name="multi_audio_focus_summary">Дозволити кільком додаткам відтворювати аудіо одночасно</string>

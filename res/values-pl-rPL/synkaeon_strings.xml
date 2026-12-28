@@ -21,7 +21,6 @@
     <string name="hardware_sku">Identyfikator SKU sprzętu</string>
     <!-- USB configuration -->
     <string name="usb_default_config_title">Konfiguracja USB</string>
-    <string name="usb_default_config_summary">Wybierz domyślne zachowanie telefonu po połączeniu przez USB</string>
     <!-- Deep Sleep percentage in device info -->
     <string name="status_sleep_time">Głębokie uśpienie</string>
     <!-- Face enroll finish text -->
@@ -186,8 +185,6 @@
     <string name="game_space_title">Przestrzeń gier</string>
     <string name="game_space_summary">Zwiększ swoje wrażenia z gry</string>
     <!-- Fingerprint lockout -->
-    <string name="fingerprint_lockout_title">Wyłącz blokadę odciskiem palca</string>
-    <string name="fingerprint_lockout_summary">Dezaktywuj 30-sekundowy limit czasu oraz trwałą blokadę po wielu nieudanych próbach odblokowania odciskiem palca.</string>
     <!-- Multi Audio Focus -->
     <string name="multi_audio_focus_title">Skoncentrowanie wielu dźwięków</string>
     <string name="multi_audio_focus_summary">Zezwalaj wielu aplikacjom na jednoczesne odtwarzanie dźwięku</string>

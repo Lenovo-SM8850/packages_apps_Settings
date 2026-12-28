@@ -31,7 +31,6 @@
 
     <!-- USB configuration -->
     <string name="usb_default_config_title">USB configuration</string>
-    <string name="usb_default_config_summary">Choose the default behavior when connected to a device via USB</string>
 
     <!-- Deep Sleep percentage in device info -->
     <string name="status_sleep_time">Deep sleep</string>
@@ -273,8 +272,6 @@
     <string name="game_space_summary">Manage games and the in-game dashboard</string>
 
     <!-- Fingerprint lockout -->
-    <string name="fingerprint_lockout_title">Disable fingerprint lockout</string>
-    <string name="fingerprint_lockout_summary">Deactivates 30 second timeout as well as permanent lockout after multiple failed fingerprint unlock attempts</string>
 
     <!-- Multi Audio Focus -->
     <string name="multi_audio_focus_title">Multi audio focus</string>

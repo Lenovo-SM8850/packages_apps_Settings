@@ -108,7 +108,6 @@
     <string name="radio_info_title">Infos radio</string>
     <!-- USB configuration -->
     <string name="usb_default_config_title">Configuration USB</string>
-    <string name="usb_default_config_summary">Choisissez le comportement par défaut lorsque vous êtes connecté à un appareil via USB</string>
     <!-- App details: open play store link if app is user installed -->
     <string name="app_play_store">Google Play</string>
     <!-- Menu option for not validating the EAP server -->
@@ -278,6 +277,4 @@ Les notifications flottantes seront automatiquement désactivées.</string>
     <string name="idle_manager_title">Gestionnaire d\'inactivité</string>
     <string name="idle_manager_summary">Arrêter tous les processus non essentiels en arrière-plan lorsque l\'appareil est inactif</string>
     <!-- fingerprint lockout -->
-    <string name="fingerprint_lockout_title">Désactiver le verrouillage par empreinte digitale</string>
-    <string name="fingerprint_lockout_summary">Désactive le délai d\'attente de 30 secondes ainsi que le verrouillage permanent après plusieurs tentatives de déverrouillage par empreinte échouées</string>
 </resources>

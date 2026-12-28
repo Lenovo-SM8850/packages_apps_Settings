@@ -72,7 +72,6 @@
     <string name="radio_info_title">زانیاری ڕادیۆ</string>
     <!-- USB configuration -->
     <string name="usb_default_config_title">ڕێکخستنی USB</string>
-    <string name="usb_default_config_summary">دیاریکردنی جۆری کارکردنی USB کاتێک دەبەسترێت بە کۆمپیوتەرەوە</string>
     <!-- App details: open play store link if app is user installed -->
     <string name="app_play_store">گۆگڵ پلەی (Google Play)</string>
     <!-- Menu option for not validating the EAP server -->
@@ -156,8 +155,6 @@
     <string name="always_on_display_schedule_mixed_sunset">هەڵکردن لە ئاوابوونی خۆرەوە تا کاتێکی دیاریکراو</string>
     <string name="always_on_display_schedule_mixed_sunrise">هەڵکردن لە کاتێکی دیاریکراوەوە تا هەڵاتنی خۆر</string>
     <!-- Fingerprint lockout -->
-    <string name="fingerprint_lockout_title">ناچالاککردنی قوفڵبوونی پەنجەمۆر</string>
-    <string name="fingerprint_lockout_summary">ناچالاککردنی وەستانی ٣٠ چرکەیی و قوفڵبوونی هەمیشەیی دوای چەندین هەوڵی سەرنەکەوتووی پەنجەمۆر</string>
     <!-- Long press navbar to search -->
     <string name="navbar_long_press_gesture_title">دەستداگرتنی درێژ بۆ گەڕان</string>
     <string name="navbar_long_press_gesture_summary">دەست دابگرە لەسەر دوگمەی سەرەکی یان هێڵی گەڕان بۆ گەڕان بەپێی ئەو ناوەرۆکەی لەسەر ڕوونماکەتە</string>

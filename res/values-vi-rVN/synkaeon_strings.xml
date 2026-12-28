@@ -65,7 +65,6 @@
     <string name="radio_info_title">Thông tin radio</string>
     <!-- USB configuration -->
     <string name="usb_default_config_title">Cấu hình cổng USB</string>
-    <string name="usb_default_config_summary">Chọn hành vi mặc định khi được kết nối với thiết bị qua cổng USB</string>
     <!-- App details: open play store link if app is user installed -->
     <string name="app_play_store">Google Play</string>
     <!-- Menu option for not validating the EAP server -->
@@ -177,8 +176,6 @@
     <string name="idle_manager_title">Quản lý chế độ chờ</string>
     <string name="idle_manager_summary">Dừng các tiến trình nền không cần thiết khi máy ở chế độ chờ</string>
     <!-- fingerprint lockout -->
-    <string name="fingerprint_lockout_title">Tắt khóa vân tay</string>
-    <string name="fingerprint_lockout_summary">Vô hiệu hóa thời gian chờ 30 giây và khóa vĩnh viễn sau nhiều lần thử vân tay thất bại</string>
     <!-- Long press navbar to search -->
     <string name="navbar_long_press_gesture_title">Nhấn giữ để tìm kiếm</string>
     <string name="navbar_long_press_gesture_summary">Nhấn giữ nút Home hoặc thanh điều hướng để tìm kiếm nội dung trên màn hình</string>
