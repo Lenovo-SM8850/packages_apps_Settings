@@ -6,7 +6,6 @@
 package com.android.settings.deviceinfo.firmwareversion
 
 import android.content.Context
-import android.os.Build
 import android.os.SystemProperties
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -45,8 +44,8 @@ import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.widget.LayoutPreference
 
 /**
- * The top of the Android version screen: Synkaeon logo, Android version and, on official builds, a
- * tag. [FirmwareVersionHeader] draws the color behind it.
+ * The top of the Android version screen: Synkaeon logo and, on official builds, a tag.
+ * [FirmwareVersionHeader] draws the color behind it.
  */
 class FirmwareVersionHeroPreference : PreferenceMetadata, PreferenceBinding {
 
@@ -90,33 +89,23 @@ private fun FirmwareVersionHero() {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Wordmark()
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = "Android " + Build.VERSION.RELEASE_OR_PREVIEW_DISPLAY,
-                style = MaterialTheme.typography.titleMedium,
-                color = onColor,
-            )
-            if (SystemProperties.get("ro.synkaeon.build.type").equals("Official", true)) {
-                Surface(shape = CircleShape, color = onColor, contentColor = color) {
-                    Row(
-                        modifier =
-                            Modifier.padding(start = 10.dp, end = 14.dp, top = 6.dp, bottom = 6.dp),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_firmware_version_official),
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                        )
-                        Text(
-                            text = stringResource(R.string.firmware_version_official),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
+        if (SystemProperties.get("ro.synkaeon.build.type").equals("Official", true)) {
+            Surface(shape = CircleShape, color = onColor, contentColor = color) {
+                Row(
+                    modifier =
+                        Modifier.padding(start = 10.dp, end = 14.dp, top = 6.dp, bottom = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_firmware_version_official),
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.firmware_version_official),
+                        style = MaterialTheme.typography.labelLarge,
+                    )
                 }
             }
         }
