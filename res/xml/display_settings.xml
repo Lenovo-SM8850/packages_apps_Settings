@@ -148,12 +148,6 @@
             settings:controller="com.android.settings.display.ScreenSaverPreferenceController"/>
 
         <Preference
-            android:key="blur_settings"
-            android:title="@string/window_blurs"
-            android:fragment="com.android.settings.display.BlurSettings"
-            settings:controller="com.android.settings.display.BlurSettingsPreferenceController" />
-
-        <Preference
             android:key="vehicle_motion_cues"
             android:title="@string/vehicle_motion_cues_title"
             android:summary="@string/vehicle_motion_cues_summary"
@@ -363,6 +357,13 @@
             android:fragment="com.android.settings.gestures.GestureSettings"
             settings:searchable="false"
             settings:controller="com.android.settings.gestures.GesturesSettingPreferenceController" />
+
+        <Preference
+            android:key="blur_settings"
+            android:title="@string/glass_blur_title"
+            android:fragment="org.synkaeon.settings.fragments.themes.GlassBlurSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.display.BlurSettingsPreferenceController" />
     </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

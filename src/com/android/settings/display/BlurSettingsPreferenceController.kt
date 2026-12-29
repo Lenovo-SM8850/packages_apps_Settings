@@ -16,10 +16,8 @@
 package com.android.settings.display
 
 import android.content.Context
-import android.provider.Settings
 import com.android.settings.core.BasePreferenceController
 import android.view.CrossWindowBlurListeners.CROSS_WINDOW_BLUR_SUPPORTED
-import kotlin.math.roundToInt
 
 class BlurSettingsPreferenceController(
     context: Context
@@ -27,32 +25,5 @@ class BlurSettingsPreferenceController(
 
     override fun getAvailabilityStatus(): Int {
         return if (CROSS_WINDOW_BLUR_SUPPORTED) AVAILABLE else UNSUPPORTED_ON_DEVICE
-    }
-
-    override fun getSummary(): CharSequence {
-        val blursEnabled = Settings.Global.getInt(
-            mContext.contentResolver,
-            Settings.Global.DISABLE_WINDOW_BLURS,
-            0
-        ) == 0
-
-        if (blursEnabled) {
-            val radiusPct = Settings.Secure.getFloat(
-                mContext.contentResolver,
-                KEY_SYSTEM_BLUR_RADIUS_PCT,
-                MAX_BLUR_RADIUS_PCT
-            )
-            val percent = radiusPct.takeIf { it.isFinite() }
-                ?.coerceIn(MIN_BLUR_RADIUS_PCT, MAX_BLUR_RADIUS_PCT)
-                ?: MAX_BLUR_RADIUS_PCT
-            return "On (${percent.roundToInt()}%)"
-        }
-        return "Off"
-    }
-
-    companion object {
-        private const val KEY_SYSTEM_BLUR_RADIUS_PCT = "system_blur_radius_pct"
-        private const val MIN_BLUR_RADIUS_PCT = 0f
-        private const val MAX_BLUR_RADIUS_PCT = 100f
     }
 }
