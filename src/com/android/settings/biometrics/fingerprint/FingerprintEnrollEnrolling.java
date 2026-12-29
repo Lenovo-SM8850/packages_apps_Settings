@@ -49,18 +49,14 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.OrientationEventListener;
 import android.view.Surface;
 import android.view.View;
-import android.view.ViewGroup.LayoutParams;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
 import android.view.animation.AnimationUtils;
 import android.view.animation.Interpolator;
-import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
@@ -203,6 +199,7 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
     private boolean mHaveShownSfpsRightEdgeLottie;
     private boolean mShouldShowLottie;
     private boolean mOverlayShown;
+    private boolean mUseSideSkipButton;
 
     private Animator mHelpAnimation;
 
@@ -305,7 +302,7 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
         // density. Otherwise, the lottie will overlap with the settings header text.
         boolean isLandscape = BiometricUtils.isReverseLandscape(getApplicationContext())
                 || BiometricUtils.isLandscape(getApplicationContext());
-        final boolean startAlign = mCanAssumeUdfps
+        mUseSideSkipButton = mCanAssumeUdfps
                 && BiometricUtils.isUdfpsLocationLow(this, props.get(0))
                 && !isLandscape;
 
@@ -316,39 +313,27 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
         mProgressBar = findViewById(R.id.fingerprint_progress_bar);
         mVibrator = getSystemService(Vibrator.class);
 
-        mFooterBarMixin = getLayout().getMixin(FooterBarMixin.class);
-        mFooterBarMixin.setSecondaryButton(
-                new FooterButton.Builder(this)
-                        .setText(R.string.security_settings_fingerprint_enroll_enrolling_skip)
-                        .setListener(this::onSkipButtonClick)
-                        .setButtonType(FooterButton.ButtonType.SKIP)
-                        .setTheme(com.google.android.setupdesign.R.style.SudGlifButton_Secondary)
-                        .build()
-        );
-
-        if (mCanAssumeUdfps) {
-            final LinearLayout buttonContainer = mFooterBarMixin.getButtonContainer();
-            if (buttonContainer != null) {
-                buttonContainer.post(() -> {
-                    if (startAlign) {
-                        // Keep the button clear of low-positioned sensors.
-                        buttonContainer.setBackgroundColor(Color.TRANSPARENT);
-                        buttonContainer.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-                        final Button secondaryButtonView =
-                                mFooterBarMixin.getSecondaryButtonView();
-                        if (secondaryButtonView != null) {
-                            final LayoutParams lp = secondaryButtonView.getLayoutParams();
-                            lp.width = LayoutParams.WRAP_CONTENT;
-                            secondaryButtonView.setLayoutParams(lp);
-                            secondaryButtonView.setMinHeight(0);
-                        }
-                    }
-                });
-            }
-            // Keep the footer bar transparent so it doesn't overlap the UDFPS sensor.
+        if (mUseSideSkipButton) {
+            // There is no footer bar then. It would cover the sensor and cut off the icon on it.
             mShouldSetFooterBarBackground = false;
-            ((UdfpsEnrollEnrollingView) getLayout()).setSecondaryButtonBackground(
-                    Color.TRANSPARENT);
+            ((UdfpsEnrollEnrollingView) getLayout()).showSideSkipButton(this::onSkipButtonClick);
+        } else {
+            mFooterBarMixin = getLayout().getMixin(FooterBarMixin.class);
+            mFooterBarMixin.setSecondaryButton(
+                    new FooterButton.Builder(this)
+                            .setText(R.string.security_settings_fingerprint_enroll_enrolling_skip)
+                            .setListener(this::onSkipButtonClick)
+                            .setButtonType(FooterButton.ButtonType.SKIP)
+                            .setTheme(com.google.android.setupdesign.R.style
+                                    .SudGlifButton_Secondary)
+                            .build()
+            );
+            if (mCanAssumeUdfps) {
+                // Keep the footer bar transparent so it doesn't overlap the UDFPS sensor.
+                mShouldSetFooterBarBackground = false;
+                ((UdfpsEnrollEnrollingView) getLayout()).setSecondaryButtonBackground(
+                        Color.TRANSPARENT);
+            }
         }
 
         final LayerDrawable fingerprintDrawable = mProgressBar != null
@@ -1333,7 +1318,9 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
         if (mCanAssumeUdfps) {
             final UdfpsEnrollEnrollingView layoutView = (UdfpsEnrollEnrollingView) getLayout();
             if (layoutView != null) {
-                layoutView.adjustUdfpsVieWithFooterBar();
+                if (!mUseSideSkipButton) {
+                    layoutView.adjustUdfpsVieWithFooterBar();
+                }
                 layoutView.onUdfpsSensorRectUpdated();
             }
         }

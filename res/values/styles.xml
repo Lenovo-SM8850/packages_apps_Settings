@@ -529,6 +529,15 @@
         <item name="android:layout_gravity">start|top</item>
     </style>
 
+    <style name="FingerprintEnrollSideSkipText" parent="@style/TextAppearance.SudGlifBody">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
     <style name="Theme.LockPassword" parent="@style/Theme.Material3.DynamicColors.DayNight">
         <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
     </style>

@@ -86,4 +86,17 @@
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <TextView
+        android:id="@+id/side_skip_button"
+        style="@style/FingerprintEnrollSideSkipText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:text="@string/security_settings_fingerprint_enroll_enrolling_skip"
+        android:visibility="gone" />
+
 </com.android.settings.biometrics.fingerprint.UdfpsEnrollEnrollingView>

@@ -81,6 +81,7 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
 
     private UdfpsEnrollView mUdfpsEnrollView;
     private View mHeaderView;
+    private TextView mSideSkipTextView;
     private AccessibilityManager mAccessibilityManager;
 
     private ObjectAnimator mHeaderScrollAnimator;
@@ -105,6 +106,7 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
         super.onFinishInflate();
         mHeaderView = findViewById(com.google.android.setupdesign.R.id.sud_landscape_header_area);
         mUdfpsEnrollView = findViewById(R.id.udfps_animation_view);
+        mSideSkipTextView = findViewById(R.id.side_skip_button);
     }
 
     @Override
@@ -294,6 +296,14 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
     public int getFooterBarMoreToScrollBackgroundColor() {
         return mIsUdfpsLocationLow && !mIsLandscape
                 ? Color.TRANSPARENT : super.getFooterBarMoreToScrollBackgroundColor();
+    }
+
+    void showSideSkipButton(@NonNull View.OnClickListener onClickListener) {
+        mSideSkipTextView.setTextColor(mContext.getColor(
+                com.android.internal.R.color.materialColorOnSurface));
+        mSideSkipTextView.setOnClickListener(onClickListener);
+        mSideSkipTextView.setVisibility(VISIBLE);
+        mSideSkipTextView.bringToFront();
     }
 
     void setSecondaryButtonBackground(@ColorInt int color) {
