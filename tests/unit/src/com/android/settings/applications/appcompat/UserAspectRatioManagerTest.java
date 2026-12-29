@@ -57,6 +57,8 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.os.RemoteException;
 import android.provider.DeviceConfig;
+import android.view.Display;
+import android.view.IWindowManager;
 
 import androidx.annotation.NonNull;
 import androidx.test.core.app.ApplicationProvider;
@@ -173,20 +175,37 @@ public class UserAspectRatioManagerTest {
     }
 
     @Test
-    public void testIsFeatureEnabled() {
-        assertTrue(UserAspectRatioManager.isFeatureEnabled(mContext));
+    public void testIsFeatureSupported() {
+        assertTrue(UserAspectRatioManager.isFeatureSupported(mContext));
     }
 
     @Test
-    public void testIsFeatureEnabled_disabledBuildTimeFlag_returnFalse() {
+    public void testIsFeatureSupported_disabledBuildTimeFlag_returnFalse() {
         setAspectRatioSettingsBuildTimeFlagEnabled(false);
-        assertFalse(UserAspectRatioManager.isFeatureEnabled(mContext));
+        assertFalse(UserAspectRatioManager.isFeatureSupported(mContext));
     }
 
     @Test
-    public void testIsFeatureEnabled_disabledRuntimeFlag_returnFalse() {
+    public void testIsFeatureSupported_disabledRuntimeFlag_returnFalse() {
         setAspectRatioSettingsDeviceConfigEnabled("false" /* enabled */, false /* makeDefault */);
-        assertFalse(UserAspectRatioManager.isFeatureEnabled(mContext));
+        assertFalse(UserAspectRatioManager.isFeatureSupported(mContext));
+    }
+
+    @Test
+    public void testIsAppliedByWindowManager_711dp_returnTrue() throws RemoteException {
+        // Large screens ignore orientation requests.
+        final IWindowManager windowManager = mock(IWindowManager.class);
+        when(windowManager.getIgnoreOrientationRequest(Display.DEFAULT_DISPLAY)).thenReturn(true);
+
+        assertTrue(UserAspectRatioManager.isAppliedByWindowManager(windowManager));
+    }
+
+    @Test
+    public void testIsAppliedByWindowManager_360dp_returnFalse() throws RemoteException {
+        final IWindowManager windowManager = mock(IWindowManager.class);
+        when(windowManager.getIgnoreOrientationRequest(Display.DEFAULT_DISPLAY)).thenReturn(false);
+
+        assertFalse(UserAspectRatioManager.isAppliedByWindowManager(windowManager));
     }
 
     @Test

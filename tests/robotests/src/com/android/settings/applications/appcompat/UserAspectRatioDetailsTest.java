@@ -33,8 +33,10 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -96,6 +98,8 @@ public class UserAspectRatioDetailsTest {
         mFragment = spy(new UserAspectRatioDetails());
         when(mFragment.getContext()).thenReturn(mContext);
         when(mFragment.getAspectRatioManager()).thenReturn(mUserAspectRatioManager);
+        doReturn(true).when(mFragment).isFeatureEnabled();
+        doNothing().when(mFragment).finish();
         when(mFragment.getActivity()).thenReturn(mSettingsActivity);
         when(mSettingsActivity.getApplication()).thenReturn((Application) mContext);
         when(mSettingsActivity.getInitialCallingPackage()).thenReturn("test.package");
@@ -108,6 +112,32 @@ public class UserAspectRatioDetailsTest {
         mRadioButtonPref = new RadioWithImagePreference(mContext);
         final FakeFeatureFactory featureFactory = FakeFeatureFactory.setupForTest();
         mMetricsFeatureProvider = featureFactory.metricsFeatureProvider;
+    }
+
+    @Test
+    public void onCreate_featureDisabled_finishes() {
+        doReturn(false).when(mFragment).isFeatureEnabled();
+
+        createFragment();
+
+        verify(mFragment).finish();
+    }
+
+    @Test
+    public void onCreate_featureEnabled_staysOpen() {
+        createFragment();
+
+        verify(mFragment, never()).finish();
+    }
+
+    private void createFragment() {
+        final Bundle args = new Bundle();
+        Intent intent = new Intent();
+        intent.putExtra(Intent.EXTRA_USER_HANDLE, new UserHandle(0));
+        args.putParcelable("intent", intent);
+        args.putString(ARG_PACKAGE_NAME, "test.package");
+        mFragment.setArguments(args);
+        mFragment.onCreate(Bundle.EMPTY);
     }
 
     @Test

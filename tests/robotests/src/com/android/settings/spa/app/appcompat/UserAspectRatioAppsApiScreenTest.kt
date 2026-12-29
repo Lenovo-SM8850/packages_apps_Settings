@@ -22,6 +22,7 @@ import android.platform.test.annotations.EnableFlags
 import android.platform.test.flag.junit.SetFlagsRule
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.android.settings.applications.appcompat.UserAspectRatioAppsPreferenceControllerTest.ShadowUserAspectRatioManager
 import com.android.settings.flags.Flags
 import com.android.settings.testutils2.ApiTester
 import com.android.settings.testutils2.FailedPreconditionException
@@ -35,8 +36,10 @@ import org.mockito.Mockito.`when` as whenever
 import org.mockito.Spy
 import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoRule
+import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
+@Config(shadows = [ShadowUserAspectRatioManager::class])
 class UserAspectRatioAppsApiScreenTest {
     @JvmField @Rule val mockitoRule: MockitoRule = MockitoJUnit.rule()
     @get:Rule val setFlagsRule = SetFlagsRule()

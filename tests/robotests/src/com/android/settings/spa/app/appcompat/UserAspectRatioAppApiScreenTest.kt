@@ -29,6 +29,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.android.settings.R
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment.ARG_PACKAGE_NAME
+import com.android.settings.applications.appcompat.UserAspectRatioAppsPreferenceControllerTest.ShadowUserAspectRatioManager
 import com.android.settings.flags.Flags
 import com.android.settings.testutils2.ApiTester
 import com.android.settings.testutils2.FailedPreconditionException
@@ -49,6 +50,7 @@ import org.mockito.Mockito.`when` as whenever
 import org.mockito.Spy
 import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoRule
+import org.robolectric.annotation.Config
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.doThrow
 import org.mockito.kotlin.mock
@@ -56,6 +58,7 @@ import org.mockito.kotlin.stub
 import org.robolectric.shadows.ShadowSystemProperties
 
 @RunWith(AndroidJUnit4::class)
+@Config(shadows = [ShadowUserAspectRatioManager::class])
 class UserAspectRatioAppApiScreenTest {
 
     @JvmField @Rule val mockitoRule: MockitoRule = MockitoJUnit.rule()

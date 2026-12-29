@@ -61,7 +61,7 @@ public class SettingsBackupHelper extends BackupAgentHelper {
         }
 
 
-        if (UserAspectRatioManager.isFeatureEnabled(getApplicationContext())) {
+        if (UserAspectRatioManager.isFeatureSupported(getApplicationContext())) {
             // Since the aconfig flag below is read-only, this class would not compile, and tests
             // would fail to find the class, even if they are testing only code beyond the
             // flag-guarded code.

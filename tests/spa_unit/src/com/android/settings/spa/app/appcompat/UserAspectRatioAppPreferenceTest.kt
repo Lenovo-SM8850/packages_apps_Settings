@@ -39,6 +39,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.settings.R
 import com.android.settings.applications.appcompat.UserAspectRatioDetails
+import com.android.settings.applications.appcompat.UserAspectRatioManager
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settings.testutils.TestDeviceConfig
@@ -90,8 +91,11 @@ class UserAspectRatioAppPreferenceTest {
             .initMocks(this)
             .mockStatic(UserAspectRatioDetails::class.java)
             .mockStatic(AppInfoDashboardFragment::class.java)
+            .spyStatic(UserAspectRatioManager::class.java)
             .strictness(Strictness.LENIENT)
             .startMocking()
+        ExtendedMockito.doReturn(true)
+            .`when` { UserAspectRatioManager.isAppliedByWindowManager() }
         whenever(context.resources).thenReturn(resources)
         whenever(context.packageManager).thenReturn(packageManager)
         whenever(context.getSystemService(Context.LAUNCHER_APPS_SERVICE)).thenReturn(launcherApps)

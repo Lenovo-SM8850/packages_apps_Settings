@@ -98,6 +98,10 @@ public class UserAspectRatioDetails extends AppInfoBase implements
     @Override
     public void onCreate(@NonNull Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // The package: intent reaches this page without the checks of the entries that list it.
+        if (!isFeatureEnabled()) {
+            finish();
+        }
 
         mUserAspectRatioManager = new UserAspectRatioManager(getContext());
         mIsOverrideToFullscreenEnabled = getAspectRatioManager()
@@ -318,6 +322,11 @@ public class UserAspectRatioDetails extends AppInfoBase implements
             default:
                 return SettingsEnums.ACTION_UNKNOWN;
         }
+    }
+
+    @VisibleForTesting
+    boolean isFeatureEnabled() {
+        return UserAspectRatioManager.isFeatureEnabled(getContext());
     }
 
     @VisibleForTesting

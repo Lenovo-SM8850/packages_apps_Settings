@@ -48,6 +48,9 @@ import android.provider.DeviceConfig;
 import android.util.ArrayMap;
 import android.util.Log;
 import android.util.SparseIntArray;
+import android.view.Display;
+import android.view.IWindowManager;
+import android.view.WindowManagerGlobal;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -107,13 +110,36 @@ public class UserAspectRatioManager {
         this(context, pm, ActivityTaskManager.getInstance(), backupManager);
     }
     /**
-     * Whether user aspect ratio settings is enabled for device.
+     * Whether user aspect ratio settings are offered: the device has the feature and a choice
+     * would be applied on the current screen.
      */
     public static boolean isFeatureEnabled(Context context) {
+        return isFeatureSupported(context) && isAppliedByWindowManager();
+    }
+
+    /**
+     * Whether the device has the user aspect ratio feature, whatever the current screen size.
+     */
+    public static boolean isFeatureSupported(Context context) {
         final boolean isBuildTimeFlagEnabled = context.getResources().getBoolean(
                 com.android.internal.R.bool.config_appCompatUserAppAspectRatioSettingsIsEnabled);
         return getValueFromDeviceConfig(KEY_ENABLE_USER_ASPECT_RATIO_SETTINGS,
                 DEFAULT_VALUE_ENABLE_USER_ASPECT_RATIO_SETTINGS) && isBuildTimeFlagEnabled;
+    }
+
+    /** The window manager applies a user choice only where it ignores orientation requests. */
+    @VisibleForTesting
+    public static boolean isAppliedByWindowManager() {
+        return isAppliedByWindowManager(WindowManagerGlobal.getWindowManagerService());
+    }
+
+    @VisibleForTesting
+    static boolean isAppliedByWindowManager(@NonNull IWindowManager windowManager) {
+        try {
+            return windowManager.getIgnoreOrientationRequest(Display.DEFAULT_DISPLAY);
+        } catch (RemoteException e) {
+            throw e.rethrowFromSystemServer();
+        }
     }
 
     /**
