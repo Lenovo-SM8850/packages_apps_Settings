@@ -25,6 +25,7 @@ import com.android.settings.Settings.FirmwareVersionActivity
 import com.android.settings.contract.TAG_DEVICE_STATE_SCREEN
 import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.utils.makeLaunchIntent
+import com.android.settingslib.metadata.PreferenceCategory
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.PreferenceSummaryProvider
 import com.android.settingslib.metadata.ProvidePreferenceScreen
@@ -70,20 +71,31 @@ open class FirmwareVersionScreen : PreferenceScreenMixin, PreferenceSummaryProvi
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {
-            +SynkaeonLogoPreference()
-            +AboutDeviceNamePreference()
-            +FirmwareVersionDetailPreference()
-            +LineageVersionDetailPreference()
-            +SecurityPatchLevelPreference()
-            +LineageVendorSecurityPatchLevelPreference()
-            +MainlineModuleVersionPreference()
-            +BasebandVersionPreference()
-            +KernelVersionPreference()
-            +LineageBuildDatePreference()
-            +SimpleBuildNumberPreference()
+            +FirmwareVersionHeroPreference()
+            +BuildMaintainerPreference()
+            +FirmwareVersionGroup("firmware_version_system") +=
+                {
+                    +AboutDeviceNamePreference()
+                    +FirmwareVersionDetailPreference()
+                    +LineageVersionDetailPreference()
+                }
+            +FirmwareVersionGroup("firmware_version_build") +=
+                {
+                    +SecurityPatchLevelPreference()
+                    +LineageVendorSecurityPatchLevelPreference()
+                    +MainlineModuleVersionPreference()
+                    +KernelVersionPreference()
+                    +BasebandVersionPreference()
+                    +LineageBuildDatePreference()
+                    +SimpleBuildNumberPreference()
+                }
         }
 
     companion object {
         const val KEY = "firmware_version"
     }
 }
+
+/** Rows that belong together. The group has no title. */
+private class FirmwareVersionGroup(key: String) :
+    PreferenceCategory(key, R.string.firmware_version_group_purpose, 0)

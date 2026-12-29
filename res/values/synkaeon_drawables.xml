@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Picture of the maintainer on the Android version screen. To set it, add a square image as
+         res/drawable-nodpi/build_maintainer_image.png (or .jpg, .webp) to the overlay of the device.
+         Without it the screen uses the GitHub profile in build_maintainer_url. -->
+    <drawable name="build_maintainer_image">@android:color/transparent</drawable>
+
+    <item name="firmware_version_hero" type="id" />
+    <item name="build_maintainer" type="id" />
+</resources>

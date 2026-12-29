@@ -213,6 +213,8 @@
     <string name="kernel_version_purpose" translatable="false">The kernel version of the device</string>
     <string name="module_version_purpose" translatable="false">The date of the last system update</string>
     <string name="synkaeon_logo_purpose" translatable="false">Synkaeon logo banner</string>
+    <string name="build_maintainer_purpose" translatable="false">Maintainer of the build, with a link to their page</string>
+    <string name="firmware_version_group_purpose" translatable="false">Group of version details</string>
     <string name="os_build_number_purpose" translatable="false">The device build number</string>
     <string name="os_firmware_version_purpose" translatable="false">The Android version name or number</string>
     <string name="security_key_purpose" translatable="false">The date of the last Android security update</string>

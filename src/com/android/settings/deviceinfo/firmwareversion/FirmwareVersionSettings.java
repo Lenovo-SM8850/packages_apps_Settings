@@ -18,6 +18,8 @@ package com.android.settings.deviceinfo.firmwareversion;
 
 import android.app.settings.SettingsEnums;
 import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -38,6 +40,12 @@ public class FirmwareVersionSettings extends DashboardFragment {
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.firmware_version;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        FirmwareVersionHeader.install(requireActivity(), getListView());
     }
 
     @Override

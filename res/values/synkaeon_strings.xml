@@ -12,6 +12,10 @@
     <string name="build_maintainer">Build maintainer</string>
     <string name="build_maintainer_summary" translatable="false">Unknown</string>
     <string name="build_maintainer_donate_url" translatable="false"></string>
+    <!-- Link that a tap on the maintainer opens, on the Android version screen. Set both in the overlay of the device -->
+    <string name="build_maintainer_url" translatable="false"></string>
+    <string name="firmware_version_logo" translatable="false">Synkaeon</string>
+    <string name="firmware_version_official">Official</string>
     <string name="maintainer_link_github">GitHub profile</string>
     <string name="maintainer_link_donate">Donate</string>
     <string name="maintainer_support">Support</string>
