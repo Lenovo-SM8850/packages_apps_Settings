@@ -49,10 +49,18 @@ class LineageVersionDetailPreference :
     }
 
     override fun getSummary(context: Context): CharSequence =
-        SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown));
+        SystemProperties.get(LINEAGE_VERSION_PROPERTY)
+            .ifEmpty {
+                // v<version>-<date>
+                SystemProperties.get(DISPLAY_VERSION_PROPERTY)
+                    .removePrefix("v")
+                    .substringBeforeLast('-')
+            }
+            .ifEmpty { context.getString(R.string.unknown) }
 
     companion object {
         const val LINEAGE_VERSION_PROPERTY: String = "ro.modversion"
+        const val DISPLAY_VERSION_PROPERTY: String = "ro.synkaeon.display.version"
     }
 }
 // LINT.ThenChange(LineageVersionDetailPreferenceController.java)
