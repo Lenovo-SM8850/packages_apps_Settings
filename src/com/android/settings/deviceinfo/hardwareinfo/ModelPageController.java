@@ -128,7 +128,7 @@ public class ModelPageController extends BasePreferenceController {
     // Lineage wiki names variant files <codename>_variant1 .. <codename>_variantN.
     private static final int LINEAGE_MAX_VARIANTS = 8;
     private static final String SYNK_OTA_URL =
-            "https://raw.githubusercontent.com/Synkaeon/OTA/%s/builds/%s.json";
+            "https://raw.githubusercontent.com/Synkaeon/OTA/%s/devices/%s.json";
 
     // Branch lookup order for OTA JSON resolution. CNB (Android 17) is tried
     // first; bka (Android 16) is the legacy fallback for devices that don't
