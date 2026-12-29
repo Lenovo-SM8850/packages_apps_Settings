@@ -179,6 +179,9 @@ public class ImeiInfoPreferenceController extends BasePreferenceController {
      */
     private List<String> getImeiList() {
         List<String> imeiList = getImeiListBySlot();
+        if (mSlotSimStatus.size() == 0) {
+            return imeiList;
+        }
         String primaryImei = getPrimaryImei();
 
         if (!TextUtils.isEmpty(primaryImei)) {
