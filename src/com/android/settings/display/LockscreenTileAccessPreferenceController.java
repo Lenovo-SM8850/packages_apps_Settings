@@ -18,6 +18,7 @@ package com.android.settings.display;
 
 import static com.android.settingslib.flags.Flags.qsGlobalLock;
 
+import android.content.ContentResolver;
 import android.content.Context;
 import android.os.UserHandle;
 import android.provider.Settings;
@@ -30,14 +31,16 @@ import com.android.settings.core.TogglePreferenceController;
 import com.android.settings.overlay.FeatureFactory;
 
 /**
- * Preference for showing/hiding sensitive device controls content while the device is locked.
+ * Preference for requiring unlock before sensitive Quick Settings tiles work on the lock screen.
+ *
+ * <p>SystemUI reads two settings: QSTILE_REQUIRES_UNLOCKING from its own (system) user and
+ * QS_TILES_DISALLOW_LOCKED from the current user, each for tiles of its own. The switch is on
+ * only if both are, so that it never promises a lock that some tiles do not have.
  *
  * Note that ControlsTrivialPrivacyPreferenceController depends on the preferenceKey
  * of this controller.
  */
 public class LockscreenTileAccessPreferenceController extends TogglePreferenceController {
-
-    private static final String SETTING_KEY = Settings.Secure.QS_TILES_DISALLOW_LOCKED;
 
     public LockscreenTileAccessPreferenceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
@@ -45,20 +48,34 @@ public class LockscreenTileAccessPreferenceController extends TogglePreferenceCo
 
     @Override
     public boolean isChecked() {
-        return Settings.Secure.getInt(mContext.getContentResolver(), SETTING_KEY, 0) != 0;
+        final ContentResolver resolver = mContext.getContentResolver();
+        return Settings.Secure.getIntForUser(resolver, Settings.Secure.QSTILE_REQUIRES_UNLOCKING,
+                1, UserHandle.USER_SYSTEM) == 1
+                && (!qsGlobalLock() || Settings.Secure.getInt(resolver,
+                        Settings.Secure.QS_TILES_DISALLOW_LOCKED, 0) != 0);
     }
 
     @Override
     public boolean setChecked(boolean isChecked) {
-        return Settings.Secure.putInt(mContext.getContentResolver(), SETTING_KEY,
-                isChecked ? 1 : 0);
+        if (!isChecked && isLockedBySystemUser()) {
+            return false;
+        }
+        final ContentResolver resolver = mContext.getContentResolver();
+        final int value = isChecked ? 1 : 0;
+        boolean written = Settings.Secure.putInt(resolver,
+                Settings.Secure.QS_TILES_DISALLOW_LOCKED, value);
+        // The other lock belongs to the system user: nobody else may open it.
+        if (isChecked || mContext.getUserId() == UserHandle.USER_SYSTEM) {
+            written &= Settings.Secure.putIntForUser(resolver,
+                    Settings.Secure.QSTILE_REQUIRES_UNLOCKING, value, UserHandle.USER_SYSTEM);
+        }
+        return written;
     }
 
     @Override
     public int getAvailabilityStatus() {
         // hide if lockscreen isn't secure for this user
-        return !qsGlobalLock() ? UNSUPPORTED_ON_DEVICE :
-                isSecure() ? AVAILABLE : DISABLED_DEPENDENT_SETTING;
+        return isSecure() && !isLockedBySystemUser() ? AVAILABLE : DISABLED_DEPENDENT_SETTING;
     }
 
     @Override
@@ -71,6 +88,11 @@ public class LockscreenTileAccessPreferenceController extends TogglePreferenceCo
     @Override
     public int getSliceHighlightMenuRes() {
         return R.string.menu_key_display;
+    }
+
+    // Without the global lock only the system user's lock counts, which no other user may open.
+    private boolean isLockedBySystemUser() {
+        return !qsGlobalLock() && mContext.getUserId() != UserHandle.USER_SYSTEM && isChecked();
     }
 
     private boolean isSecure() {

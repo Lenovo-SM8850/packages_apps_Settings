@@ -57,6 +57,7 @@ public class LockscreenTileAccessPreferenceControllerTest {
     private LockPatternUtils mLockPatternUtils;
 
     private static final String SETTING_KEY = Settings.Secure.QS_TILES_DISALLOW_LOCKED;
+    private static final String TILE_KEY = Settings.Secure.QSTILE_REQUIRES_UNLOCKING;
     private Context mContext;
     private ContentResolver mContentResolver;
     private LockscreenTileAccessPreferenceController mController;
@@ -78,51 +79,99 @@ public class LockscreenTileAccessPreferenceControllerTest {
         mController = new LockscreenTileAccessPreferenceController(mContext, SETTING_KEY);
     }
 
-    @DisableFlags(Flags.FLAG_QS_GLOBAL_LOCK)
-    @Test
-    public void availability_whenFlagDisabled_unsupported() {
-        assertThat(mController.getAvailabilityStatus())
-                .isEqualTo(BasePreferenceController.UNSUPPORTED_ON_DEVICE);
+    private void putSettings(String tile, String global) {
+        Settings.Secure.putString(mContentResolver, TILE_KEY, tile);
+        Settings.Secure.putString(mContentResolver, SETTING_KEY, global);
+    }
+
+    private void assertSettings(int value) {
+        assertThat(Settings.Secure.getInt(mContentResolver, TILE_KEY, -1)).isEqualTo(value);
+        assertThat(Settings.Secure.getInt(mContentResolver, SETTING_KEY, -1)).isEqualTo(value);
     }
 
     @EnableFlags(Flags.FLAG_QS_GLOBAL_LOCK)
     @Test
-    public void isCheckedWhenSettingIsTrue() {
-        Settings.Secure.putInt(mContentResolver, SETTING_KEY, 1);
+    public void isChecked_whenBothUnset_isFalse() {
+        putSettings(null, null);
+
+        assertThat(mController.isChecked()).isFalse();
+    }
+
+    @Test
+    public void isChecked_whenBothOff_isFalse() {
+        putSettings("0", "0");
+
+        assertThat(mController.isChecked()).isFalse();
+    }
+
+    @EnableFlags(Flags.FLAG_QS_GLOBAL_LOCK)
+    @Test
+    public void isChecked_whenOnlyTileSettingOn_isFalse() {
+        putSettings("1", "0");
+
+        assertThat(mController.isChecked()).isFalse();
+    }
+
+    @DisableFlags(Flags.FLAG_QS_GLOBAL_LOCK)
+    @Test
+    public void isChecked_withoutGlobalLock_followsTileSetting() {
+        putSettings("1", "0");
+        assertThat(mController.isChecked()).isTrue();
+
+        putSettings("0", "1");
+        assertThat(mController.isChecked()).isFalse();
+    }
+
+    @Test
+    public void isChecked_whenOnlyGlobalLockOn_isFalse() {
+        putSettings("0", "1");
+
+        assertThat(mController.isChecked()).isFalse();
+    }
+
+    @Test
+    public void isChecked_whenBothOn_isTrue() {
+        putSettings("1", "1");
 
         assertThat(mController.isChecked()).isTrue();
     }
 
-    @EnableFlags(Flags.FLAG_QS_GLOBAL_LOCK)
     @Test
-    public void isCheckedWhenSettingIsFalse() {
-        Settings.Secure.putInt(mContentResolver, SETTING_KEY, 0);
+    public void setChecked_false_turnsBothOff() {
+        putSettings("1", "1");
 
-        assertThat(mController.isChecked()).isFalse();
-    }
-
-    @EnableFlags(Flags.FLAG_QS_GLOBAL_LOCK)
-    @Test
-    public void isCheckedWhenSettingIsNull() {
-        Settings.Secure.putString(mContentResolver, SETTING_KEY, null);
-
-        assertThat(mController.isChecked()).isFalse();
-    }
-
-    @EnableFlags(Flags.FLAG_QS_GLOBAL_LOCK)
-    @Test
-    public void checkedMeansSettingIsTrue() {
-        mController.setChecked(true);
-
-        assertThat(Settings.Secure.getInt(mContentResolver, SETTING_KEY, 0)).isNotEqualTo(0);
-    }
-
-    @EnableFlags(Flags.FLAG_QS_GLOBAL_LOCK)
-    @Test
-    public void uncheckedMeansSettingIsFalse() {
         mController.setChecked(false);
 
-        assertThat(Settings.Secure.getInt(mContentResolver, SETTING_KEY, 0)).isEqualTo(0);
+        assertSettings(0);
+        assertThat(mController.isChecked()).isFalse();
+    }
+
+    @Test
+    public void setChecked_false_bySecondaryUser_keepsLockOfSystemUser() {
+        putSettings("1", "1");
+        when(mContext.getUserId()).thenReturn(10);
+
+        mController.setChecked(false);
+
+        assertThat(Settings.Secure.getInt(mContentResolver, TILE_KEY, -1)).isEqualTo(1);
+        assertThat(Settings.Secure.getInt(mContentResolver, SETTING_KEY, -1)).isEqualTo(0);
+        assertThat(mController.isChecked()).isFalse();
+    }
+
+    @Test
+    public void setChecked_true_turnsBothOn() {
+        putSettings("0", "0");
+
+        mController.setChecked(true);
+
+        assertSettings(1);
+    }
+
+    @DisableFlags(Flags.FLAG_QS_GLOBAL_LOCK)
+    @Test
+    public void availability_whenGlobalLockFlagDisabled_isStillAvailable() {
+        assertThat(mController.getAvailabilityStatus())
+                .isEqualTo(BasePreferenceController.AVAILABLE);
     }
 
     @EnableFlags(Flags.FLAG_QS_GLOBAL_LOCK)
