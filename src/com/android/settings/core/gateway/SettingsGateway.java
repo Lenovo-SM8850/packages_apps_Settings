@@ -234,6 +234,7 @@ import com.android.settings.sound.MediaControlsSettings;
 import com.android.settings.sound.VolumeSteps;
 import com.android.settings.supervision.SupervisionDashboardFragment;
 import com.android.settings.support.SupportDashboardActivity;
+import com.android.settings.system.MultiWindowSettings;
 import com.android.settings.system.ResetDashboardFragment;
 import com.android.settings.system.ShadePanelsFragment;
 import com.android.settings.system.SystemDashboardFragment;
@@ -460,6 +461,7 @@ public class SettingsGateway {
         ColorAndMotionFragment.class.getName(),
         ColorContrastFragment.class.getName(),
         LightsSettings.class.getName(),
+        MultiWindowSettings.class.getName(),
         LongBackgroundTasksDetails.class.getName(),
         RegionPickerFragment.class.getName(),
         TemperatureUnitFragment.class.getName(),

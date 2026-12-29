@@ -427,6 +427,11 @@ public class Settings extends SettingsActivity {
         /* empty */
     }
 
+    /** Activity for the multi-window settings. */
+    public static class MultiWindowSettingsActivity extends SettingsActivity {
+        /* empty */
+    }
+
     /** Activity for the lights settings. */
     public static class LightsSettingsActivity extends SettingsActivity {
         /* empty */

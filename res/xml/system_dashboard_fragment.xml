@@ -121,6 +121,14 @@
             settings:controller="com.android.settings.gestures.GesturesSettingPreferenceController" />
 
         <Preference
+            android:key="multi_window_settings"
+            android:title="@string/multi_window_settings_title"
+            android:icon="@drawable/ic_settings_multi_window"
+            android:fragment="com.android.settings.system.MultiWindowSettings"
+            settings:keywords="@string/keywords_multi_window"
+            settings:controller="com.android.settings.system.MultiWindowSettingsPreferenceController" />
+
+        <Preference
             android:key="screenshot_settings"
             android:title="@string/power_menu_actions_screenshot_title"
             android:icon="@*android:drawable/ic_screenshot"
