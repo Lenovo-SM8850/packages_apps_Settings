@@ -31,6 +31,7 @@ import com.android.settingslib.metadata.PreferenceSummaryProvider
 import com.android.settingslib.metadata.ProvidePreferenceScreen
 import com.android.settingslib.metadata.preferenceHierarchy
 import kotlinx.coroutines.CoroutineScope
+import org.synkaeon.settings.utils.AeonLabStyle
 import com.android.settingslib.metadata.preferencesapi.PreferencesApiScreen.Companion.APP_FUNCTION_UNCATEGORIZED
 
 @ProvidePreferenceScreen(FirmwareVersionScreen.KEY)
@@ -70,6 +71,25 @@ open class FirmwareVersionScreen : PreferenceScreenMixin, PreferenceSummaryProvi
         makeLaunchIntent(context, FirmwareVersionActivity::class.java, metadata?.key)
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
+        if (AeonLabStyle.isAndroidVersionExpressive(context)) expressiveHierarchy(context)
+        else plainHierarchy(context)
+
+    private fun plainHierarchy(context: Context) =
+        preferenceHierarchy(context) {
+            +SynkaeonLogoPreference()
+            +AboutDeviceNamePreference()
+            +FirmwareVersionDetailPreference()
+            +LineageVersionDetailPreference()
+            +SecurityPatchLevelPreference()
+            +LineageVendorSecurityPatchLevelPreference()
+            +MainlineModuleVersionPreference()
+            +BasebandVersionPreference()
+            +KernelVersionPreference()
+            +LineageBuildDatePreference()
+            +SimpleBuildNumberPreference()
+        }
+
+    private fun expressiveHierarchy(context: Context) =
         preferenceHierarchy(context) {
             +FirmwareVersionHeroPreference()
             +BuildMaintainerPreference()

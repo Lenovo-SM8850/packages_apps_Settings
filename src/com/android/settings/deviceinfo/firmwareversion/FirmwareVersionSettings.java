@@ -29,6 +29,8 @@ import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
+import org.synkaeon.settings.utils.AeonLabStyle;
+
 @SearchIndexable
 public class FirmwareVersionSettings extends DashboardFragment {
 
@@ -45,7 +47,9 @@ public class FirmwareVersionSettings extends DashboardFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        FirmwareVersionHeader.install(requireActivity(), getListView());
+        if (AeonLabStyle.isAndroidVersionExpressive(requireContext())) {
+            FirmwareVersionHeader.install(requireActivity(), getListView());
+        }
     }
 
     @Override
