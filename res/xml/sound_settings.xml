@@ -229,13 +229,6 @@
             android:order="-100"
             settings:controller="com.android.settings.sound.MediaControlsParentPreferenceController"
             settings:keywords="@string/keywords_media_controls"/>
-
-        <com.android.settingslib.PrimarySwitchPreference
-            android:key="gesture_prevent_ringing_sound"
-            android:title="@string/gesture_prevent_ringing_sound_title"
-            android:order="-80"
-            android:fragment="com.android.settings.gestures.PreventRingingGestureSettings"
-            settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController"/>
     </PreferenceCategory>
 
     <!-- System sounds and vibrations category -->
@@ -347,6 +340,26 @@
             android:title="@string/screenshot_shutter_sound_title"
             android:fragment="com.android.settings.system.ScreenshotSettings"
             settings:searchable="false" />
+
+        <Preference
+            android:key="lights_from_sound"
+            android:title="@string/lights_settings_title"
+            android:fragment="com.android.settings.display.LightsSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.display.LightsSettingsPreferenceController" />
+
+        <Preference
+            android:key="volume_panel_style_from_sound"
+            android:title="@string/volume_panel_style_title"
+            android:fragment="org.synkaeon.settings.fragments.themes.VolumePanelStyleSettings"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="prevent_ringing_from_sound"
+            android:title="@string/gesture_prevent_ringing_screen_title"
+            android:fragment="com.android.settings.gestures.PreventRingingGestureSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.PreventRingingLinkPreferenceController" />
     </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

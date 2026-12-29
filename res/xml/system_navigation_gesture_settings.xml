@@ -21,4 +21,36 @@
     android:title="@string/system_navigation_title"
     settings:keywords="@string/keywords_system_navigation">
 
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="navigation_bar_icons_from_navigation_mode"
+            android:title="@string/themes_navigation_bar_icons_title"
+            android:fragment="org.synkaeon.settings.fragments.themes.NavigationBarIcons"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="launcher_gestures_from_navigation_mode"
+            android:title="@string/launcher_gestures_link_title"
+            settings:searchable="false"
+            settings:controller="com.android.settings.widget.IntentLinkPreferenceController">
+            <intent
+                android:targetPackage="com.google.android.apps.nexuslauncher"
+                android:targetClass="com.android.launcher3.settings.SettingsGestures" />
+        </Preference>
+
+        <Preference
+            android:key="launcher_dock_from_navigation_mode"
+            android:title="@string/dock_and_taskbar_link_title"
+            settings:searchable="false"
+            settings:controller="com.android.settings.widget.IntentLinkPreferenceController">
+            <intent
+                android:targetPackage="com.google.android.apps.nexuslauncher"
+                android:targetClass="com.android.launcher3.settings.SettingsDock" />
+        </Preference>
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

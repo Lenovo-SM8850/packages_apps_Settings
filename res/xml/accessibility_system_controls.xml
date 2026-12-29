@@ -20,56 +20,54 @@
     android:persistent="false"
     android:title="@string/accessibility_system_controls_title">
 
-    <!-- The item is not specific to Accessibility.
-        The same entry is under System, which is unlikely to be removed,
-        so this is not searchable. -->
-    <Preference
-        android:fragment="com.android.settings.gestures.SystemNavigationGestureSettings"
-        android:key="gesture_system_navigation_input_summary_accessibility"
-        android:persistent="false"
-        android:title="@string/system_navigation_title"
-        settings:searchable="false"
-        settings:controller="com.android.settings.gestures.SystemNavigationPreferenceController"/>
-
-    <!-- The item is not specific to Accessibility.
-        The same entry is under System > Gesture, which is unlikely to be removed,
-        so this is not searchable. -->
-    <Preference
-        android:fragment="com.android.settings.gestures.OneHandedSettings"
-        android:key="gesture_system_navigation_one_handed_accessibility"
-        android:persistent="false"
-        android:title="@string/one_handed_title"
-        settings:searchable="false"
-        settings:controller="com.android.settings.gestures.OneHandedEnablePreferenceController"/>
-
     <SwitchPreferenceCompat
         android:key="incall_power_button_behavior"
         android:title="@string/accessibility_power_button_ends_call_prerefence_title"
         settings:controller="com.android.settings.accessibility.PowerButtonEndsCallPreferenceController"/>
 
-    <!-- Standard auto-rotation preference that will be shown when device state based auto-rotation
-         settings are NOT available.
-         The item is not specific to Accessibility.
-         The same entry is under Display & touch, which is unlikely to be removed,
-         so this is not searchable.-->
+    <!-- Only shown when Display hides its auto-rotate row, so that the
+         setting stays reachable. Without device state based settings. -->
     <SwitchPreferenceCompat
         android:key="toggle_lock_screen_rotation_preference"
         android:persistent="false"
         android:title="@string/accelerometer_title"
         settings:searchable="false"
-        settings:controller="com.android.settings.accessibility.LockScreenRotationPreferenceController"/>
+        settings:controller="com.android.settings.accessibility.LockScreenRotationFallbackPreferenceController"/>
 
-    <!-- Auto-rotation preference that will be shown when device state based auto-rotation settings
-         are available.
-         The item is not specific to Accessibility.
-         The same entry is under Display & touch, which is unlikely to be removed,
-         so this is not searchable. -->
+    <!-- The same, with device state based auto-rotation settings. -->
     <Preference
         android:key="device_state_auto_rotate_accessibility"
         android:persistent="false"
         android:title="@string/accelerometer_title"
         android:fragment="com.android.settings.display.DeviceStateAutoRotateDetailsFragment"
         settings:searchable="false"
-        settings:controller="com.android.settings.display.DeviceStateAutoRotateOverviewController"/>
+        settings:controller="com.android.settings.accessibility.DeviceStateAutoRotateFallbackController"/>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="navigation_mode_from_system_controls"
+            android:title="@string/system_navigation_title"
+            android:fragment="com.android.settings.gestures.SystemNavigationGestureSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.accessibility.NavigationModeLinkPreferenceController" />
+
+        <Preference
+            android:key="one_handed_from_system_controls"
+            android:title="@string/one_handed_title"
+            android:fragment="com.android.settings.gestures.OneHandedSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.accessibility.OneHandedLinkPreferenceController" />
+
+        <Preference
+            android:key="auto_rotate_from_system_controls"
+            android:title="@string/accelerometer_title"
+            android:fragment="com.android.settings.display.SmartAutoRotatePreferenceFragment"
+            settings:searchable="false"
+            settings:controller="com.android.settings.accessibility.AutoRotateLinkPreferenceController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

@@ -102,14 +102,18 @@
             android:summary="@string/show_secrets_physical_summary"
             settings:controller="com.android.settings.security.ShowSecretsPhysicalPreferenceController"
             android:order="72" />
-
-        <!-- Location settings -->
-        <Preference
-            android:key="privacy_location_access"
-            android:title="@string/location_settings"
-            android:summary="@string/location_settings_subtitle"
-            android:fragment="com.android.settings.location.LocationSettings"
-            android:order="80">
-        </Preference>
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="location_from_privacy_controls"
+            android:title="@string/location_settings_title"
+            android:fragment="com.android.settings.location.LocationSettings"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

@@ -130,7 +130,7 @@ public class ConfigureNotificationSettings extends DashboardFragment implements
 
         });
         controllers.add(new EmergencyBroadcastPreferenceController(context,
-                "app_and_notif_cell_broadcast_settings"));
+                "emergency_alerts_from_notifications"));
 
         return controllers;
     }

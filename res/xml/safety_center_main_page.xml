@@ -69,14 +69,6 @@
             android:title="@string/permissions_usage_title"
             settings:controller="com.android.settings.privacy.PrivacyHubPreferenceController"
             settings:keywords="@string/safety_center_permission_usage_search_terms"/>
-        <Preference
-            android:key="app_lock_page"
-            android:title="@string/app_lock_page_title"
-            android:summary="@string/app_lock_page_summary"
-            settings:controller="com.android.settings.safetycenter.ui.applock.AppLockPreferenceController"
-            settings:keywords="@string/app_lock_search_terms">
-            <intent android:action="android.settings.APP_LOCK_SETTINGS" />
-        </Preference>
         <com.android.settingslib.safetycenter.SafetySourcePreference
             android:key="private_space"
             settings:controller="com.android.settings.safetycenter.ui.SafetySourcePreferenceController"
@@ -103,4 +95,26 @@
             android:title="@string/more_security_privacy_settings"
             settings:controller="com.android.settings.safetycenter.ui.MoreSecurityPrivacyPreferenceController"/>
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="app_lock_from_security_privacy"
+            android:title="@string/app_lock_page_title"
+            settings:searchable="false"
+            settings:controller="com.android.settings.safetycenter.ui.applock.AppLockPreferenceController">
+            <intent android:action="android.settings.APP_LOCK_SETTINGS" />
+        </Preference>
+
+        <Preference
+            android:key="lockscreen_from_security_privacy"
+            android:title="@string/lockscreen_settings_title"
+            android:fragment="com.android.settings.security.LockscreenDashboardFragment"
+            settings:searchable="false"
+            settings:controller="com.android.settings.security.screenlock.LockScreenPreferenceController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

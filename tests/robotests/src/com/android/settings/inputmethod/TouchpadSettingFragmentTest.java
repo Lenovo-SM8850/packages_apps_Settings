@@ -79,7 +79,6 @@ public class TouchpadSettingFragmentTest {
                 "action_corners",
                 "touchpad_acceleration",
                 "touchpad_pointer_speed",
-                "pointer_and_touchpad",
                 "touchpad_touch_gesture");
     }
 
@@ -97,7 +96,6 @@ public class TouchpadSettingFragmentTest {
                 "action_corners",
                 "touchpad_acceleration",
                 "touchpad_pointer_speed",
-                "pointer_and_touchpad",
                 "touchpad_touch_gesture");
     }
 }

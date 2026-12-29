@@ -31,7 +31,7 @@ import com.android.settingslib.development.DeveloperOptionsPreferenceController;
 public class DefaultUsbConfigurationPreferenceController extends
         DeveloperOptionsPreferenceController implements PreferenceControllerMixin {
 
-    private static final String PREFERENCE_KEY = "default_usb_configuration";
+    private static final String PREFERENCE_KEY = "default_usb_configuration_from_developer_options";
 
     private RestrictedPreference mPreference;
 

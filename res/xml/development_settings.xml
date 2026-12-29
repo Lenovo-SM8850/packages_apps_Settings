@@ -360,11 +360,6 @@
             android:entries="@array/ingress_rate_limit_entries"
             android:entryValues="@array/ingress_rate_limit_values" />
 
-        <com.android.settingslib.RestrictedPreference
-            android:key="default_usb_configuration"
-            android:fragment="com.android.settings.connecteddevice.usb.UsbDefaultFragment"
-            android:title="@string/usb_default_label"/>
-
         <SwitchPreferenceCompat
             android:key="nfc_verbose_vendor_log"
             android:title="@string/nfc_verbose_vendor_log_title"
@@ -774,4 +769,17 @@
             android:defaultValue="true"
             android:summary="@string/stylus_handwriting_summary" />
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <com.android.settingslib.RestrictedPreference
+            android:key="default_usb_configuration_from_developer_options"
+            android:title="@string/usb_default_config_title"
+            android:fragment="com.android.settings.connecteddevice.usb.UsbDefaultFragment"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

@@ -38,11 +38,17 @@
             android:summary="@string/on_device_recognition_settings_summary"
             settings:controller=
                 "com.android.settings.language.OnDeviceRecognitionPreferenceController" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
 
         <Preference
-            android:key="tts_settings_summary"
+            android:key="tts_from_speech_settings"
             android:title="@string/tts_settings_title"
             android:fragment="com.android.settings.tts.TextToSpeechSettings"
-            settings:searchable="false"/>
-    </PreferenceCategory>
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 </PreferenceScreen>

@@ -54,12 +54,6 @@
             settings:searchable="false"/>
 
         <!-- Connected work and personal apps -->
-        <Preference
-            android:key="interact_across_profiles_privacy"
-            android:title="@string/interact_across_profiles_title"
-            android:fragment="com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesSettings"
-            settings:searchable="false"
-            settings:controller="com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesController" />
 
     </PreferenceCategory>
 
@@ -77,17 +71,6 @@
             settings:controller="com.android.settings.privacy.AccessibilityUsagePreferenceController"/>
 
         <!-- On lock screen notifications -->
-        <com.android.settings.RestrictedListPreference
-            android:key="privacy_lock_screen_notifications"
-            android:title="@string/lock_screen_notifs_title"
-            android:summary="@string/summary_placeholder"
-            settings:searchable="false"/>
-
-        <Preference
-            android:key="more_security_lock_screen_notifications_page"
-            android:title="@string/lock_screen_notifs_title"
-            android:fragment="com.android.settings.notification.LockScreenNotificationsPreferencePageFragment"
-            settings:controller="com.android.settings.notification.LockScreenNotificationsPreferencePageController" />
 
         <!-- Show media on lock screen -->
         <SwitchPreferenceCompat
@@ -158,16 +141,6 @@
         android:fragment="com.android.settings.security.ContentProtectionPreferenceFragment"
         settings:keywords="@string/content_protection_preference_title"
         settings:controller="com.android.settings.security.ContentProtectionPreferenceController" />
-
-    <Preference
-        android:order="241"
-        android:key="manage_device_admin"
-        android:title="@string/manage_device_admin"
-        android:summary="@string/summary_placeholder"
-        android:fragment=
-            "com.android.settings.applications.specialaccess.deviceadmin.DeviceAdminSettings"
-        settings:controller=
-            "com.android.settings.enterprise.ManageDeviceAdminPreferenceController" />
 
     <Preference
         android:order="242"
@@ -265,5 +238,41 @@
         android:title="@string/no_storage_restrict_title"
         android:summary="@string/no_storage_restrict_summary"
         android:defaultValue="false"/>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="device_administrators_from_more_security"
+            android:title="@string/manage_device_admin"
+            android:fragment="com.android.settings.applications.specialaccess.deviceadmin.DeviceAdminSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.enterprise.ManageDeviceAdminPreferenceController" />
+
+        <Preference
+            android:key="interact_across_profiles_from_more_security"
+            android:title="@string/interact_across_profiles_title"
+            android:fragment="com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesController" />
+
+        <Preference
+            android:key="lock_screen_notifications_page_from_more_security"
+            android:title="@string/lock_screen_notifs_title"
+            android:fragment="com.android.settings.notification.LockScreenNotificationsPreferencePageFragment"
+            settings:searchable="false"
+            settings:controller="com.android.settings.notification.LockScreenNotificationsPreferencePageController" />
+
+        <Preference
+            android:key="lock_screen_notifications_from_more_security"
+            android:title="@string/lock_screen_notifs_title"
+            android:fragment="com.android.settings.notification.ConfigureNotificationSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.notification.LockScreenNotificationsLegacyLinkPreferenceController">
+            <extra android:name=":settings:fragment_args_key" android:value="lock_screen_notifications" />
+        </Preference>
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

@@ -43,15 +43,6 @@
         android:key="security_settings_device_admin_category">
 
         <Preference
-            android:key="manage_device_admin"
-            android:title="@string/manage_device_admin"
-            android:summary="@string/summary_placeholder"
-            android:fragment=
-                "com.android.settings.applications.specialaccess.deviceadmin.DeviceAdminSettings"
-            settings:controller=
-                "com.android.settings.enterprise.ManageDeviceAdminPreferenceController" />
-
-        <Preference
             android:key="enterprise_privacy"
             android:title="@string/enterprise_privacy_settings"
             android:summary="@string/summary_placeholder"
@@ -169,5 +160,18 @@
             android:summary="@string/summary_placeholder" />
 
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="device_administrators_from_advanced_security"
+            android:title="@string/manage_device_admin"
+            android:fragment="com.android.settings.applications.specialaccess.deviceadmin.DeviceAdminSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.enterprise.ManageDeviceAdminPreferenceController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

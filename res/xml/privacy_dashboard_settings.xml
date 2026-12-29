@@ -29,12 +29,6 @@
         settings:controller="com.android.settings.privacy.WorkPolicyInfoPreferenceController"/>
 
     <!-- Connected work and personal apps -->
-    <Preference
-        android:key="interact_across_profiles_privacy"
-        android:title="@string/interact_across_profiles_title"
-        android:fragment="com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesSettings"
-        settings:searchable="false"
-        settings:controller="com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesController" />
 
     <!-- Accessibility usage -->
     <Preference
@@ -100,16 +94,6 @@
         settings:controller="com.android.settings.security.ShowSecretsPhysicalPreferenceController"/>
 
     <!-- On lock screen notifications -->
-    <com.android.settings.RestrictedListPreference
-        android:key="privacy_lock_screen_notifications"
-        android:title="@string/lock_screen_notifs_title"
-        android:summary="@string/summary_placeholder"/>
-
-    <Preference
-        android:key="privacy_lock_screen_notifications_page"
-        android:title="@string/lock_screen_notifs_title"
-        android:fragment="com.android.settings.notification.LockScreenNotificationsPreferencePageFragment"
-        settings:controller="com.android.settings.notification.LockScreenNotificationsPreferencePageController" />
 
     <!-- Show media on lock screen -->
     <SwitchPreferenceCompat
@@ -172,5 +156,34 @@
         android:title="@string/show_clip_access_notification"
         android:summary="@string/show_clip_access_notification_summary"
         settings:controller="com.android.settings.privacy.ShowClipAccessNotificationPreferenceController"/>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="interact_across_profiles_from_privacy_dashboard"
+            android:title="@string/interact_across_profiles_title"
+            android:fragment="com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesController" />
+
+        <Preference
+            android:key="lock_screen_notifications_page_from_privacy_dashboard"
+            android:title="@string/lock_screen_notifs_title"
+            android:fragment="com.android.settings.notification.LockScreenNotificationsPreferencePageFragment"
+            settings:searchable="false"
+            settings:controller="com.android.settings.notification.LockScreenNotificationsPreferencePageController" />
+
+        <Preference
+            android:key="lock_screen_notifications_from_privacy_dashboard"
+            android:title="@string/lock_screen_notifs_title"
+            android:fragment="com.android.settings.notification.ConfigureNotificationSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.notification.LockScreenNotificationsLegacyLinkPreferenceController">
+            <extra android:name=":settings:fragment_args_key" android:value="lock_screen_notifications" />
+        </Preference>
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

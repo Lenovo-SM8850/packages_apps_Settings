@@ -253,7 +253,7 @@ public class ActivityEmbeddingRulesController {
         intent.putExtra(
                 android.provider.Settings
                         .EXTRA_SETTINGS_EMBEDDED_DEEP_LINK_HIGHLIGHT_MENU_KEY,
-                mContext.getString(R.string.menu_key_network));
+                mContext.getString(R.string.menu_key_aeonlab));
         SplitAttributes attributes = new SplitAttributes.Builder()
                 .setSplitType(SplitAttributes.SplitType.ratio(
                         ActivityEmbeddingUtils.getSplitRatio(mContext)))

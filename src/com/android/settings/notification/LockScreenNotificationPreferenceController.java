@@ -102,11 +102,8 @@ public class LockScreenNotificationPreferenceController extends AbstractPreferen
             setVisible(screen, mWorkSettingCategoryKey, false);
             return;
         }
+        // Absent on pages that only link to it; the work profile choice stays on them.
         mLockscreen = screen.findPreference(mSettingKey);
-        if (mLockscreen == null) {
-            Log.i(TAG, "Preference not found: " + mSettingKey);
-            return;
-        }
         if (mProfileUserId != UserHandle.USER_NULL) {
             mLockscreenProfile = screen.findPreference(mWorkSettingKey);
             mLockscreenProfile.setRequiresActiveUnlockedProfile(true);
@@ -116,7 +113,9 @@ public class LockScreenNotificationPreferenceController extends AbstractPreferen
             setVisible(screen, mWorkSettingCategoryKey, false /* visible */);
         }
         mSettingObserver = new SettingObserver();
-        initLockScreenNotificationPrefDisplay();
+        if (mLockscreen != null) {
+            initLockScreenNotificationPrefDisplay();
+        }
         initLockscreenNotificationPrefForProfile();
     }
 

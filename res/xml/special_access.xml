@@ -49,7 +49,6 @@
         android:order="-1700"
         android:fragment="com.android.settings.applications.specialaccess.deviceadmin.DeviceAdminSettings"
         android:summary="@string/summary_placeholder"
-        settings:searchable="false"
         settings:controller="com.android.settings.enterprise.ManageDeviceAdminPreferenceController" />
 
     <Preference
@@ -132,14 +131,6 @@
         android:fragment="com.android.settings.applications.specialaccess.premiumsms.PremiumSmsAccess"
         settings:isPreferenceVisible="@bool/config_show_premium_sms"
         settings:controller="com.android.settings.applications.specialaccess.premiumsms.PremiumSmsController" />
-
-    <Preference
-        android:key="data_saver"
-        android:title="@string/unrestricted_data_saver"
-        android:order="-900"
-        android:fragment="com.android.settings.datausage.UnrestrictedDataAccess"
-        settings:isPreferenceVisible="@bool/config_show_data_saver"
-        settings:controller="com.android.settings.applications.specialaccess.DataSaverController" />
 
     <Preference
         android:key="long_background_tasks"
@@ -273,5 +264,18 @@
             android:name="classname"
             android:value="com.android.settings.Settings$ManageContactsActivity" />
     </Preference>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="unrestricted_data_from_special_access"
+            android:title="@string/unrestricted_data_saver"
+            android:fragment="com.android.settings.datausage.UnrestrictedDataAccess"
+            settings:searchable="false"
+            settings:controller="com.android.settings.applications.specialaccess.DataSaverController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

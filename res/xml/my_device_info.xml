@@ -227,7 +227,7 @@
             android:order="47"
             android:title="@string/status_wifi_mac_address"
             android:summary="@string/view_saved_network"
-            android:fragment="com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2"
+            android:selectable="false"
             settings:enableCopying="false"
             settings:controller="com.android.settings.deviceinfo.SavedAccessPointsWifiMacAddressPreferenceController"/>
 
@@ -256,5 +256,26 @@
             android:title="@string/fcc_equipment_id"
             android:summary="@string/summary_placeholder"/>
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="system_update_from_about"
+            android:title="@string/system_update_settings_list_item_title"
+            settings:searchable="false"
+            settings:controller="com.android.settings.system.SystemUpdatePreferenceController">
+            <intent android:action="android.settings.SYSTEM_UPDATE_SETTINGS" />
+        </Preference>
+
+        <Preference
+            android:key="saved_networks_from_about"
+            android:title="@string/wifi_saved_access_points_label"
+            android:fragment="com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2"
+            settings:searchable="false"
+            settings:controller="com.android.settings.deviceinfo.SavedAccessPointsWifiMacAddressPreferenceController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

@@ -80,15 +80,6 @@
         settings:controller="com.android.settings.inputmethod.MouseSwapPrimaryButtonPreferenceController"
         android:order="47"/>
 
-    <Preference
-        android:fragment="com.android.settings.inputmethod.PointerTouchpadFragment"
-        android:key="pointer_and_touchpad"
-        android:order="50"
-        android:persistent="false"
-        android:title="@string/accessibility_pointer_and_touchpad_title"
-        android:summary="@string/accessibility_pointer_and_touchpad_summary"
-        settings:searchable="true"/>
-
     <SwitchPreferenceCompat
         android:key="mouse_scrolling_acceleration"
         android:title="@string/mouse_scrolling_acceleration"
@@ -117,4 +108,18 @@
         android:title="@string/trackpad_gestures_disabled_footer_text"
         settings:searchable="false"
         settings:controller="com.android.settings.inputmethod.TouchpadGesturesDisabledFooterPreferenceController"/>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="pointer_and_touchpad_from_touchpad_and_mouse"
+            android:title="@string/accessibility_pointer_and_touchpad_title"
+            android:fragment="com.android.settings.inputmethod.PointerTouchpadFragment"
+            settings:searchable="false"
+            settings:controller="com.android.settings.inputmethod.PointerTouchpadPreferenceController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

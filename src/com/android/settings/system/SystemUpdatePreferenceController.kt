@@ -52,7 +52,7 @@ open class SystemUpdatePreferenceController(context: Context, preferenceKey: Str
             if (intent != null) {  // Replace the intent with this specific activity
                 preference.intent = intent
             } else { // Did not find a matching activity, so remove the preference
-                screen.removePreference(preference)
+                preference.parent?.removePreference(preference)
             }
         }
     }

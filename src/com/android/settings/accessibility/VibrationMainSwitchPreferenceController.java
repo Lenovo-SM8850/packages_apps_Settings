@@ -118,7 +118,7 @@ public class VibrationMainSwitchPreferenceController extends TogglePreferenceCon
 
     @Override
     public int getSliceHighlightMenuRes() {
-        return R.string.menu_key_accessibility;
+        return R.string.menu_key_sound;
     }
 }
 // LINT.ThenChange(VibrationMainSwitchPreference.kt)

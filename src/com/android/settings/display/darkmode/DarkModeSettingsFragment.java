@@ -17,6 +17,7 @@ package com.android.settings.display.darkmode;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 
+import android.os.Bundle;
 import androidx.annotation.Nullable;
 
 import com.android.settings.R;
@@ -28,6 +29,13 @@ import com.android.settings.dashboard.DashboardFragment;
 public class DarkModeSettingsFragment extends DashboardFragment {
 
     private static final String TAG = "DarkModeSettingsFrag";
+
+    @Override
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        super.onCreatePreferences(savedInstanceState, rootKey);
+        // The page is built from its metadata; the links come on top of it.
+        addPreferencesFromResource(R.xml.dark_mode_related);
+    }
 
     @Override
     protected int getPreferenceScreenResId() {

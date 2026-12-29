@@ -143,7 +143,7 @@ public class PreventRingingParentPreferenceController extends TogglePreferenceCo
 
     @Override
     public int getSliceHighlightMenuRes() {
-        return R.string.menu_key_sound;
+        return R.string.menu_key_system;
     }
 
     @Override

@@ -201,7 +201,7 @@
 
     <PreferenceCategory
         android:key="category_other"
-        android:title="@string/power_screen"
+        android:title="@string/display_screen_behavior_category_title"
         android:order="-150">
 
         <!--
@@ -294,15 +294,6 @@
             android:fragment="com.android.settings.display.LightsSettings"
             settings:controller="com.android.settings.display.LightsSettingsPreferenceController" />
 
-        <org.synkaeon.settings.preferences.SystemSettingListPreference
-            android:key="app_handle_mode"
-            android:title="@string/app_handle_mode_title"
-            android:summary="%s"
-            android:entries="@array/app_handle_mode_entries"
-            android:entryValues="@array/app_handle_mode_values"
-            android:defaultValue="0"
-            settings:controller="com.android.settings.display.AppHandlePreferenceController" />
-
         <org.synkaeon.settings.preferences.SecureSettingPrimarySwitchPreference
             android:key="smart_pixel_filter_enabled"
             android:title="@string/smart_pixels_title"
@@ -364,6 +355,19 @@
             android:fragment="org.synkaeon.settings.fragments.themes.GlassBlurSettings"
             settings:searchable="false"
             settings:controller="com.android.settings.display.BlurSettingsPreferenceController" />
+
+        <Preference
+            android:key="multi_window_from_display_settings"
+            android:title="@string/multi_window_settings_title"
+            android:fragment="com.android.settings.system.MultiWindowSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.system.MultiWindowSettingsPreferenceController" />
+
+        <Preference
+            android:key="quick_settings_from_display_settings"
+            android:title="@string/quick_settings_title"
+            android:fragment="org.synkaeon.settings.fragments.quicksettings.QuickSettings"
+            settings:searchable="false" />
     </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

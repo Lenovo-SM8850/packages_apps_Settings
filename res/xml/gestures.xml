@@ -104,7 +104,7 @@
 
     <PreferenceCategory
         android:key="gesture_gestures_category"
-        android:title="@string/gesture_preference_title"
+        android:title="@string/gestures_swipes_category_title"
         settings:controller="com.android.settings.widget.SystemCategoryController">
         <Preference
             android:key="gesture_three_finger_swipe_summary"
@@ -171,4 +171,35 @@
             android:fragment="com.android.settings.gestures.OneHandedSettings"
             settings:controller="com.android.settings.gestures.OneHandedEnablePreferenceController" />
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="launcher_gestures_from_gestures"
+            android:title="@string/launcher_gestures_link_title"
+            settings:searchable="false"
+            settings:controller="com.android.settings.widget.IntentLinkPreferenceController">
+            <intent
+                android:targetPackage="com.google.android.apps.nexuslauncher"
+                android:targetClass="com.android.launcher3.settings.SettingsGestures" />
+        </Preference>
+
+        <Preference
+            android:key="multi_window_from_gestures"
+            android:title="@string/multi_window_settings_title"
+            android:fragment="com.android.settings.system.MultiWindowSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.system.MultiWindowSettingsPreferenceController" />
+
+        <Preference
+            android:key="lockscreen_from_gestures"
+            android:title="@string/lockscreen_settings_title"
+            android:fragment="com.android.settings.security.LockscreenDashboardFragment"
+            settings:searchable="false"
+            settings:controller="com.android.settings.security.screenlock.LockScreenPreferenceController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

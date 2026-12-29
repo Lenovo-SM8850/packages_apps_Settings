@@ -46,15 +46,6 @@
         android:order="30"
         settings:controller="com.android.settings.inputmethod.MouseSwapPrimaryButtonPreferenceController" />
 
-    <Preference
-        android:fragment="com.android.settings.inputmethod.PointerTouchpadFragment"
-        android:key="accessibility_pointer_and_touchpad"
-        android:order="50"
-        android:persistent="false"
-        android:title="@string/accessibility_pointer_and_touchpad_title"
-        android:summary="@string/accessibility_pointer_and_touchpad_summary"
-        settings:searchable="true"/>
-
     <SwitchPreferenceCompat
         android:key="mouse_reverse_vertical_scrolling"
         android:order="52"
@@ -87,5 +78,18 @@
         android:summary="@string/action_corner_summary"
         settings:controller="com.android.settings.inputmethod.ActionCornerPreferenceController"
         android:order="66"/>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="pointer_and_touchpad_from_mouse"
+            android:title="@string/accessibility_pointer_and_touchpad_title"
+            android:fragment="com.android.settings.inputmethod.PointerTouchpadFragment"
+            settings:searchable="false"
+            settings:controller="com.android.settings.inputmethod.PointerTouchpadPreferenceController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

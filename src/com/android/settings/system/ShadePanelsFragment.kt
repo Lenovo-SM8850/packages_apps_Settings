@@ -20,9 +20,11 @@ import android.app.settings.SettingsEnums
 import android.content.Context
 import android.view.View.LAYOUT_DIRECTION_RTL
 import androidx.annotation.VisibleForTesting
+import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
 import com.android.settings.R
 import com.android.settings.Utils.isDeviceFoldable
+import com.android.settings.display.BlurSettingsPreferenceController
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settings.support.actionbar.HelpResourceProvider
 import com.android.settings.system.ShadePanelsPreferenceController.Companion.isDualShadeEnabled
@@ -34,6 +36,7 @@ import com.android.settingslib.search.SearchIndexableRaw
 import com.android.settingslib.widget.CandidateInfo
 import com.android.settingslib.widget.FooterPreference
 import com.android.settingslib.widget.SelectorWithWidgetPreference
+import org.synkaeon.settings.utils.RelatedLinks
 
 /**
  * The preference fragment for the Settings page controlling Notifications & Quick Settings panels,
@@ -77,6 +80,11 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
 
     override fun addStaticPreferences(screen: PreferenceScreen) {
         val context = requireContext()
+        // The screen is rebuilt on every selection, so the links are added each time.
+        addPreferencesFromResource(R.xml.shade_panels_related)
+        RelatedLinks.update(this)
+        findPreference<Preference>("glass_blur_from_shade_panels")!!.isVisible =
+            BlurSettingsPreferenceController(context).isAvailable
         if (isDeviceFoldable(context)) {
             screen.addPreference(
                 FooterPreference(context).apply {

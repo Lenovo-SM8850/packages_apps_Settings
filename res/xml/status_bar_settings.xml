@@ -83,4 +83,32 @@
             settings:controller="com.android.settings.notification.StatusBarAgentIconPreferenceController" />
     </PreferenceCategory>
 
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="synkaeon_status_bar_from_status_bar"
+            android:title="@string/aeonlab_dashboard_title"
+            android:fragment="org.synkaeon.settings.fragments.statusbar.StatusBar"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="status_bar_tuner_from_status_bar"
+            android:title="@string/status_bar_tuner_title"
+            settings:searchable="false"
+            settings:controller="com.android.settings.widget.IntentLinkPreferenceController">
+            <intent
+                android:action="com.android.settings.action.STATUS_BAR_TUNER" />
+        </Preference>
+
+        <Preference
+            android:key="gestures_from_status_bar"
+            android:title="@string/gesture_preference_title"
+            android:fragment="com.android.settings.gestures.GestureSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.GesturesSettingPreferenceController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

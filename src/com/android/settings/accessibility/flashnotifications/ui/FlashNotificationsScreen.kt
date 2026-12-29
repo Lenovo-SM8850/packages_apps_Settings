@@ -57,7 +57,7 @@ open class FlashNotificationsScreen :
         get() = R.string.flash_notifications_title
 
     override val highlightMenuKey: Int
-        get() = R.string.menu_key_accessibility
+        get() = R.string.menu_key_notifications
 
     override val indexable
         get() = true

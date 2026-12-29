@@ -88,8 +88,7 @@
         android:title="@string/app_lock_page_title"
         android:summary="@string/app_lock_page_summary"
         android:order="-993"
-        settings:controller="com.android.settings.safetycenter.ui.applock.AppLockPreferenceController"
-        settings:searchable="false">
+        settings:controller="com.android.settings.safetycenter.ui.applock.AppLockPreferenceController">
         <intent android:action="android.settings.APP_LOCK_SETTINGS"/>
     </Preference>
 

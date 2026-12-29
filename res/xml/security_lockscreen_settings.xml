@@ -21,30 +21,8 @@
     android:title="@string/lockscreen_settings_title">
 
     <PreferenceCategory
-        android:key="lockscreen_notifications_category"
-        android:title="@string/configure_notification_settings">
-        <com.android.settings.RestrictedListPreference
-            android:key="security_setting_lock_screen_notif"
-            android:title="@string/lock_screen_notifications_title"
-            android:summary="@string/summary_placeholder"
-            settings:keywords="@string/keywords_lock_screen_notif"/>
-
-        <Preference
-            android:key="security_lock_screen_notifications_page"
-            android:title="@string/lock_screen_notifs_title"
-            android:fragment="com.android.settings.notification.LockScreenNotificationsPreferencePageFragment"
-            settings:controller="com.android.settings.notification.LockScreenNotificationsPreferencePageController" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
         android:key="lockscreen_what_to_show"
         android:title="@string/lockscreen_settings_what_to_show_category">
-        <com.android.settingslib.RestrictedSwitchPreference
-            android:key="security_display_lockscreen_bypass"
-            android:title="@string/lockscreen_bypass_title"
-            android:summary="@string/lockscreen_bypass_summary"
-            settings:searchable="false"
-            settings:controller="com.android.settings.biometrics.face.FaceSettingsLockscreenBypassPreferenceController" />
 
         <com.android.settingslib.PrimarySwitchPreference
             android:key="widgets_on_lockscreen"
@@ -88,10 +66,15 @@
 
         <com.android.settingslib.RestrictedSwitchPreference
             android:key="lockscreen_privacy_tiles_switch"
-            android:featureFlag="com.android.settingslib.flags.qs_global_lock"
-            android:title="@string/lockscreen_privacy_tiles_switch_title"
-            android:summary="@string/lockscreen_privacy_tiles_switch_summary"
+            android:title="@string/quick_settings_require_unlock_title"
+            android:summary="@string/quick_settings_require_unlock_summary"
             settings:controller="com.android.settings.display.LockscreenTileAccessPreferenceController" />
+
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="enable_lockscreen_quick_settings"
+            android:title="@string/quick_settings_secure_lock_screen_title"
+            android:summary="@string/quick_settings_secure_lock_screen_summary"
+            android:defaultValue="true" />
 
         <!-- Shortcuts -->
         <Preference
@@ -119,41 +102,11 @@
             android:summary="@string/pulse_on_new_tracks_summary"
             android:defaultValue="false" />
 
-        <com.android.settingslib.PrimarySwitchPreference
-            android:key="gesture_tap"
-            android:title="@string/ambient_display_tap_screen_title"
-            android:fragment="com.android.settings.gestures.TapScreenGestureSettings"
-            settings:searchable="false"
-            settings:controller="com.android.settings.gestures.TapScreenGesturePreferenceController" />
-
-        <Preference
-            android:key="ambient_display_double_tap"
-            android:title="@string/ambient_display_title"
-            android:fragment="com.android.settings.gestures.DoubleTapScreenSettings"
-            settings:searchable="false"
-            settings:controller="com.android.settings.gestures.DoubleTapScreenPreferenceController" />
-
-        <com.android.settingslib.PrimarySwitchPreference
-            android:key="ambient_display_pick_up"
-            android:title="@string/ambient_display_pickup_title"
-            android:fragment="com.android.settings.gestures.PickupGestureSettings"
-            settings:searchable="false"
-            settings:controller="com.android.settings.gestures.PickupGesturePreferenceController" />
-
         <SwitchPreferenceCompat
             android:key="ambient_display_notification"
             android:title="@string/doze_title"
             android:summary="@string/doze_summary"
             settings:controller="com.android.settings.display.AmbientDisplayNotificationsPreferenceController" />
-
-        <com.android.settingslib.PrimarySwitchPreference
-            android:key="doze_device_settings"
-            android:title="@string/ambient_display_screen_title"
-            android:summary="@string/doze_summary"
-            settings:controller="com.android.settings.display.AmbientDisplaySettingsController">
-            <intent android:action="org.lineageos.settings.device.DOZE_SETTINGS" />
-        </com.android.settingslib.PrimarySwitchPreference>
-
     </PreferenceCategory>
 
     <!-- Work profile settings are at the bottom with high order value to avoid users thinking that
@@ -171,5 +124,56 @@
             settings:searchable="false"/>
 
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="lock_screen_notifications_page_from_lock_screen"
+            android:title="@string/lock_screen_notifs_title"
+            android:fragment="com.android.settings.notification.LockScreenNotificationsPreferencePageFragment"
+            settings:searchable="false"
+            settings:controller="com.android.settings.notification.LockScreenNotificationsPreferencePageController" />
+
+        <Preference
+            android:key="lock_screen_notifications_from_lock_screen"
+            android:title="@string/lock_screen_notifs_title"
+            android:fragment="com.android.settings.notification.ConfigureNotificationSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.notification.LockScreenNotificationsLegacyLinkPreferenceController">
+            <extra android:name=":settings:fragment_args_key" android:value="lock_screen_notifications" />
+        </Preference>
+
+        <Preference
+            android:key="gestures_from_lock_screen"
+            android:title="@string/gesture_preference_title"
+            android:fragment="com.android.settings.gestures.GestureSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.gestures.GesturesSettingPreferenceController" />
+
+        <Preference
+            android:key="face_settings_from_lock_screen"
+            android:title="@string/security_settings_face_preference_title"
+            android:fragment="com.android.settings.biometrics.face.FaceSettings"
+            settings:searchable="false"
+            settings:controller="com.android.settings.biometrics.face.FaceSettingsLinkPreferenceController" />
+
+        <Preference
+            android:key="ambient_display_from_lock_screen"
+            android:title="@string/ambient_display_screen_title"
+            settings:searchable="false"
+            settings:controller="com.android.settings.display.AmbientDisplaySettingsLinkPreferenceController">
+            <intent android:action="org.lineageos.settings.device.DOZE_SETTINGS" />
+        </Preference>
+
+        <Preference
+            android:key="synkaeon_lock_screen_from_lock_screen"
+            android:title="@string/aeonlab_dashboard_title"
+            android:fragment="org.synkaeon.settings.fragments.lockscreen.LockScreen"
+            settings:searchable="false"
+            settings:controller="com.android.settings.display.LockScreenAppearanceLinkPreferenceController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

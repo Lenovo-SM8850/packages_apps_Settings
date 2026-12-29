@@ -72,7 +72,7 @@ public final class PhysicalKeyboardFragment extends DashboardFragment
     private static final String ACCESSIBILITY_SLOW_KEYS = "accessibility_slow_keys";
     private static final String ACCESSIBILITY_STICKY_KEYS = "accessibility_sticky_keys";
     private static final String ACCESSIBILITY_MOUSE_KEYS = "accessibility_mouse_keys";
-    private static final String ACCESSIBILITY_PHYSICAL_KEYBOARD_A11Y = "physical_keyboard_a11y";
+    private static final String RELATED_SETTINGS = "related_settings";
     private static final String KEYBOARD_SHORTCUTS_HELPER = "keyboard_shortcuts_helper";
     private static final String EXTRA_AUTO_SELECTION = "auto_selection";
     public static final String EXTRA_INPUT_DEVICE_IDENTIFIER = "input_device_identifier";
@@ -99,6 +99,8 @@ public final class PhysicalKeyboardFragment extends DashboardFragment
     private PreferenceCategory mKeyboardAssistanceCategory;
     @Nullable
     private PreferenceCategory mKeyboardA11yCategory = null;
+    @Nullable
+    private Preference mRelatedSettings = null;
     @NonNull
     private PreferenceCategory mKeyboardExtrasCategory = null;
     @Nullable
@@ -149,6 +151,7 @@ public final class PhysicalKeyboardFragment extends DashboardFragment
                 findPreference(KEYBOARD_EXTRAS_CATEGORY));
 
         mKeyboardA11yCategory = Objects.requireNonNull(findPreference(KEYBOARD_A11Y_CATEGORY));
+        mRelatedSettings = Objects.requireNonNull(findPreference(RELATED_SETTINGS));
         mAccessibilityBounceKeys = Objects.requireNonNull(
                 mKeyboardA11yCategory.findPreference(ACCESSIBILITY_BOUNCE_KEYS));
         mAccessibilityBounceKeys.setSummary(
@@ -330,6 +333,7 @@ public final class PhysicalKeyboardFragment extends DashboardFragment
 
         Objects.requireNonNull(mKeyboardA11yCategory).setOrder(2);
         preferenceScreen.addPreference(mKeyboardA11yCategory);
+        preferenceScreen.addPreference(Objects.requireNonNull(mRelatedSettings));
         updateAccessibilityStickyKeysSwitch(context);
         updateAccessibilityBounceKeysSwitch(context);
         updateAccessibilitySlowKeysSwitch(context);

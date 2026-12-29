@@ -36,7 +36,7 @@ public class SpeechSettings extends DashboardFragment {
     private static final String TAG = "SpeechSettings";
     private static final String KEY_SPEECH_CATEGORY = "speech_category";
     private static final String KEY_ON_DEVICE_RECOGNITION = "on_device_recognition_settings";
-    private static final String KEY_TEXT_TO_SPEECH = "tts_settings_summary";
+    private static final String KEY_TEXT_TO_SPEECH = "tts_from_speech_settings";
 
     @Override
     protected int getPreferenceScreenResId() {
@@ -71,7 +71,7 @@ public class SpeechSettings extends DashboardFragment {
         controllers.add(defaultVoiceInputPreferenceController);
         controllers.add(ttsPreferenceController);
         List<AbstractPreferenceController> speechCategoryChildren = new ArrayList<>(
-                List.of(defaultVoiceInputPreferenceController, ttsPreferenceController));
+                List.of(defaultVoiceInputPreferenceController));
 
         if (onDeviceRecognitionPreferenceController.isAvailable()) {
             controllers.add(onDeviceRecognitionPreferenceController);

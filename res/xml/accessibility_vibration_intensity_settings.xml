@@ -16,6 +16,7 @@
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/accessibility_vibration_settings_title">
 
@@ -113,5 +114,23 @@
             android:defaultValue="false" />
 
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="quick_settings_from_vibration"
+            android:title="@string/quick_settings_title"
+            android:fragment="org.synkaeon.settings.fragments.quicksettings.QuickSettings"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="synkaeon_lock_screen_from_vibration"
+            android:title="@string/lock_screen_title"
+            android:fragment="org.synkaeon.settings.fragments.lockscreen.LockScreen"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

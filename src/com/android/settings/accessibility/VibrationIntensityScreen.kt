@@ -66,7 +66,7 @@ open class VibrationIntensityScreen : PreferenceScreenMixin, PreferenceAvailabil
         context.hasVibrator && context.getSupportedVibrationIntensityLevels() > 1
 
     override val highlightMenuKey
-        get() = R.string.menu_key_accessibility
+        get() = R.string.menu_key_sound
 
     override fun hasCompleteHierarchy() = false
 

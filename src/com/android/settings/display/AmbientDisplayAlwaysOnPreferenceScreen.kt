@@ -19,6 +19,7 @@ import android.app.settings.SettingsEnums
 import android.app.settings.SettingsEnums.ACTION_AMBIENT_DISPLAY_ALWAYS_ON
 import android.content.Context
 import android.hardware.display.AmbientDisplayConfiguration
+import android.os.Bundle
 import android.os.SystemProperties
 import android.os.UserHandle
 import android.os.UserManager
@@ -69,6 +70,7 @@ import com.android.systemui.shared.Flags.aodInactivityDetection
 import kotlinx.coroutines.CoroutineScope
 import org.synkaeon.settings.fragments.lockscreen.AodImageSettings
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+import org.synkaeon.settings.utils.RelatedLinks
 
 // LINT.IfChange
 /**
@@ -242,6 +244,13 @@ class AmbientDisplayAlwaysOnActivity :
 class AmbientPreferenceFragment : CatalystFragment() {
     override fun getPreferenceScreenBindingKey(context: Context): String {
         return AmbientDisplayAlwaysOnPreferenceScreen.KEY
+    }
+
+    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+        super.onCreatePreferences(savedInstanceState, rootKey)
+        // The page is built from its metadata; the links come on top of it.
+        addPreferencesFromResource(R.xml.always_on_display_related)
+        RelatedLinks.update(this)
     }
 }
 

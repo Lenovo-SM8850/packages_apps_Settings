@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto">
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="qs_panel_style_from_shade_panels"
+            android:title="@string/qs_panel_style_title"
+            android:fragment="org.synkaeon.settings.fragments.quicksettings.QsPanelStyleSettings"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="columns_rows_from_shade_panels"
+            android:title="@string/quick_settings_layout_columns_rows_title"
+            android:fragment="org.synkaeon.settings.fragments.quicksettings.LayoutSettings"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="glass_blur_from_shade_panels"
+            android:title="@string/glass_blur_title"
+            android:fragment="org.synkaeon.settings.fragments.themes.GlassBlurSettings"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
+</PreferenceScreen>

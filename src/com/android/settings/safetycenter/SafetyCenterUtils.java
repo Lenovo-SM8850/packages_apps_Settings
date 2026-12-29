@@ -120,10 +120,13 @@ public final class SafetyCenterUtils {
                 "privacy_lock_screen_work_profile_notifications",
                 WORK_PROFILE_LOCKED_NOTIFICATION_TITLE,
                 R.string.locked_work_profile_notification_title);
-        dashboardFragment.replaceEnterpriseStringTitle(
-                "interact_across_profiles_privacy",
-                CONNECTED_WORK_AND_PERSONAL_APPS_TITLE,
-                R.string.interact_across_profiles_title);
+        for (String key : new String[] {"interact_across_profiles_from_more_security",
+                "interact_across_profiles_from_privacy_dashboard"}) {
+            dashboardFragment.replaceEnterpriseStringTitle(
+                    key,
+                    CONNECTED_WORK_AND_PERSONAL_APPS_TITLE,
+                    R.string.interact_across_profiles_title);
+        }
         dashboardFragment.replaceEnterpriseStringTitle(
                 "privacy_work_profile_notifications_category",
                 WORK_PROFILE_NOTIFICATIONS_SECTION_HEADER,
@@ -153,8 +156,11 @@ public final class SafetyCenterUtils {
                 "fingerprint_settings_profile",
                 FINGERPRINT_FOR_WORK,
                 R.string.security_settings_work_fingerprint_preference_title);
-        dashboardFragment.replaceEnterpriseStringTitle(
-                "manage_device_admin", MANAGE_DEVICE_ADMIN_APPS, R.string.manage_device_admin);
+        for (String key : new String[] {"device_administrators_from_more_security",
+                "device_administrators_from_advanced_security"}) {
+            dashboardFragment.replaceEnterpriseStringTitle(
+                    key, MANAGE_DEVICE_ADMIN_APPS, R.string.manage_device_admin);
+        }
         dashboardFragment.replaceEnterpriseStringTitle(
                 "security_category_profile",
                 WORK_PROFILE_SECURITY_TITLE,

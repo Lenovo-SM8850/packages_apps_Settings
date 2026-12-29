@@ -30,8 +30,6 @@ import android.content.Context;
 
 import com.android.internal.widget.LockPatternUtils;
 import com.android.settings.display.AmbientDisplayNotificationsPreferenceController;
-import com.android.settings.gestures.DoubleTapScreenPreferenceController;
-import com.android.settings.gestures.PickupGesturePreferenceController;
 import com.android.settings.testutils.FakeFeatureFactory;
 import com.android.settings.testutils.XmlTestUtils;
 import com.android.settings.testutils.shadow.ShadowLockPatternUtils;
@@ -75,7 +73,7 @@ public class LockscreenDashboardFragmentTest {
         List<String> keys = XmlTestUtils.getKeysFromPreferenceXml(RuntimeEnvironment.application,
                 mTestFragment.getPreferenceScreenResId());
 
-        assertThat(keys).containsAtLeast(LockscreenDashboardFragment.KEY_LOCK_SCREEN_NOTIFICATON,
+        assertThat(keys).containsAtLeast(
                 LockscreenDashboardFragment.KEY_LOCK_SCREEN_NOTIFICATON_WORK_PROFILE,
                 LockscreenDashboardFragment.KEY_LOCK_SCREEN_NOTIFICATON_WORK_PROFILE_HEADER);
     }
@@ -86,26 +84,6 @@ public class LockscreenDashboardFragmentTest {
                 new AmbientDisplayNotificationsPreferenceController(mContext, "key"));
         doReturn(controller).when(mTestFragment).use(
                 AmbientDisplayNotificationsPreferenceController.class);
-
-        mTestFragment.onAttach(mContext);
-        verify(controller).setConfig(any());
-    }
-
-    @Test
-    public void onAttach_doubleTap_shouldInvokeSetters() {
-        final DoubleTapScreenPreferenceController controller = spy(
-                new DoubleTapScreenPreferenceController(mContext, "key"));
-        doReturn(controller).when(mTestFragment).use(DoubleTapScreenPreferenceController.class);
-
-        mTestFragment.onAttach(mContext);
-        verify(controller).setConfig(any());
-    }
-
-    @Test
-    public void onAttach_pickUp_shouldInvokeSetters() {
-        final PickupGesturePreferenceController controller = spy(
-                new PickupGesturePreferenceController(mContext, "key"));
-        doReturn(controller).when(mTestFragment).use(PickupGesturePreferenceController.class);
 
         mTestFragment.onAttach(mContext);
         verify(controller).setConfig(any());

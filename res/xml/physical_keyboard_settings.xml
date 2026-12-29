@@ -39,12 +39,6 @@
             android:defaultValue="false"
             android:fragment="com.android.settings.inputmethod.KeyboardRepeatKeysMainFragment"
             settings:controller="com.android.settings.inputmethod.KeyboardRepeatKeysController" />
-
-        <Preference
-            android:key="physical_keyboard_a11y"
-            android:title="@string/keyboard_a11y_settings"
-            android:summary="@string/keyboard_a11y_settings_summary"
-            android:fragment="com.android.settings.inputmethod.PhysicalKeyboardA11yFragment" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -89,5 +83,17 @@
         </lineageos.preference.RemotePreference>
 
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="physical_keyboard_a11y_from_physical_keyboard"
+            android:title="@string/keyboard_a11y_settings"
+            android:fragment="com.android.settings.inputmethod.PhysicalKeyboardA11yFragment"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

@@ -85,12 +85,17 @@
         settings:safetySource="AndroidWearUnlock"
         settings:profile="work_profile" />
 
-    <com.android.settingslib.RestrictedSwitchPreference
-        android:key="lockscreen_privacy_tiles_switch"
-        android:featureFlag="com.android.settingslib.flags.qs_global_lock"
-        android:title="@string/lockscreen_privacy_tiles_switch_title"
-        android:summary="@string/lockscreen_privacy_tiles_switch_summary"
-        android:order="100"
-        settings:controller="com.android.settings.display.LockscreenTileAccessPreferenceController" />
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="lockscreen_from_device_unlock"
+            android:title="@string/lockscreen_settings_title"
+            android:fragment="com.android.settings.security.LockscreenDashboardFragment"
+            settings:searchable="false"
+            settings:controller="com.android.settings.security.screenlock.LockScreenPreferenceController" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

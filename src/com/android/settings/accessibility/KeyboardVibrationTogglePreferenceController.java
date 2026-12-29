@@ -153,7 +153,7 @@ public class KeyboardVibrationTogglePreferenceController extends TogglePreferenc
 
     @Override
     public int getSliceHighlightMenuRes() {
-        return R.string.menu_key_accessibility;
+        return R.string.menu_key_sound;
     }
 
     private boolean isPreferenceEnabled() {
