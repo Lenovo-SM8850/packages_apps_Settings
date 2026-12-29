@@ -190,7 +190,8 @@ public class ModelPageController extends BasePreferenceController {
         }
     }
 
-    private boolean isOfficialBuild() {
+    /** Whether this is an official build, which the OTA repository can name a maintainer for. */
+    public static boolean isOfficialBuild() {
         return "Official".equalsIgnoreCase(
                 SystemProperties.get("ro.synkaeon.build.type", ""));
     }
@@ -1140,19 +1141,35 @@ public class ModelPageController extends BasePreferenceController {
         showMaintainerCard(layoutPref, null, summary, donateUrl);
     }
 
+    /**
+     * What the OTA repository says about an official build, or null. Reads the same cache as
+     * this page and may use the network, so don't call it from the main thread.
+     */
+    public static OtaEntry findOfficialOtaData(Context context) {
+        final ModelPageController controller = new ModelPageController(context, TAG);
+        try {
+            if (!isOfficialBuild()) return null;
+            return controller.findOtaData(SystemProperties.get("ro.product.device", ""));
+        } finally {
+            controller.mExecutor.shutdown();
+        }
+    }
+
+    private OtaEntry findOtaData(String codename) {
+        for (String branch : OTA_BRANCHES) {
+            for (String candidate : getCodenameCandidates(codename)) {
+                final OtaEntry data = resolveOtaData(branch, candidate);
+                if (data != null) return data;
+            }
+        }
+        return null;
+    }
+
     private void fetchOtaDataAndShow(LayoutPreference layoutPref, String codename) {
         mExecutor.execute(() -> {
             if (mDestroyed) return;
 
-            OtaEntry data = null;
-
-            outer:
-            for (String branch : OTA_BRANCHES) {
-                for (String candidate : getCodenameCandidates(codename)) {
-                    data = resolveOtaData(branch, candidate);
-                    if (data != null) break outer;
-                }
-            }
+            OtaEntry data = findOtaData(codename);
 
             // OEM fallback for unofficial devices
             final String oemRaw;

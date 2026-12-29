@@ -33,10 +33,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,19 +46,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.preference.Preference
 import com.android.settings.R
+import com.android.settings.deviceinfo.hardwareinfo.ModelPageController
 import com.android.settingslib.metadata.PreferenceAvailabilityProvider
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.UI_ONLY_PREFERENCE
 import com.android.settingslib.metadata.preferencesapi.Stability
 import com.android.settingslib.preference.PreferenceBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.synkaeon.settings.fragments.about.GithubAvatarLoader
+import org.synkaeon.settings.utils.OtaEntry
 import org.synkaeon.settings.utils.UrlUtils
 
 /**
  * Who maintains this build. The name comes from the build_maintainer_summary overlay, as on the
  * model page, the page that a tap opens from build_maintainer_url and the picture from the drawable
- * build_maintainer_image. Without a name the card is hidden, without a link it is not clickable.
- * Without a picture it shows the one of the GitHub profile in the link, else the initial.
+ * build_maintainer_image. Official builds use the name and the GitHub user in the OTA repository,
+ * as the model page does, for what the overlay leaves out. Without a name the card is hidden,
+ * without a link it is not clickable. Without a picture it shows the one of the GitHub profile,
+ * else the initial.
  */
 class BuildMaintainerPreference :
     PreferenceMetadata, PreferenceAvailabilityProvider, PreferenceBinding {
@@ -79,16 +87,18 @@ class BuildMaintainerPreference :
 
     override fun getAvailabilityStability() = Stability.STABLE_UNTIL_APK_UPDATE
 
-    override fun isAvailable(context: Context) = context.maintainerName() != null
+    // The name of an official build may take the network, the card stays empty without it
+    override fun isAvailable(context: Context) =
+        context.maintainerName() != null || ModelPageController.isOfficialBuild()
 
     override fun createWidget(context: Context): Preference {
-        val name = context.maintainerName().orEmpty()
+        val name = context.maintainerName()
         val url =
             context.getString(R.string.build_maintainer_url).trim().takeIf {
                 UrlUtils.isValidHttpUrl(it)
             }
         return composePreference(context, R.id.build_maintainer) {
-            MaintainerCard(name, url, onOpen = { url?.let { context.openLink(it) } })
+            MaintainerCard(name, url, onOpen = { context.openLink(it) })
         }
     }
 
@@ -114,8 +124,20 @@ class BuildMaintainerPreference :
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun MaintainerCard(name: String, url: String?, onOpen: () -> Unit) {
+private fun MaintainerCard(overlayName: String?, overlayUrl: String?, onOpen: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    val overlayUser = githubUser(overlayUrl)
+    val otaData by
+        produceState<OtaEntry?>(null) {
+            if (overlayName == null || overlayUser == null) {
+                value =
+                    withContext(Dispatchers.IO) { ModelPageController.findOfficialOtaData(context) }
+            }
+        }
+    val name = overlayName ?: otaData?.maintainer?.ifEmpty { null } ?: return
+    val user = overlayUser ?: otaData?.github?.ifEmpty { null }
+    val url = overlayUrl ?: UrlUtils.buildGithubUrl(user)
     val interactions = remember { MutableInteractionSource() }
     val pressed by interactions.collectIsPressedAsState()
     val radius by
@@ -126,14 +148,14 @@ private fun MaintainerCard(name: String, url: String?, onOpen: () -> Unit) {
         )
     val modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp)
     val shape = RoundedCornerShape(radius.coerceAtLeast(0.dp))
-    val content = @Composable { MaintainerRow(name, url) }
+    val content = @Composable { MaintainerRow(name, user, hasLink = url != null) }
     if (url == null) {
         Surface(modifier, shape, colors.primaryContainer, colors.onPrimaryContainer) {
             content()
         }
     } else {
         Surface(
-            onClick = onOpen,
+            onClick = { onOpen(url) },
             modifier = modifier,
             shape = shape,
             color = colors.primaryContainer,
@@ -147,7 +169,7 @@ private fun MaintainerCard(name: String, url: String?, onOpen: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun MaintainerRow(name: String, url: String?) {
+private fun MaintainerRow(name: String, user: String?, hasLink: Boolean) {
     val colors = MaterialTheme.colorScheme
     Row(
         modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -171,14 +193,16 @@ private fun MaintainerRow(name: String, url: String?) {
                 factory = { context ->
                     ImageView(context).apply {
                         scaleType = ImageView.ScaleType.CENTER_CROP
-                        val image = context.getDrawable(R.drawable.build_maintainer_image)
-                        // The default is a plain color, which means that no overlay sets it
-                        if (image != null && image !is ColorDrawable) {
-                            setImageDrawable(image)
-                        } else {
-                            GithubAvatarLoader.getInstance()
-                                .loadIntoImageView(context, this, githubUser(url))
-                        }
+                    }
+                },
+                update = { view ->
+                    val image = view.context.getDrawable(R.drawable.build_maintainer_image)
+                    // The default is a plain color, which means that no overlay sets it
+                    if (image != null && image !is ColorDrawable) {
+                        view.setImageDrawable(image)
+                    } else {
+                        GithubAvatarLoader.getInstance()
+                            .loadIntoImageView(view.context, view, user)
                     }
                 },
                 modifier = Modifier.fillMaxSize(),
@@ -197,7 +221,7 @@ private fun MaintainerRow(name: String, url: String?) {
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        if (url != null) {
+        if (hasLink) {
             Box(
                 modifier = Modifier.size(40.dp).background(colors.primary, CircleShape),
                 contentAlignment = Alignment.Center,
