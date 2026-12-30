@@ -8,19 +8,24 @@ package com.android.settings.deviceinfo.firmwareversion
 import android.graphics.Path
 import androidx.core.graphics.PathParser
 
-/** The letters of the Synkaeon logo, without its plate, to draw them in the colors of a page. */
+/** The letters and the outline of the Synkaeon logo, to draw them in the colors of a page. */
 internal object SynkaeonWordmark {
     const val LEFT = 38.8f
     const val TOP = 15f
     const val WIDTH = 739.8f
     const val HEIGHT = 100f
 
+    val outline: Path by lazy { parse(OUTLINE) }
     val synk: Path by lazy { parse(SYNK) }
     val aeon: Path by lazy { parse(AEON) }
 
     private fun parse(data: String): Path =
         PathParser.createPathFromPathData(data).apply { fillType = Path.FillType.EVEN_ODD }
 
+    private const val OUTLINE =
+        "M66.8 69.3L0 130L132 130L164 104.8L157.3 130L763.3 130L798.2 0L541.4 0L523.6 14.1" +
+        "L513.2 0L102.4 0L73.9 23.2L63 64.2ZM130.6 126L171 94.2L162.5 126L760.3 126L793 4" +
+        "L542.8 4L522.8 19.8L511.2 4L103.8 4L77.5 25.3L67.4 63.3L72.2 69.9L10.4 126Z"
     private const val SYNK =
         "M107.6 15L87.3 31L79.3 61L91 77L125 77L121.3 91L65.3 91L38.8 115L126.8 115" +
         "L147.1 99L155.2 69L143.4 53L109.4 53L113.2 39L161.2 39L175.7 25.8L166.3 61" +

@@ -3,18 +3,15 @@
      SPDX-FileCopyrightText: Synkaeon
      SPDX-License-Identifier: Apache-2.0
 -->
-<!-- LayoutPreference drops the size of the root view, so size the logo inside it. -->
+<!-- LayoutPreference drops the size of the root view, so size the banner inside it. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingTop="12dp"
-    android:paddingBottom="20dp">
+    android:paddingTop="8dp"
+    android:paddingBottom="16dp">
 
     <com.android.settings.deviceinfo.firmwareversion.SynkaeonLogoView
-        android:layout_width="320dp"
-        android:layout_height="52dp"
-        android:layout_gravity="center_horizontal"
-        android:contentDescription="@null"
-        android:scaleType="fitCenter"
-        android:src="@drawable/synkaeon_logo" />
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal" />
 </FrameLayout>
