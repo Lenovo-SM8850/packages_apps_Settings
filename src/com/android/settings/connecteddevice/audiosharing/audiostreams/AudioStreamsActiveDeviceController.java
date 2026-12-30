@@ -17,6 +17,9 @@
 package com.android.settings.connecteddevice.audiosharing.audiostreams;
 
 import android.content.Context;
+import android.content.Intent;
+import android.provider.Settings;
+import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -49,6 +52,16 @@ public class AudioStreamsActiveDeviceController extends BasePreferenceController
     @Override
     public int getAvailabilityStatus() {
         return AVAILABLE;
+    }
+
+    @Override
+    public boolean handlePreferenceTreeClick(@NonNull Preference preference) {
+        if (!TextUtils.equals(preference.getKey(), getPreferenceKey())) {
+            return false;
+        }
+        preference.getContext().startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)
+                .setPackage(mContext.getPackageName()));
+        return true;
     }
 
     @Override
