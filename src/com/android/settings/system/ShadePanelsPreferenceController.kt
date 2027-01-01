@@ -64,6 +64,24 @@ class ShadePanelsPreferenceController(context: Context, key: String) :
             return Settings.Secure.putInt(this, Settings.Secure.DUAL_SHADE, if (enable) ON else OFF)
         }
 
+        /** Retrieve whether Quick Settings use the whole width in landscape. */
+        fun ContentResolver.isFullWidthLandscapeEnabled(): Boolean {
+            return Settings.Secure.getInt(
+                this,
+                Settings.Secure.DUAL_SHADE_FULL_WIDTH_LANDSCAPE,
+                ON,
+            ) == ON
+        }
+
+        /** Persist whether Quick Settings use the whole width in landscape. */
+        fun ContentResolver.setFullWidthLandscapeEnabled(enable: Boolean): Boolean {
+            return Settings.Secure.putInt(
+                this,
+                Settings.Secure.DUAL_SHADE_FULL_WIDTH_LANDSCAPE,
+                if (enable) ON else OFF,
+            )
+        }
+
         /** Whether the Dual Shade feature is available on this device. */
         @JvmStatic
         fun isDualShadeAvailable(context: Context): Boolean {
