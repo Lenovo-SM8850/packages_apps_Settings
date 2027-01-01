@@ -13135,6 +13135,15 @@
     <!-- Summary text for the combined panels mode. In this mode, notifications and Quick Settings are shown a single panel, opened by swiping down from the top edge of the screen. In the past this used to be the only mode, so it is also referred to as "classic" mode. [CHAR_LIMIT=NONE] -->
     <string name="shade_panels_combined_summary">Swipe down from the top of your screen to access the classic panel that combines notifications and Quick Settings.</string>
 
+    <!-- Summary text for the separate panels mode while the switch that swaps the sides of the panels is on. Same as shade_panels_separate_summary with the sides exchanged, in right-to-left languages too. [CHAR_LIMIT=NONE] -->
+    <string name="shade_panels_separate_swapped_summary">Swipe down from the top left to open Quick Settings. Swipe down from the top right to open notifications.</string>
+
+    <!-- Title of a switch shown with the separate panels mode. When on, Quick Settings open from the top left and notifications from the top right, instead of the other way round. In right-to-left languages exchange left and right. [CHAR LIMIT=NONE] -->
+    <string name="shade_panels_swap_sides_title">Swap sides</string>
+
+    <!-- Summary of the switch that exchanges the sides of the separate panels. In right-to-left languages exchange left and right. [CHAR LIMIT=NONE] -->
+    <string name="shade_panels_swap_sides_summary">Quick Settings on the left, notifications on the right</string>
+
     <!-- Title of a switch shown with the separate panels mode. When on, Quick Settings use the whole width of the screen while the device is in landscape. [CHAR LIMIT=NONE] -->
     <string name="shade_panels_full_width_landscape_title">Full width in landscape</string>
 
