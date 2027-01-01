@@ -24,6 +24,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 
+import com.android.internal.util.synkaeon.RecentsProviderUtils;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
@@ -62,8 +63,8 @@ public class SystemNavigationPreferenceController extends BasePreferenceControll
         }
 
         // Skip if the recents component is not defined
-        final ComponentName recentsComponentName = ComponentName.unflattenFromString(
-                context.getString(com.android.internal.R.string.config_recentsComponentName));
+        final ComponentName recentsComponentName =
+                RecentsProviderUtils.getEffectiveRecentsComponent(context);
         if (recentsComponentName == null) {
             return false;
         }
@@ -71,8 +72,10 @@ public class SystemNavigationPreferenceController extends BasePreferenceControll
         // Skip if the overview proxy service exists
         final Intent quickStepIntent = new Intent(ACTION_QUICKSTEP)
                 .setPackage(recentsComponentName.getPackageName());
-        if (context.getPackageManager().resolveService(quickStepIntent,
-                PackageManager.MATCH_SYSTEM_ONLY) == null) {
+        if (context.getPackageManager().resolveService(
+                quickStepIntent,
+                RecentsProviderUtils.getQuickstepResolveFlags(
+                        recentsComponentName.getPackageName())) == null) {
             return false;
         }
 
