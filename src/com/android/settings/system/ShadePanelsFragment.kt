@@ -28,14 +28,17 @@ import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settings.support.actionbar.HelpResourceProvider
 import com.android.settings.system.ShadePanelsPreferenceController.Companion.isDualShadeEnabled
 import com.android.settings.system.ShadePanelsPreferenceController.Companion.isFullWidthLandscapeEnabled
+import com.android.settings.system.ShadePanelsPreferenceController.Companion.isSwapSidesEnabled
 import com.android.settings.system.ShadePanelsPreferenceController.Companion.setDualShadeEnabled
 import com.android.settings.system.ShadePanelsPreferenceController.Companion.setFullWidthLandscapeEnabled
+import com.android.settings.system.ShadePanelsPreferenceController.Companion.setSwapSidesEnabled
 import com.android.settings.utils.CandidateInfoExtra
 import com.android.settings.widget.RadioButtonPickerFragment
 import com.android.settingslib.search.SearchIndexable
 import com.android.settingslib.search.SearchIndexableRaw
 import com.android.settingslib.widget.CandidateInfo
 import com.android.settingslib.widget.FooterPreference
+import com.android.settingslib.widget.IllustrationPreference
 import com.android.settingslib.widget.SelectorWithWidgetPreference
 
 /**
@@ -64,7 +67,7 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
             // Separate panels option (aka Dual Shade)
             CandidateInfoExtra(
                 context.getText(R.string.shade_panels_separate_title),
-                context.getText(R.string.shade_panels_separate_summary),
+                getSeparateSummary(context),
                 KEY_DUAL_SHADE_PREFERENCE,
                 true
             ),
@@ -83,6 +86,9 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
         val context = requireContext()
         // The switches go below the option they belong to, in line with its text.
         val group = findPreference<SelectorWithWidgetPreference>(KEY_DUAL_SHADE_PREFERENCE)?.parent
+        if (context.contentResolver.isDualShadeEnabled()) {
+            group?.addPreference(createSwapSidesPreference(group.context))
+        }
         if (isFullWidthLandscapeShown(context)) {
             group?.addPreference(createFullWidthLandscapePreference(group.context))
         }
@@ -98,6 +104,26 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
             )
         }
     }
+
+    private fun createSwapSidesPreference(context: Context) =
+        SwitchPreferenceCompat(context).apply {
+            key = KEY_SWAP_SIDES_PREFERENCE
+            title = context.getText(R.string.shade_panels_swap_sides_title)
+            summary = context.getText(R.string.shade_panels_swap_sides_summary)
+            order = ORDER_SWAP_SIDES
+            isIconSpaceReserved = true
+            isPersistent = false
+            isChecked = context.contentResolver.isSwapSidesEnabled()
+            setOnPreferenceChangeListener { _, value ->
+                context.contentResolver.setSwapSidesEnabled(value as Boolean).also {
+                    // The illustration and the summary of the separate panels name the sides.
+                    setIllustrationForSelection(getDefaultKey())
+                    updateShownIllustration()
+                    findPreference<SelectorWithWidgetPreference>(KEY_DUAL_SHADE_PREFERENCE)
+                        ?.setSummary(getSeparateSummary(context))
+                }
+            }
+        }
 
     private fun createFullWidthLandscapePreference(context: Context) =
         SwitchPreferenceCompat(context).apply {
@@ -151,20 +177,32 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
     }
 
     private fun setIllustrationForSelection(selectedKey: String) {
+        setIllustration(getIllustration(selectedKey), IllustrationType.LOTTIE_ANIMATION)
+    }
+
+    /** Exchanges the illustration in place, as [setIllustration] is for the next update only. */
+    private fun updateShownIllustration() {
+        (0 until preferenceScreen.preferenceCount)
+            .map { preferenceScreen.getPreference(it) }
+            .filterIsInstance<IllustrationPreference>()
+            .firstOrNull()
+            ?.lottieAnimationResId = getIllustration(getDefaultKey())
+    }
+
+    private fun getIllustration(selectedKey: String): Int {
         val configuration = requireContext().getResources().getConfiguration()
         val isRtl = configuration.getLayoutDirection() == LAYOUT_DIRECTION_RTL
-        setIllustration(
-            when (selectedKey) {
-                KEY_DUAL_SHADE_PREFERENCE ->
-                    if (isRtl) R.raw.lottie_shade_panels_separate_rtl
-                    else R.raw.lottie_shade_panels_separate_ltr
-                KEY_SINGLE_SHADE_PREFERENCE ->
-                    if (isRtl) R.raw.lottie_shade_panels_combined_rtl
-                    else R.raw.lottie_shade_panels_combined_ltr
-                else -> 0 // Indicate no specific animation for unknown keys
-            },
-            IllustrationType.LOTTIE_ANIMATION
-        )
+        return when (selectedKey) {
+            KEY_DUAL_SHADE_PREFERENCE ->
+                // The illustrations of the two layout directions mirror each other.
+                if (isRtl != requireContext().contentResolver.isSwapSidesEnabled())
+                    R.raw.lottie_shade_panels_separate_rtl
+                else R.raw.lottie_shade_panels_separate_ltr
+            KEY_SINGLE_SHADE_PREFERENCE ->
+                if (isRtl) R.raw.lottie_shade_panels_combined_rtl
+                else R.raw.lottie_shade_panels_combined_ltr
+            else -> 0 // Indicate no specific animation for unknown keys
+        }
     }
 
     companion object {
@@ -175,9 +213,22 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
         @VisibleForTesting
         const val KEY_FULL_WIDTH_LANDSCAPE_PREFERENCE = "dual_shade_full_width_landscape"
 
+        @VisibleForTesting
+        const val KEY_SWAP_SIDES_PREFERENCE = "dual_shade_swap_sides"
+
         private const val ORDER_SEPARATE = 0
-        private const val ORDER_FULL_WIDTH_LANDSCAPE = 1
-        private const val ORDER_COMBINED = 2
+        private const val ORDER_SWAP_SIDES = 1
+        private const val ORDER_FULL_WIDTH_LANDSCAPE = 2
+        private const val ORDER_COMBINED = 3
+
+        private fun getSeparateSummary(context: Context): CharSequence =
+            context.getText(
+                if (context.contentResolver.isSwapSidesEnabled()) {
+                    R.string.shade_panels_separate_swapped_summary
+                } else {
+                    R.string.shade_panels_separate_summary
+                }
+            )
 
         /** Only separate panels use the setting, and large screens that don't fold ignore it. */
         private fun isFullWidthLandscapeShown(context: Context): Boolean =
@@ -197,11 +248,6 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
                 override fun getRawDataToIndex(context: Context, enabled: Boolean): List<SearchIndexableRaw> {
                     return listOf(
                         SearchIndexableRaw(context).apply {
-                            title = context.getString(R.string.shade_panels_separate_title)
-                            summaryOn = context.getString(R.string.shade_panels_separate_summary)
-                            key = KEY_DUAL_SHADE_PREFERENCE
-                        },
-                        SearchIndexableRaw(context).apply {
                             title = context.getString(R.string.shade_panels_combined_title)
                             summaryOn = context.getString(R.string.shade_panels_combined_summary)
                             key = KEY_SINGLE_SHADE_PREFERENCE
@@ -209,7 +255,8 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
                     )
                 }
 
-                // The switches come and go with the choice of the panels.
+                // The switches come and go with the choice of the panels, and the summary of the
+                // separate panels names their sides.
                 override fun getDynamicRawDataToIndex(
                     context: Context,
                     enabled: Boolean,
@@ -217,6 +264,21 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
                     val rawData = super.getDynamicRawDataToIndex(context, enabled)
                     if (!isPageSearchEnabled(context)) return rawData
                     return rawData + listOfNotNull(
+                        SearchIndexableRaw(context).apply {
+                            title = context.getString(R.string.shade_panels_separate_title)
+                            summaryOn = getSeparateSummary(context).toString()
+                            key = KEY_DUAL_SHADE_PREFERENCE
+                        },
+                        if (context.contentResolver.isDualShadeEnabled()) {
+                            SearchIndexableRaw(context).apply {
+                                title = context.getString(R.string.shade_panels_swap_sides_title)
+                                summaryOn =
+                                    context.getString(R.string.shade_panels_swap_sides_summary)
+                                key = KEY_SWAP_SIDES_PREFERENCE
+                            }
+                        } else {
+                            null
+                        },
                         if (isFullWidthLandscapeShown(context)) {
                             SearchIndexableRaw(context).apply {
                                 title = context.getString(

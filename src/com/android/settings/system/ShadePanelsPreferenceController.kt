@@ -82,6 +82,20 @@ class ShadePanelsPreferenceController(context: Context, key: String) :
             )
         }
 
+        /** Retrieve whether Quick Settings and notifications change sides. */
+        fun ContentResolver.isSwapSidesEnabled(): Boolean {
+            return Settings.Secure.getInt(this, Settings.Secure.DUAL_SHADE_SWAP_SIDES, OFF) == ON
+        }
+
+        /** Persist whether Quick Settings and notifications change sides. */
+        fun ContentResolver.setSwapSidesEnabled(enable: Boolean): Boolean {
+            return Settings.Secure.putInt(
+                this,
+                Settings.Secure.DUAL_SHADE_SWAP_SIDES,
+                if (enable) ON else OFF,
+            )
+        }
+
         /** Whether the Dual Shade feature is available on this device. */
         @JvmStatic
         fun isDualShadeAvailable(context: Context): Boolean {

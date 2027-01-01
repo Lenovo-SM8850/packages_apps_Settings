@@ -31,6 +31,7 @@ import com.android.settings.R
 import com.android.settings.system.ShadePanelsFragment.Companion.KEY_DUAL_SHADE_PREFERENCE
 import com.android.settings.system.ShadePanelsFragment.Companion.KEY_FULL_WIDTH_LANDSCAPE_PREFERENCE
 import com.android.settings.system.ShadePanelsFragment.Companion.KEY_SINGLE_SHADE_PREFERENCE
+import com.android.settings.system.ShadePanelsFragment.Companion.KEY_SWAP_SIDES_PREFERENCE
 import com.android.settingslib.preference.PreferenceFragment
 import com.android.settingslib.widget.SelectorWithWidgetPreference
 import com.android.systemui.Flags
@@ -128,6 +129,39 @@ class ShadePanelsFragmentTest {
 
     @Test
     @EnableFlags(Flags.FLAG_SCENE_CONTAINER)
+    fun swapSides_dualShade_isShownOffByDefaultAndUpdatesSummary() {
+        launchFragment(dualShadeEnabled = true)
+        fragmentScenario.onFragment { fragment ->
+            val switch = checkNotNull(fragment.findSwapSidesSwitch())
+            val separate = checkNotNull(fragment.findRadioButton(KEY_DUAL_SHADE_PREFERENCE))
+            assertThat(switch.isChecked).isFalse()
+
+            switch.performClick()
+
+            assertThat(
+                    Settings.Secure.getInt(
+                        context.contentResolver,
+                        Settings.Secure.DUAL_SHADE_SWAP_SIDES,
+                        -1,
+                    )
+                )
+                .isEqualTo(1)
+            assertThat(separate.summary.toString())
+                .isEqualTo(context.getString(R.string.shade_panels_separate_swapped_summary))
+        }
+    }
+
+    @Test
+    @EnableFlags(Flags.FLAG_SCENE_CONTAINER)
+    fun swapSides_singleShade_isAbsent() {
+        launchFragment(dualShadeEnabled = false)
+        fragmentScenario.onFragment { fragment ->
+            assertThat(fragment.findSwapSidesSwitch()).isNull()
+        }
+    }
+
+    @Test
+    @EnableFlags(Flags.FLAG_SCENE_CONTAINER)
     @Config(qualifiers = "w360dp-h640dp")
     fun fullWidthLandscape_singleShade_isAbsent() {
         launchFragment(dualShadeEnabled = true)
@@ -155,6 +189,7 @@ class ShadePanelsFragmentTest {
             assertThat((0 until group.preferenceCount).map { group.getPreference(it).key })
                 .containsExactly(
                     KEY_DUAL_SHADE_PREFERENCE,
+                    KEY_SWAP_SIDES_PREFERENCE,
                     KEY_FULL_WIDTH_LANDSCAPE_PREFERENCE,
                     KEY_SINGLE_SHADE_PREFERENCE,
                 )
@@ -194,6 +229,33 @@ class ShadePanelsFragmentTest {
         assertThat(nonIndexableKeys).containsAtLeastElementsIn(allKeys)
     }
 
+    @Test
+    @EnableFlags(Flags.FLAG_SCENE_CONTAINER, Flags.FLAG_DUAL_SHADE)
+    @Config(qualifiers = "w360dp-h640dp")
+    fun searchIndexProvider_switches_areIndexedWithDualShadeOnly() {
+        setDualShadeSetting(1)
+        assertThat(dynamicSearchKeys())
+            .containsExactly(
+                KEY_DUAL_SHADE_PREFERENCE,
+                KEY_SWAP_SIDES_PREFERENCE,
+                KEY_FULL_WIDTH_LANDSCAPE_PREFERENCE,
+            )
+
+        setDualShadeSetting(0)
+        assertThat(dynamicSearchKeys()).containsExactly(KEY_DUAL_SHADE_PREFERENCE)
+    }
+
+    private fun setDualShadeSetting(value: Int) {
+        Settings.Secure.putInt(context.contentResolver, Settings.Secure.DUAL_SHADE, value)
+    }
+
+    private fun dynamicSearchKeys(): List<String> =
+        ShadePanelsFragment.SEARCH_INDEX_DATA_PROVIDER.getDynamicRawDataToIndex(
+                /* context = */ context,
+                /* enabled = */ true,
+            )
+            .map { it.key }
+
     private fun assertDualShadeEnabled(isEnabled: Boolean) {
         val contentResolver = context.contentResolver
         val settingValue = Settings.Secure.getInt(contentResolver, Settings.Secure.DUAL_SHADE, -1)
@@ -208,6 +270,10 @@ class ShadePanelsFragmentTest {
                 -1,
             )
         assertThat(settingValue).isEqualTo(expected)
+    }
+
+    private fun PreferenceFragment.findSwapSidesSwitch(): SwitchPreferenceCompat? {
+        return preferenceScreen.findPreference<SwitchPreferenceCompat>(KEY_SWAP_SIDES_PREFERENCE)
     }
 
     private fun PreferenceFragment.findFullWidthSwitch(): SwitchPreferenceCompat? {
