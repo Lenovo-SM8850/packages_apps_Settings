@@ -21,12 +21,15 @@ import android.content.Context
 import android.view.View.LAYOUT_DIRECTION_RTL
 import androidx.annotation.VisibleForTesting
 import androidx.preference.PreferenceScreen
+import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.android.settings.Utils.isDeviceFoldable
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settings.support.actionbar.HelpResourceProvider
 import com.android.settings.system.ShadePanelsPreferenceController.Companion.isDualShadeEnabled
+import com.android.settings.system.ShadePanelsPreferenceController.Companion.isFullWidthLandscapeEnabled
 import com.android.settings.system.ShadePanelsPreferenceController.Companion.setDualShadeEnabled
+import com.android.settings.system.ShadePanelsPreferenceController.Companion.setFullWidthLandscapeEnabled
 import com.android.settings.utils.CandidateInfoExtra
 import com.android.settings.widget.RadioButtonPickerFragment
 import com.android.settingslib.search.SearchIndexable
@@ -75,6 +78,16 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
         )
     }
 
+    override fun updateCandidates() {
+        super.updateCandidates()
+        val context = requireContext()
+        // The switches go below the option they belong to, in line with its text.
+        val group = findPreference<SelectorWithWidgetPreference>(KEY_DUAL_SHADE_PREFERENCE)?.parent
+        if (isFullWidthLandscapeShown(context)) {
+            group?.addPreference(createFullWidthLandscapePreference(group.context))
+        }
+    }
+
     override fun addStaticPreferences(screen: PreferenceScreen) {
         val context = requireContext()
         if (isDeviceFoldable(context)) {
@@ -85,6 +98,20 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
             )
         }
     }
+
+    private fun createFullWidthLandscapePreference(context: Context) =
+        SwitchPreferenceCompat(context).apply {
+            key = KEY_FULL_WIDTH_LANDSCAPE_PREFERENCE
+            title = context.getText(R.string.shade_panels_full_width_landscape_title)
+            summary = context.getText(R.string.shade_panels_full_width_landscape_summary)
+            order = ORDER_FULL_WIDTH_LANDSCAPE
+            isIconSpaceReserved = true
+            isPersistent = false
+            isChecked = context.contentResolver.isFullWidthLandscapeEnabled()
+            setOnPreferenceChangeListener { _, value ->
+                context.contentResolver.setFullWidthLandscapeEnabled(value as Boolean)
+            }
+        }
 
     override fun bindPreferenceExtra(
         pref: SelectorWithWidgetPreference,
@@ -97,6 +124,7 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
         if (info is CandidateInfoExtra) {
             pref.setSummary(info.loadSummary())
         }
+        pref.order = if (key == KEY_DUAL_SHADE_PREFERENCE) ORDER_SEPARATE else ORDER_COMBINED
     }
 
     /** Retrieve the persisted value. */
@@ -144,6 +172,19 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
         const val KEY_DUAL_SHADE_PREFERENCE = "dual_shade"
         @VisibleForTesting
         const val KEY_SINGLE_SHADE_PREFERENCE = "single_shade"
+        @VisibleForTesting
+        const val KEY_FULL_WIDTH_LANDSCAPE_PREFERENCE = "dual_shade_full_width_landscape"
+
+        private const val ORDER_SEPARATE = 0
+        private const val ORDER_FULL_WIDTH_LANDSCAPE = 1
+        private const val ORDER_COMBINED = 2
+
+        /** Only separate panels use the setting, and large screens that don't fold ignore it. */
+        private fun isFullWidthLandscapeShown(context: Context): Boolean =
+            context.contentResolver.isDualShadeEnabled() &&
+                (context.resources.configuration.smallestScreenWidthDp <
+                    ShadePanelsPreferenceController.MIN_LARGE_SCREEN_WIDTH_DP ||
+                    isDeviceFoldable(context))
 
         // Expose as a static field for the @SearchIndexable annotation processor.
         @JvmField
@@ -164,6 +205,28 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
                             title = context.getString(R.string.shade_panels_combined_title)
                             summaryOn = context.getString(R.string.shade_panels_combined_summary)
                             key = KEY_SINGLE_SHADE_PREFERENCE
+                        },
+                    )
+                }
+
+                // The switches come and go with the choice of the panels.
+                override fun getDynamicRawDataToIndex(
+                    context: Context,
+                    enabled: Boolean,
+                ): List<SearchIndexableRaw> {
+                    val rawData = super.getDynamicRawDataToIndex(context, enabled)
+                    if (!isPageSearchEnabled(context)) return rawData
+                    return rawData + listOfNotNull(
+                        if (isFullWidthLandscapeShown(context)) {
+                            SearchIndexableRaw(context).apply {
+                                title = context.getString(
+                                    R.string.shade_panels_full_width_landscape_title)
+                                summaryOn = context.getString(
+                                    R.string.shade_panels_full_width_landscape_summary)
+                                key = KEY_FULL_WIDTH_LANDSCAPE_PREFERENCE
+                            }
+                        } else {
+                            null
                         },
                     )
                 }

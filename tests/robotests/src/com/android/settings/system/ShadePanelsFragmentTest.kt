@@ -26,8 +26,10 @@ import android.platform.test.flag.junit.SetFlagsRule
 import android.provider.Settings
 import androidx.fragment.app.testing.FragmentScenario
 import androidx.fragment.app.testing.launchFragmentInContainer
+import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.android.settings.system.ShadePanelsFragment.Companion.KEY_DUAL_SHADE_PREFERENCE
+import com.android.settings.system.ShadePanelsFragment.Companion.KEY_FULL_WIDTH_LANDSCAPE_PREFERENCE
 import com.android.settings.system.ShadePanelsFragment.Companion.KEY_SINGLE_SHADE_PREFERENCE
 import com.android.settingslib.preference.PreferenceFragment
 import com.android.settingslib.widget.SelectorWithWidgetPreference
@@ -45,6 +47,7 @@ import org.mockito.junit.MockitoRule
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 class ShadePanelsFragmentTest {
@@ -107,6 +110,59 @@ class ShadePanelsFragmentTest {
     }
 
     @Test
+    @EnableFlags(Flags.FLAG_SCENE_CONTAINER)
+    @Config(qualifiers = "w360dp-h640dp")
+    fun fullWidthLandscape_dualShade_isShownOnByDefaultAndWritesSetting() {
+        launchFragment(dualShadeEnabled = true)
+        fragmentScenario.onFragment { fragment ->
+            val switch = checkNotNull(fragment.findFullWidthSwitch())
+            assertThat(switch.isChecked).isTrue()
+
+            switch.performClick()
+            assertFullWidthLandscape(0)
+
+            switch.performClick()
+            assertFullWidthLandscape(1)
+        }
+    }
+
+    @Test
+    @EnableFlags(Flags.FLAG_SCENE_CONTAINER)
+    @Config(qualifiers = "w360dp-h640dp")
+    fun fullWidthLandscape_singleShade_isAbsent() {
+        launchFragment(dualShadeEnabled = true)
+        fragmentScenario.onFragment { fragment ->
+            fragment.onRadioButtonClicked(
+                checkNotNull(fragment.findRadioButton(KEY_SINGLE_SHADE_PREFERENCE))
+            )
+            assertThat(fragment.findFullWidthSwitch()).isNull()
+
+            fragment.onRadioButtonClicked(
+                checkNotNull(fragment.findRadioButton(KEY_DUAL_SHADE_PREFERENCE))
+            )
+            assertThat(fragment.findFullWidthSwitch()).isNotNull()
+        }
+    }
+
+    @Test
+    @EnableFlags(Flags.FLAG_SCENE_CONTAINER)
+    @Config(qualifiers = "w360dp-h640dp")
+    fun switches_dualShade_areBetweenTheOptions() {
+        launchFragment(dualShadeEnabled = true)
+        fragmentScenario.onFragment { fragment ->
+            val separate = checkNotNull(fragment.findRadioButton(KEY_DUAL_SHADE_PREFERENCE))
+            val group = checkNotNull(separate.parent)
+            assertThat((0 until group.preferenceCount).map { group.getPreference(it).key })
+                .containsExactly(
+                    KEY_DUAL_SHADE_PREFERENCE,
+                    KEY_FULL_WIDTH_LANDSCAPE_PREFERENCE,
+                    KEY_SINGLE_SHADE_PREFERENCE,
+                )
+                .inOrder()
+        }
+    }
+
+    @Test
     @EnableFlags(Flags.FLAG_SCENE_CONTAINER, Flags.FLAG_DUAL_SHADE)
     fun searchIndexProvider_sceneContainerEnabled_isIndexed() {
         val allKeys =
@@ -142,6 +198,22 @@ class ShadePanelsFragmentTest {
         val contentResolver = context.contentResolver
         val settingValue = Settings.Secure.getInt(contentResolver, Settings.Secure.DUAL_SHADE, -1)
         assertThat(settingValue).isEqualTo(if (isEnabled) 1 else 0)
+    }
+
+    private fun assertFullWidthLandscape(expected: Int) {
+        val settingValue =
+            Settings.Secure.getInt(
+                context.contentResolver,
+                Settings.Secure.DUAL_SHADE_FULL_WIDTH_LANDSCAPE,
+                -1,
+            )
+        assertThat(settingValue).isEqualTo(expected)
+    }
+
+    private fun PreferenceFragment.findFullWidthSwitch(): SwitchPreferenceCompat? {
+        return preferenceScreen.findPreference<SwitchPreferenceCompat>(
+            KEY_FULL_WIDTH_LANDSCAPE_PREFERENCE
+        )
     }
 
     private fun launchFragment(dualShadeEnabled: Boolean) {
