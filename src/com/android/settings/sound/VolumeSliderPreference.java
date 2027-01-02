@@ -37,17 +37,20 @@ import androidx.preference.PreferenceViewHolder;
 import com.android.internal.jank.InteractionJankMonitor;
 import com.android.settings.R;
 import com.android.settingslib.RestrictedSliderPreference;
+import com.android.settingslib.widget.TitleAtStartMixin;
 
 import com.google.android.material.slider.Slider;
 
 import org.synkaeon.settings.look.LookIcons;
+import org.synkaeon.settings.look.VolumeLook;
 
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.Objects;
 
 /** A slider preference that directly controls an audio stream volume (no dialog) **/
-public class VolumeSliderPreference extends RestrictedSliderPreference {
+public class VolumeSliderPreference extends RestrictedSliderPreference
+        implements TitleAtStartMixin {
     private static final String TAG = "VolumeSliderPreference";
 
     private final InteractionJankMonitor mJankMonitor = InteractionJankMonitor.getInstance();
@@ -111,28 +114,28 @@ public class VolumeSliderPreference extends RestrictedSliderPreference {
     public VolumeSliderPreference(Context context, AttributeSet attrs, int defStyleAttr,
             String packageName, int uid) {
         super(context, attrs, defStyleAttr, packageName, uid);
-        setLayoutResource(R.layout.preference_volume_slider);
+        setLayoutResource(VolumeLook.layoutFor(context));
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mSliderVolumizerFactory = new SliderVolumizerFactory(context);
     }
 
     public VolumeSliderPreference(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        setLayoutResource(R.layout.preference_volume_slider);
+        setLayoutResource(VolumeLook.layoutFor(context));
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mSliderVolumizerFactory = new SliderVolumizerFactory(context);
     }
 
     public VolumeSliderPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setLayoutResource(R.layout.preference_volume_slider);
+        setLayoutResource(VolumeLook.layoutFor(context));
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mSliderVolumizerFactory = new SliderVolumizerFactory(context);
     }
 
     public VolumeSliderPreference(Context context) {
         super(context);
-        setLayoutResource(R.layout.preference_volume_slider);
+        setLayoutResource(VolumeLook.layoutFor(context));
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mSliderVolumizerFactory = new SliderVolumizerFactory(context);
     }

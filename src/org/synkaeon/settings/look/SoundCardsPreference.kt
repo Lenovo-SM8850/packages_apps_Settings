@@ -13,9 +13,12 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.VisibleForTesting
+import androidx.core.view.updateLayoutParams
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceViewHolder
@@ -35,9 +38,9 @@ class SoundCardsPreference(
     private val rest: PreferenceGroup?,
 ) : Preference(context), GroupSectionDividerMixin {
 
-    private class Card(val id: Int, val key: String, val type: Int, val setting: String)
+    private class Card(val keys: List<String>, val type: Int, val setting: String)
 
-    private val names = mutableMapOf<String, CharSequence>()
+    private val names = mutableMapOf<Int, CharSequence>()
     private val observer =
         object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) = readNames()
@@ -64,9 +67,9 @@ class SoundCardsPreference(
 
     private fun readNames() {
         ThreadUtils.postOnBackgroundThread {
-            val found = CARDS.associate { it.key to nameOf(it.type) }
+            val found = CARDS.associate { it.type to nameOf(it.type) }
             ThreadUtils.postOnMainThread {
-                for ((key, name) in found) if (name != null) names[key] = name
+                for ((type, name) in found) if (name != null) names[type] = name
                 notifyChanged()
                 hideEmptyRest()
             }
@@ -94,21 +97,43 @@ class SoundCardsPreference(
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
-        for (card in CARDS) {
-            val view = holder.itemView.requireViewById<View>(card.id)
-            val row = rows.firstOrNull { it.key == card.key }
-            // A phone without calls has no ringtone.
-            view.visibility = if (row?.isVisible == true) View.VISIBLE else View.GONE
-            if (row == null) continue
-            view.requireViewById<TextView>(R.id.look_sound_title).text = row.title
-            view.requireViewById<TextView>(R.id.look_sound_summary).apply {
-                text = names[card.key] ?: row.summary
-                visibility = if (text.isNullOrBlank()) View.GONE else View.VISIBLE
+        // A phone without calls has no ringtone.
+        val shown = CARDS.mapNotNull { card -> rowOf(card, rows)?.let { card to it } }
+        val hasLarge = shown.size == SLOTS.size
+        arrangeSmall(holder.itemView.requireViewById(R.id.look_sound_small), isBeside = !hasLarge)
+        // With less than three cards the large one stays empty, and the others are side by side.
+        val slots = if (hasLarge) SLOTS else SLOTS.drop(1)
+        if (!hasLarge) holder.itemView.requireViewById<View>(SLOTS[0]).visibility = View.GONE
+        slots.forEachIndexed { index, slot ->
+            val view = holder.itemView.requireViewById<View>(slot)
+            val content = shown.getOrNull(index)
+            view.visibility = if (content == null) View.GONE else View.VISIBLE
+            if (content != null) bindCard(view, content.first, content.second)
+        }
+    }
+
+    private fun bindCard(view: View, card: Card, row: Preference) {
+        view.requireViewById<TextView>(R.id.look_sound_title).text = row.title
+        view.requireViewById<TextView>(R.id.look_sound_summary).apply {
+            text = names[card.type] ?: row.summary
+            visibility = if (text.isNullOrBlank()) View.GONE else View.VISIBLE
+        }
+        view.requireViewById<ImageView>(R.id.look_sound_icon).setImageResource(iconOf(card.type))
+        view.isEnabled = row.isEnabled
+        view.setOnClickListener { row.performClick() }
+    }
+
+    /** Puts the two small cards side by side or one above the other, with the same space. */
+    private fun arrangeSmall(cards: LinearLayout, isBeside: Boolean) {
+        cards.orientation = if (isBeside) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
+        val space = (SPACE_DP * context.resources.displayMetrics.density).toInt()
+        for (i in 0 until cards.childCount) {
+            cards.getChildAt(i).updateLayoutParams<LinearLayout.LayoutParams> {
+                width = if (isBeside) 0 else ViewGroup.LayoutParams.MATCH_PARENT
+                height = if (isBeside) ViewGroup.LayoutParams.MATCH_PARENT else 0
+                marginStart = if (isBeside && i > 0) space else 0
+                topMargin = if (!isBeside && i > 0) space else 0
             }
-            view.requireViewById<ImageView>(R.id.look_sound_icon)
-                .setImageResource(iconOf(card.type))
-            view.isEnabled = row.isEnabled
-            view.setOnClickListener { row.performClick() }
         }
     }
 
@@ -120,21 +145,35 @@ class SoundCardsPreference(
         }
 
     companion object {
+        private const val SPACE_DP = 12
+
+        private val SLOTS =
+            listOf(R.id.look_sound_large, R.id.look_sound_first, R.id.look_sound_second)
+
+        // Builds with the apps of Google have two rows for the same sound and show one of them.
         private val CARDS =
             listOf(
                 Card(
-                    R.id.look_sound_notification, "notification_ringtone",
+                    listOf("notification_ringtone", "pixel_phone_notification"),
                     RingtoneManager.TYPE_NOTIFICATION, Settings.System.NOTIFICATION_SOUND),
                 Card(
-                    R.id.look_sound_call, "phone_ringtone",
+                    listOf("phone_ringtone", "pixel_phone_ringtone"),
                     RingtoneManager.TYPE_RINGTONE, Settings.System.RINGTONE),
                 Card(
-                    R.id.look_sound_alarm, "alarm_ringtone",
+                    listOf("alarm_ringtone"),
                     RingtoneManager.TYPE_ALARM, Settings.System.ALARM_ALERT),
             )
 
         /** The keys of the rows that the cards stand for. */
         @VisibleForTesting
-        val KEYS = CARDS.map { it.key }
+        val KEYS = CARDS.flatMap { it.keys }
+
+        private fun rowOf(card: Card, rows: List<Preference>): Preference? =
+            rows.firstOrNull { it.key in card.keys && it.isVisible }
+
+        /** The keys of the [rows] that have a card now, in the order of the cards. */
+        @VisibleForTesting
+        fun shownKeys(rows: List<Preference>): List<String> =
+            CARDS.mapNotNull { rowOf(it, rows)?.key }
     }
 }

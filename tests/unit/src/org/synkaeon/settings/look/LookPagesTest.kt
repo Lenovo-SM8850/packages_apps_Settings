@@ -130,6 +130,29 @@ class LookPagesTest {
     }
 
     @Test
+    fun soundCards_useTheVisibleRowOfEachSound() {
+        val rows = SoundCardsPreference.KEYS.map { Preference(look).apply { key = it } }
+        fun hide(key: String) = rows.first { it.key == key }.run { isVisible = false }
+        hide("phone_ringtone")
+        hide("notification_ringtone")
+
+        assertThat(SoundCardsPreference.shownKeys(rows))
+            .containsExactly("pixel_phone_notification", "pixel_phone_ringtone", "alarm_ringtone")
+            .inOrder()
+
+        hide("pixel_phone_ringtone")
+        assertThat(SoundCardsPreference.shownKeys(rows))
+            .containsExactly("pixel_phone_notification", "alarm_ringtone")
+            .inOrder()
+    }
+
+    @Test
+    fun layoutFor_hasTheIconWhereTheSystemHasIt() {
+        assertThat(VolumeLook.layoutFor(stock)).isEqualTo(R.layout.preference_volume_slider)
+        assertThat(VolumeLook.layoutFor(look)).isEqualTo(R.layout.look_volume_slider_icon_above)
+    }
+
+    @Test
     fun prepare_sound_otherLooksKeepTheList() {
         val screen = soundScreen(stock)
 
