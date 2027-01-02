@@ -12,43 +12,50 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.view.Gravity
-import androidx.annotation.ColorInt
-import androidx.core.graphics.ColorUtils
 import com.android.settingslib.look.R as LookR
 import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.widget.AdaptiveIconShapeDrawable
+import org.synkaeon.settings.look.FirstPage
 
-/** The icon of a homepage row in a [SettingsLook]: a filled badge with a white glyph. */
+/**
+ * The icon of a homepage row in a [SettingsLook]: a white glyph on a rounded square in HyperOS and
+ * on a circle in One UI, and only the glyph in color in ColorOS.
+ */
 object HomepageBadge {
-    // Parts of the size of the badge.
-    private const val GLYPH = 0.6f
-    private const val CORNER = 0.3f
+    // Parts of the size of the icon.
+    private const val GLYPH = 0.62f
+    private const val CORNER = 0.28f
 
-    // White on this tone has a contrast of 4.5:1.
-    private const val TONE = 50f
-    private const val MIN_CHROMA = 48f
-    private const val GRAY_CHROMA = 12f
+    private const val GRAY_ON_LIGHT = 0xFF404040.toInt()
+    private const val GRAY_ON_DARK = 0xFFAAAAAA.toInt()
 
     /**
-     * Makes a badge out of the parts of [icon], which are a glyph on a light shape. Returns null
-     * with the stock look and for an icon that is made in another way.
+     * Makes the icon of the row with [key] out of the parts of [icon], which are a glyph on a light
+     * shape. Returns null with the stock look and for an icon that is made in another way.
      */
     @JvmStatic
-    fun from(context: Context, icon: Drawable?): Drawable? {
+    fun from(context: Context, icon: Drawable?, key: String?): Drawable? {
         val look = SettingsLook.of(context)
         if (look == SettingsLook.STOCK) return null
         if (icon !is LayerDrawable || icon.numberOfLayers != 2) return null
         val shape = icon.getDrawable(0) as? AdaptiveIconShapeDrawable ?: return null
-        val light = (shape.paint.colorFilter as? PorterDuffColorFilter)?.color ?: shape.paint.color
+        val own = (shape.paint.colorFilter as? PorterDuffColorFilter)?.color ?: shape.paint.color
+        val color = FirstPage.iconColor(look, key, own)
 
         val size = SettingsLook.sizeOf(
             context, LookR.attr.settingsLookIconSize, icon.intrinsicWidth)
+        val glyph = icon.getDrawable(1).mutate()
+        if (look == SettingsLook.COLOR_OS) {
+            glyph.setTint(if (color == Color.GRAY) grayOn(context) else color)
+            return LayerDrawable(arrayOf(glyph)).apply { setLayerSize(0, size, size) }
+        }
+
+        glyph.setTint(Color.WHITE)
         val badge = GradientDrawable().apply {
-            setColor(strong(light))
+            setColor(color)
             if (look == SettingsLook.ONE_UI) this.shape = GradientDrawable.OVAL
             else cornerRadius = CORNER * size
         }
-        val glyph = icon.getDrawable(1).mutate().apply { setTint(Color.WHITE) }
         return LayerDrawable(arrayOf(badge, glyph)).apply {
             val glyphSize = (GLYPH * size).toInt()
             setLayerSize(0, size, size)
@@ -57,12 +64,6 @@ object HomepageBadge {
         }
     }
 
-    /** The same hue as [color], dark and colorful enough for a white glyph. A gray stays gray. */
-    @ColorInt
-    private fun strong(@ColorInt color: Int): Int {
-        val hct = FloatArray(3)
-        ColorUtils.colorToM3HCT(color, hct)
-        val chroma = if (hct[1] < GRAY_CHROMA) hct[1] else hct[1].coerceAtLeast(MIN_CHROMA)
-        return ColorUtils.M3HCTToColor(hct[0], chroma, TONE)
-    }
+    private fun grayOn(context: Context): Int =
+        if (context.resources.configuration.isNightModeActive) GRAY_ON_DARK else GRAY_ON_LIGHT
 }

@@ -118,7 +118,8 @@ public class HomepagePreferenceLayoutHelper {
         if (icon == null) {
             return;
         }
-        final Drawable badge = HomepageBadge.from(icon.getContext(), mPreference.getIcon());
+        final Drawable badge = HomepageBadge.from(icon.getContext(), mPreference.getIcon(),
+                mPreference.getKey());
         if (badge != null) {
             icon.setImageDrawable(badge);
         }

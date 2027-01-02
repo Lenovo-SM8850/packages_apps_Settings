@@ -30,6 +30,8 @@ object LookPages {
     private const val BATTERY = "power_usage_summary_screen"
     private const val ABOUT = "my_device_info_pref_screen"
 
+    private const val FIRST = "top_level_settings"
+
     private const val KEY_LIGHT_DARK = "look_light_dark"
     private const val KEY_BATTERY_CARD = "battery_header"
     private const val KEY_ABOUT_HEADER = "look_about_header"
@@ -49,6 +51,7 @@ object LookPages {
             DISPLAY -> addOnce(screen, KEY_LIGHT_DARK) { LightDarkPreference(screen.context) }
             BATTERY -> replaceBatteryHeader(screen)
             ABOUT -> prepareAbout(screen)
+            FIRST -> FirstPage.arrange(screen, SettingsLook.of(screen.context))
         }
     }
 
