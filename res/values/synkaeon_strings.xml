@@ -417,6 +417,8 @@
     <string name="lockscreen_display_timeout_30m">30 minutes</string>
 
     <!-- Blur: tint and edge highlight -->
+    <string name="blur_static_title">Static shade background</string>
+    <string name="blur_static_summary">Freeze the blurred background while the shade is open, for smoother animations</string>
     <string name="blur_tint_title">Tint blur</string>
     <string name="blur_tint_summary">Lay a color wash over blurred surfaces</string>
     <string name="blur_tint_source_title">Tint color</string>

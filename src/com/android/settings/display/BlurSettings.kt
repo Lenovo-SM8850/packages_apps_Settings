@@ -127,6 +127,13 @@ class BlurSettings : Fragment() {
             )
         }
 
+        var staticShadeBlur by remember {
+            val staticByDefault = SystemProperties.getBoolean("ro.custom.blur.static", false)
+            mutableStateOf(
+                Settings.Secure.getInt(cr, KEY_SHADE_BLUR_STATIC, if (staticByDefault) 1 else 0) != 0
+            )
+        }
+
         var tintEnabled by remember {
             mutableStateOf(Settings.Global.getInt(cr, KEY_TINT_ENABLED, 0) != 0)
         }
@@ -213,6 +220,20 @@ class BlurSettings : Fragment() {
                         valueRange = MIN_BLUR_RADIUS_PCT..MAX_BLUR_RADIUS_PCT,
                         steps = BLUR_RADIUS_PCT_STEPS,
                         displayValue = "${blurRadiusPct.roundToInt()}%",
+                        enabled = blursEnabled,
+                        position = PreferencePosition.Single
+                    )
+                }
+
+                item {
+                    SwitchPreference(
+                        title = stringResource(R.string.blur_static_title),
+                        summary = stringResource(R.string.blur_static_summary),
+                        checked = staticShadeBlur,
+                        onCheckedChange = { newValue ->
+                            staticShadeBlur = newValue
+                            Settings.Secure.putInt(cr, KEY_SHADE_BLUR_STATIC, if (newValue) 1 else 0)
+                        },
                         enabled = blursEnabled,
                         position = PreferencePosition.Single
                     )
@@ -629,6 +650,7 @@ class BlurSettings : Fragment() {
 
     companion object {
         private const val KEY_SYSTEM_BLUR_RADIUS_PCT = "system_blur_radius_pct"
+        private const val KEY_SHADE_BLUR_STATIC = "shade_blur_static"
         private const val MIN_BLUR_RADIUS_PCT = 0f
         private const val MAX_BLUR_RADIUS_PCT = 100f
         private const val BLUR_RADIUS_PCT_STEPS = 99
