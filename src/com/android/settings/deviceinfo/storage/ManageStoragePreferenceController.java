@@ -35,6 +35,8 @@ import com.android.settings.core.BasePreferenceController;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settingslib.core.instrumentation.MetricsFeatureProvider;
 
+import org.synkaeon.settings.look.LookIcons;
+
 /**
  * Preference controller to control the storage management preference.
  */
@@ -67,6 +69,7 @@ public class ManageStoragePreferenceController extends BasePreferenceController 
         super.displayPreference(screen);
 
         Preference preference = screen.findPreference(getPreferenceKey());
+        if (LookIcons.leavesOutIconOf(preference)) return;
         Drawable icon = (mManageStorageDrawable != null) ? mManageStorageDrawable :
                 ContextCompat.getDrawable(mContext, R.drawable.ic_delete);
         preference.setIcon(icon);

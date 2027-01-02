@@ -33,7 +33,7 @@
         android:focusedByDefault="true"
         android:background="@drawable/search_bar_selected_background">
 
-        <ImageView
+        <org.synkaeon.settings.look.LookSearchIconView
             android:id="@+id/imageView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

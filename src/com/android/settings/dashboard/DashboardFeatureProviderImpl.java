@@ -89,6 +89,8 @@ import com.android.settingslib.widget.SettingsThemeHelper;
 
 import com.google.common.collect.Iterables;
 
+import org.synkaeon.settings.look.LookIcons;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -474,6 +476,7 @@ public class DashboardFeatureProviderImpl implements DashboardFeatureProvider {
 
     @VisibleForTesting
     void bindIcon(Preference preference, Tile tile, boolean forceRoundedIcon) {
+        if (LookIcons.setTileIcon(preference, tile.getCategory())) return;
         // Icon provided by the content provider overrides any static icon.
         if (tile.getMetaData() != null
                 && tile.getMetaData().containsKey(META_DATA_PREFERENCE_ICON_URI)) {

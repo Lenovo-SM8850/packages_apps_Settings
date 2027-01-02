@@ -16,6 +16,7 @@ import com.android.settingslib.look.R as LookR
 import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.widget.AdaptiveIconShapeDrawable
 import org.synkaeon.settings.look.FirstPage
+import org.synkaeon.settings.look.LookIcons
 
 /**
  * The icon of a homepage row in a [SettingsLook]: a white glyph on a rounded square in HyperOS and
@@ -30,16 +31,19 @@ object HomepageBadge {
     private const val GRAY_ON_DARK = 0xFFAAAAAA.toInt()
 
     /**
-     * Makes the icon of the row with [key] out of the parts of [icon], which are a glyph on a light
-     * shape. Returns null with the stock look and for an icon that is made in another way.
+     * The icon of the row with [key] in the look, which takes the place of [icon]. If that comes
+     * from an icon pack, it is made out of its parts, which are a glyph on a light shape. Returns
+     * null with the stock look and for a picture, such as that of an account.
      */
     @JvmStatic
     fun from(context: Context, icon: Drawable?, key: String?): Drawable? {
         val look = SettingsLook.of(context)
         if (look == SettingsLook.STOCK) return null
+        if (LookIcons.hasOwnIcon(key)) LookIcons.drawableFor(context, key)?.let { return it }
         if (icon !is LayerDrawable || icon.numberOfLayers != 2) return null
         val shape = icon.getDrawable(0) as? AdaptiveIconShapeDrawable ?: return null
         val own = (shape.paint.colorFilter as? PorterDuffColorFilter)?.color ?: shape.paint.color
+        LookIcons.drawableFor(context, key)?.let { return it }
         val color = FirstPage.iconColor(look, key, own)
 
         val size = SettingsLook.sizeOf(

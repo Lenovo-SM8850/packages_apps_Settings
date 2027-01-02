@@ -22,6 +22,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.drawable.Drawable;
 import android.media.AudioManager;
 import android.text.TextUtils;
 import android.util.AttributeSet;
@@ -38,6 +39,8 @@ import com.android.settings.R;
 import com.android.settingslib.RestrictedSliderPreference;
 
 import com.google.android.material.slider.Slider;
+
+import org.synkaeon.settings.look.LookIcons;
 
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -246,6 +249,12 @@ public class VolumeSliderPreference extends RestrictedSliderPreference {
 
     protected void updateIconView() {
         if (mIconView == null) return;
+        final int stock = mIconResId != 0 ? mIconResId : isMuted() ? mMuteIconResId : 0;
+        final Drawable look = LookIcons.volumeFor(getContext(), getKey(), stock);
+        if (look != null) {
+            mIconView.setImageDrawable(look);
+            return;
+        }
         if (mIconResId != 0) {
             mIconView.setImageResource(mIconResId);
         } else if (mMuteIconResId != 0 && isMuted()) {

@@ -403,7 +403,8 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
     }
 
     private void tintPreference(Preference preference) {
-        if (preference != null) {
+        // A look may have taken the icon.
+        if (preference != null && preference.getIcon() != null) {
             preference.setIcon(applyTint(mContext, preference.getIcon()));
         }
     }

@@ -63,6 +63,7 @@ object LookPages {
             SOUND -> prepareSound(screen)
             FIRST -> prepareFirst(screen)
         }
+        LookIcons.prepare(screen)
     }
 
     private fun addOnce(screen: PreferenceScreen, key: String, create: () -> Preference) {

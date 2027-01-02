@@ -20,6 +20,7 @@ import static com.android.internal.jank.InteractionJankMonitor.CUJ_SETTINGS_SLID
 
 import android.content.ContentResolver;
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.preference.SeekBarVolumizer;
@@ -36,6 +37,8 @@ import androidx.preference.PreferenceViewHolder;
 import com.android.internal.jank.InteractionJankMonitor;
 import com.android.settings.R;
 import com.android.settings.widget.SeekBarPreference;
+
+import org.synkaeon.settings.look.LookIcons;
 
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -200,6 +203,12 @@ public class VolumeSeekBarPreference extends SeekBarPreference {
 
     protected void updateIconView() {
         if (mIconView == null) return;
+        final int stock = mIconResId != 0 ? mIconResId : isMuted() ? mMuteIconResId : 0;
+        final Drawable look = LookIcons.volumeFor(getContext(), getKey(), stock);
+        if (look != null) {
+            mIconView.setImageDrawable(look);
+            return;
+        }
         if (mIconResId != 0) {
             mIconView.setImageResource(mIconResId);
         } else if (mMuteIconResId != 0 && isMuted()) {
