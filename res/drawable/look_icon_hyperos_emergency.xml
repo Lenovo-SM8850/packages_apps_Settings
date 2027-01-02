@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <path
+        android:fillColor="@color/look_icon_hyperos_red"
+        android:pathData="M0,10.26C0,2.52 2.52,0 10.26,0L17.74,0C25.48,0 28,2.52 28,10.26L28,17.74C28,25.48 25.48,28 17.74,28L10.26,28C2.52,28 0,25.48 0,17.74Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M6.85,21L6.85,12.5C6.85,8.52 10.07,5.3 14.05,5.3C18.03,5.3 21.25,8.52 21.25,12.5L21.25,21ZM17.85,17.9C17.85,18.18 18.07,18.4 18.35,18.4L18.7,18.4C18.98,18.4 19.2,18.18 19.2,17.9L19.2,13C19.2,12.72 18.98,12.5 18.7,12.5L18.35,12.5C18.07,12.5 17.85,12.72 17.85,13Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M5.8,21.48C5.8,20.94 6.24,20.5 6.78,20.5L21.27,20.5C21.81,20.5 22.25,20.94 22.25,21.48L22.25,21.52C22.25,22.06 21.81,22.5 21.27,22.5L6.78,22.5C6.24,22.5 5.8,22.06 5.8,21.52Z" />
+</vector>

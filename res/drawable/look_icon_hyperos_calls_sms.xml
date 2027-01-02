@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <path
+        android:fillColor="@color/look_icon_hyperos_green"
+        android:pathData="M0,10.26C0,2.52 2.52,0 10.26,0L17.74,0C25.48,0 28,2.52 28,10.26L28,17.74C28,25.48 25.48,28 17.74,28L10.26,28C2.52,28 0,25.48 0,17.74Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M8.81,6.12C9.41,5.99 9.88,6.32 10.09,6.86C10.42,7.73 10.69,8.54 10.82,9.14C10.96,9.75 10.76,10.15 10.29,10.49L9.48,11.09C10.22,12.77 11.7,14.25 13.38,14.99L13.98,14.18C14.32,13.71 14.72,13.51 15.33,13.65C15.93,13.78 16.74,14.05 17.61,14.39C18.15,14.59 18.49,15.06 18.35,15.66C17.95,17.54 16.81,18.62 15.19,18.62C10.29,18.62 5.85,14.18 5.85,9.28C5.85,7.67 6.93,6.52 8.81,6.12Z" />
+    <path
+        android:fillColor="@color/look_icon_hyperos_soft"
+        android:pathData="M14.67,7.45C14.67,6.52 15.42,5.77 16.35,5.77L20.89,5.77C21.82,5.77 22.57,6.52 22.57,7.45L22.57,9.8C22.57,10.73 21.82,11.48 20.89,11.48L19.1,11.48C19.06,11.48 19.02,11.49 18.99,11.52L17.58,12.7C17.36,12.88 17.02,12.73 17.02,12.44L17.02,11.56C17.02,11.52 16.99,11.48 16.94,11.48L16.35,11.48C15.42,11.48 14.67,10.73 14.67,9.8Z" />
+</vector>

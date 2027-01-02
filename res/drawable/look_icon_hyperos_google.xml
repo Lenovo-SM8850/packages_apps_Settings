@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <path
+        android:fillColor="@color/look_icon_hyperos_white"
+        android:pathData="M0,10.26C0,2.52 2.52,0 10.26,0L17.74,0C25.48,0 28,2.52 28,10.26L28,17.74C28,25.48 25.48,28 17.74,28L10.26,28C2.52,28 0,25.48 0,17.74Z" />
+    <path
+        android:pathData="M0.25,10.24C0.25,2.7 2.7,0.25 10.24,0.25L17.76,0.25C25.3,0.25 27.75,2.7 27.75,10.24L27.75,17.76C27.75,25.3 25.3,27.75 17.76,27.75L10.24,27.75C2.7,27.75 0.25,25.3 0.25,17.76Z"
+        android:strokeColor="@color/look_icon_hyperos_rim"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="0.5" />
+    <path
+        android:pathData="M8.04,10.72L10.64,10.72C11.4,10.72 11.48,10.14 11.14,9.55C10.56,8.29 11.14,6.1 13.16,6.1C15.18,6.1 15.76,8.29 15.18,9.55C14.84,10.14 14.92,10.72 15.68,10.72L16.86,10.72C17.86,10.72 18.37,11.31 18.37,12.24L18.37,13.5C18.37,14.25 18.96,14.34 19.54,14C20.72,13.41 22.4,14.17 22.4,16.1C22.4,18.03 20.72,18.79 19.54,18.2C18.96,17.86 18.37,17.95 18.37,18.7L18.37,20.22C18.37,21.31 17.86,21.9 16.77,21.9L8.04,21.9C6.94,21.9 6.36,21.31 6.36,20.22L6.36,18.7C6.36,17.95 6.94,17.86 7.53,18.12C8.62,18.54 10.14,17.86 10.14,16.1C10.14,14.34 8.62,13.66 7.53,14.08C6.94,14.34 6.36,14.25 6.36,13.5L6.36,12.4C6.36,11.31 6.94,10.72 8.04,10.72Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#1DCD3A"
+                android:endX="21"
+                android:endY="21"
+                android:startColor="#3482FF"
+                android:startX="7"
+                android:startY="7"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+</vector>
