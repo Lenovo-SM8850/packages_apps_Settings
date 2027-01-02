@@ -6,6 +6,7 @@
 package org.synkaeon.settings.utils
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.android.settingslib.look.SettingsLook
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -87,6 +88,13 @@ class SystemStyleTest {
         assertThat(store.values[COS_MEDIA]).isEqualTo("0")
         assertThat(store.values[COS_VOLUME]).isEqualTo("0")
         assertThat(store.values[ALL_COLOR_OS]).isEqualTo("1")
+    }
+
+    @Test
+    fun settingsLook_hasTheValuesOfTheStyles() {
+        assertThat(NewStylePart.SETTINGS_LOOK.setting).isEqualTo(SettingsLook.SETTING)
+        assertThat(SettingsLook.entries.map { it.value })
+            .containsExactlyElementsIn(SystemStyle.entries.map { it.value })
     }
 
     @Test
