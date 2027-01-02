@@ -193,6 +193,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
     protected void onApplyThemeResource(Resources.Theme theme, int resid, boolean first) {
         super.onApplyThemeResource(theme, resid, first);
         mLookController.applyTo(theme);
+        HomepageLookHeader.applyTheme(this, theme);
     }
 
     @Override
