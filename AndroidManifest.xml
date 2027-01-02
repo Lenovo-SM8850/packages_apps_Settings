@@ -7,6 +7,9 @@
     <uses-permission android:name="com.android.bluetooth.bthelper.permission.MOTION_SETTINGS" />
     <queries>
         <provider android:authorities="com.android.bluetooth.bthelper.motion" />
+        <package android:name="eu.darken.capod" />
+        <package android:name="me.kavishdevar.librepods" />
+        <package android:name="io.github.omegadestroyer.pairfree" />
     </queries>
 
     <original-package android:name="com.android.settings"/>

@@ -599,6 +599,7 @@ abstract class BluetoothDetailsConfigurableFragment :
         )
 
         var orderCount = 0
+        var appsOrder: Int? = null
         var previousContainer: PreferenceCategory? = null
         layout.traverse { parent, nodeItem ->
             orderCount += 1
@@ -630,6 +631,10 @@ abstract class BluetoothDetailsConfigurableFragment :
                 }
             when (nodeItem) {
                 is DeviceSettingConfigNodeModel.Item.BuiltinItem -> {
+                    // Reserve a row below the device actions, before the settings groups.
+                    if (nodeItem.preferenceKey == "action_buttons") {
+                        appsOrder = ++orderCount
+                    }
                     existedBuiltinPrefs.remove(nodeItem.preferenceKey)?.let {
                         it.order = prefOrder
                         parentContainer.isVisible = true
@@ -646,6 +651,11 @@ abstract class BluetoothDetailsConfigurableFragment :
                     )
                 }
             }
+        }
+        // Layouts supplied by the headset may omit the system's optional apps card.
+        existedBuiltinPrefs.remove("airpods_control_apps")?.let {
+            it.order = appsOrder ?: ++orderCount
+            preferenceScreen.addPreference(it)
         }
         preferenceScreen.addPreference(invisiblePrefCategory)
         for (invisiblePref in existedBuiltinPrefs.values) {
