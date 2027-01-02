@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The battery in a look of Settings, for texts on it in the color of the theme -->
+    <color name="look_battery_empty">#CDEFD1</color>
+    <color name="look_battery_full">#7FD487</color>
+    <color name="look_battery_low_empty">#FBD9D5</color>
+    <color name="look_battery_low_full">#F3A19A</color>
+
+    <!-- The page about the phone -->
+    <color name="look_about_sky">#E9EDFB</color>
+    <color name="look_about_sky_first">#B9CCFF</color>
+    <color name="look_about_sky_second">#E3C7FA</color>
+    <color name="look_about_name_start">#3A6BE8</color>
+    <color name="look_about_name_end">#8A4FDB</color>
+    <color name="look_about_glass">#A6FFFFFF</color>
+    <color name="look_about_secondary">#B3000000</color>
+</resources>

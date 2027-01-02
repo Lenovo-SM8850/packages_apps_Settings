@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The back of a phone, drawn for no phone in particular. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <path
+        android:fillColor="?attr/settingsLookTrackColor"
+        android:pathData="M28,4h24a6,6 0,0 1,6 6v60a6,6 0,0 1,-6 6h-24a6,6 0,0 1,-6 -6v-60a6,6 0,0 1,6 -6z" />
+    <path
+        android:fillColor="?attr/settingsLookAccentColor"
+        android:pathData="M33,11a4,4 0,1 1,-0.01 0zM33,22a4,4 0,1 1,-0.01 0z" />
+</vector>

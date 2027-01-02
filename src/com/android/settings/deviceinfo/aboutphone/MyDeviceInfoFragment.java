@@ -60,6 +60,8 @@ import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
+import org.synkaeon.settings.look.LookPages;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -91,6 +93,7 @@ public class MyDeviceInfoFragment extends DashboardFragment
 
     @Override
     public void onAttach(Context context) {
+        LookPages.styleAbout(requireActivity());
         super.onAttach(context);
         use(DeviceNamePreferenceController.class).setHost(this /* parent */);
         mBuildNumberPreferenceController = use(BuildNumberPreferenceController.class);
@@ -108,10 +111,17 @@ public class MyDeviceInfoFragment extends DashboardFragment
     @Override
     protected void onPreferenceScreenCreatedFromResource(
             @NonNull PreferenceScreen preferenceScreen) {
+        super.onPreferenceScreenCreatedFromResource(preferenceScreen);
         if (isCatalystEnabled()) {
             // remove the preference created from resource to avoid duplicated key
             preferenceScreen.removePreferenceRecursively(KEY_EID_INFO);
         }
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        LookPages.decorateAbout(requireActivity(), getListView());
     }
 
     @Override

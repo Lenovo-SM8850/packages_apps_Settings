@@ -70,6 +70,8 @@ import com.android.settingslib.widget.LayoutPreference;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.setupcompat.util.WizardManagerHelper;
 
+import org.synkaeon.settings.look.LookPages;
+
 import java.util.UUID;
 
 /**
@@ -198,7 +200,15 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     @Override
     public void addPreferencesFromResource(@XmlRes int preferencesResId) {
         super.addPreferencesFromResource(preferencesResId);
+        LookPages.prepare(getPreferenceScreen());
         checkAvailablePrefs(getPreferenceScreen());
+    }
+
+    @Override
+    protected void onPreferenceScreenCreatedFromResource(
+            @NonNull PreferenceScreen preferenceScreen) {
+        super.onPreferenceScreenCreatedFromResource(preferenceScreen);
+        LookPages.prepare(preferenceScreen);
     }
 
     @VisibleForTesting

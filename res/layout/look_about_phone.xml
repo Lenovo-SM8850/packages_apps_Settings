@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The phone with its name, see AboutHeaderPreference. -->
+<com.android.settingslib.widget.DrawableStateLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginVertical="20dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/look_about_phone" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="20dp"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/look_about_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceListItemSecondary"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textFontWeight="600"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/look_about_model"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:textAppearance="?android:attr/textAppearanceListItemSecondary"
+            android:textColor="?attr/settingsLookSecondaryTextColor"
+            android:textFontWeight="400"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/look_about_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:textAppearance="?android:attr/textAppearanceListItemSecondary"
+            android:textColor="?attr/settingsLookSecondaryTextColor"
+            android:textFontWeight="400"
+            android:textSize="14sp" />
+    </LinearLayout>
+</com.android.settingslib.widget.DrawableStateLinearLayout>

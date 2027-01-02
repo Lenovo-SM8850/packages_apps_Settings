@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The battery level with a bar below it, in a card. See BatteryCardPreference. -->
+<com.android.settingslib.widget.DrawableStateLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="bottom"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/battery_level"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:textAppearance="?android:attr/textAppearanceListItemSecondary"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textFontWeight="600"
+            android:textSize="40sp" />
+
+        <TextView
+            android:id="@+id/battery_status"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:textAlignment="gravity"
+            android:textAppearance="?android:attr/textAppearanceListItemSecondary"
+            android:textColor="?attr/settingsLookSecondaryTextColor"
+            android:textFontWeight="500"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <org.synkaeon.settings.look.BatteryBarView
+        android:id="@+id/battery_bar"
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="16dp"
+        android:radius="14dp" />
+
+    <TextView
+        android:id="@+id/battery_capacity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:textAppearance="?android:attr/textAppearanceListItemSecondary"
+        android:textColor="?attr/settingsLookSecondaryTextColor"
+        android:textFontWeight="400"
+        android:textSize="12sp" />
+</com.android.settingslib.widget.DrawableStateLinearLayout>

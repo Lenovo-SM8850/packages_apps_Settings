@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The cards on the moving colors of the page about the phone -->
+    <style name="ThemeOverlay.LookAbout" parent="">
+        <item name="settingsLookCardColor">@color/look_about_glass</item>
+        <item name="settingsLookSecondaryTextColor">@color/look_about_secondary</item>
+        <item name="android:textColorSecondary">@color/look_about_secondary</item>
+    </style>
+</resources>

@@ -1,0 +1,108 @@
+/*
+ * SPDX-FileCopyrightText: Synkaeon
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package org.synkaeon.settings.look
+
+import android.content.Context
+import android.os.Looper
+import android.view.ContextThemeWrapper
+import androidx.preference.Preference
+import androidx.preference.PreferenceCategory
+import androidx.preference.PreferenceManager
+import androidx.preference.PreferenceScreen
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.android.settings.R
+import com.android.settingslib.look.R as LookR
+import com.android.settingslib.widget.UsageProgressBarPreference
+import com.google.common.truth.Truth.assertThat
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class LookPagesTest {
+
+    private val stock =
+        ContextThemeWrapper(
+            ApplicationProvider.getApplicationContext<Context>(), R.style.Theme_SubSettings)
+    private val look =
+        ContextThemeWrapper(stock, R.style.Theme_SubSettings).apply {
+            theme.applyStyle(LookR.style.ThemeOverlay_SettingsLook_HyperOs, true)
+        }
+
+    @Before
+    fun setUp() {
+        if (Looper.myLooper() == null) Looper.prepare()
+    }
+
+    private fun screen(context: Context, key: String): PreferenceScreen =
+        PreferenceManager(context).createPreferenceScreen(context).apply { this.key = key }
+
+    private fun PreferenceScreen.hasRow(key: String) = findPreference<Preference>(key) != null
+
+    @Test
+    fun prepare_stock_changesNothing() {
+        for (key in listOf("display_settings_screen", "my_device_info_pref_screen")) {
+            val screen = screen(stock, key)
+
+            LookPages.prepare(screen)
+
+            assertThat(screen.preferenceCount).isEqualTo(0)
+        }
+    }
+
+    @Test
+    fun prepare_display_addsThePicturesOnce() {
+        val screen = screen(look, "display_settings_screen")
+
+        LookPages.prepare(screen)
+        LookPages.prepare(screen)
+
+        assertThat(screen.preferenceCount).isEqualTo(1)
+        assertThat(screen.hasRow("look_light_dark")).isTrue()
+    }
+
+    @Test
+    fun prepare_battery_replacesTheHeaderAtItsPlace() {
+        val screen = screen(look, "power_usage_summary_screen")
+        screen.addPreference(
+            UsageProgressBarPreference(look).apply {
+                key = "battery_header"
+                order = 3
+            })
+
+        LookPages.prepare(screen)
+
+        val header = screen.findPreference<Preference>("battery_header")
+        assertThat(header).isInstanceOf(BatteryCardPreference::class.java)
+        assertThat(header!!.order).isEqualTo(3)
+    }
+
+    @Test
+    fun prepare_about_keepsAllRows() {
+        val screen = screen(look, "my_device_info_pref_screen")
+        val first = PreferenceCategory(look).apply { key = "basic_info_category" }
+        val details = PreferenceCategory(look).apply { key = "device_detail_category" }
+        screen.addPreference(first)
+        screen.addPreference(details)
+        for (key in listOf("firmware_version", "build_number", "imei_info")) {
+            details.addPreference(Preference(look).apply { this.key = key })
+        }
+
+        LookPages.prepare(screen)
+
+        assertThat(first.findPreference<Preference>("firmware_version")).isNotNull()
+        assertThat(first.findPreference<Preference>("build_number")).isNotNull()
+        assertThat(details.findPreference<Preference>("imei_info")).isNotNull()
+        assertThat(screen.hasRow("look_about_header")).isTrue()
+    }
+
+    @Test
+    fun filledPart_startsAtTheStartOfTheLine() {
+        assertThat(BatteryBarView.filledPart(200, 25, isRtl = false)).isEqualTo(0f to 50f)
+        assertThat(BatteryBarView.filledPart(200, 25, isRtl = true)).isEqualTo(150f to 200f)
+    }
+}
