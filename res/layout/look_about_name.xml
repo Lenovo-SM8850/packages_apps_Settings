@@ -9,7 +9,7 @@
     android:layout_height="wrap_content"
     android:gravity="center"
     android:orientation="vertical"
-    android:paddingBottom="24dp">
+    android:paddingBottom="54dp">
 
     <TextView
         android:id="@+id/look_about_title"
@@ -26,10 +26,10 @@
         android:id="@+id/look_about_version"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="18dp"
         android:gravity="center"
         android:textAppearance="?android:attr/textAppearanceListItemSecondary"
         android:textColor="?attr/settingsLookSecondaryTextColor"
         android:textFontWeight="400"
-        android:textSize="14sp" />
+        android:textSize="12sp" />
 </LinearLayout>

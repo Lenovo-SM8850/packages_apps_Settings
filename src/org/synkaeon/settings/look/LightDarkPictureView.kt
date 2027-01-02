@@ -119,7 +119,7 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
         const val PHONE_RATIO = 1.7f
         const val CORNER_DP = 18
         const val FRAME_DP = 2
-        const val FRAME_SPACE_DP = 5
+        const val FRAME_SPACE_DP = 6
         const val LINE_ALPHA = 0xCC
 
         val NIGHT = Color.argb(0x59, 0, 0, 0x20)

@@ -94,8 +94,10 @@ class LookPagesTest {
 
         LookPages.prepare(screen)
 
-        assertThat(first.findPreference<Preference>("firmware_version")).isNotNull()
-        assertThat(first.findPreference<Preference>("build_number")).isNotNull()
+        // Each version has a card of its own in HyperOS.
+        assertThat(screen.findPreference<Preference>("firmware_version")!!.parent!!.preferenceCount)
+            .isEqualTo(1)
+        assertThat(screen.findPreference<Preference>("build_number")).isNotNull()
         assertThat(details.findPreference<Preference>("imei_info")).isNotNull()
         assertThat(screen.hasRow("look_about_header")).isTrue()
     }

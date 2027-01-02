@@ -9,6 +9,7 @@ import android.app.UiModeManager
 import android.content.Context
 import android.content.res.Configuration
 import android.view.View
+import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.RadioButton
 import android.widget.TextView
@@ -62,6 +63,9 @@ class LightDarkPreference(context: Context) :
         val hasFrame = look == SettingsLook.HYPER_OS
         option.requireViewById<LightDarkPictureView>(R.id.picture).apply {
             isSquare = hasFrame
+            // In a card the picture needs some space above it.
+            (layoutParams as ViewGroup.MarginLayoutParams).topMargin =
+                if (hasFrame) 0 else (CARD_PADDING_DP * resources.displayMetrics.density).toInt()
             isDarkPicture = isDark
             hasFrameAround = hasFrame && isChosen
         }
@@ -99,5 +103,6 @@ class LightDarkPreference(context: Context) :
 
     private companion object {
         const val DISABLED_ALPHA = 0.4f
+        const val CARD_PADDING_DP = 24
     }
 }

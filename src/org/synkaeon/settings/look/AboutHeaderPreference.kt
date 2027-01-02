@@ -83,6 +83,6 @@ class AboutHeaderPreference(context: Context) :
 
     private companion object {
         const val PROPERTY_VERSION = "ro.synkaeon.display.version"
-        const val PART_OF_PAGE = 0.42f
+        const val PART_OF_PAGE = 0.44f
     }
 }

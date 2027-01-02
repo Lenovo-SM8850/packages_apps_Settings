@@ -18,6 +18,7 @@ import com.android.settings.deviceinfo.StorageDashboardFragment
 import com.android.settings.deviceinfo.TopLevelStoragePreferenceController
 import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.widget.SettingsPreferenceGroupAdapter
+import com.android.settingslib.widget.UntitledPreferenceCategory
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.CollapsingToolbarLayout
 
@@ -42,6 +43,7 @@ object LookPages {
     // After the three rows that the first card of the page has in the XML file.
     private const val ORDER_ABOUT_STORAGE = 10
     private const val ORDER_FIRST = -1000
+    private const val ORDER_ABOUT_CARDS = -900
 
     /** Changes [screen] before anything else uses its rows. Nothing happens in the stock look. */
     @JvmStatic
@@ -93,10 +95,20 @@ object LookPages {
             }
         first.addPreference(storage)
         TopLevelStoragePreferenceController(screen.context, KEY_ABOUT_STORAGE).updateState(storage)
+        val hasCardForEach = SettingsLook.of(screen.context) == SettingsLook.HYPER_OS
+        first.order = ORDER_ABOUT_CARDS
         ABOUT_VERSIONS.forEachIndexed { index, key ->
-            screen.findPreference<Preference>(key)?.let {
-                moveTo(first, it, ORDER_ABOUT_STORAGE + 1 + index)
-            }
+            val version = screen.findPreference<Preference>(key) ?: return@forEachIndexed
+            val card =
+                if (!hasCardForEach) first
+                else {
+                    UntitledPreferenceCategory(screen.context).also {
+                        it.key = "look_about_card_$key"
+                        it.order = ORDER_ABOUT_CARDS + 1 + index
+                        screen.addPreference(it)
+                    }
+                }
+            moveTo(card, version, ORDER_ABOUT_STORAGE + 1 + index)
         }
     }
 
