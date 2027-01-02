@@ -343,6 +343,82 @@ class SystemStyleTest {
         assertThat(styles.chosenParts).isEqualTo(ticked - StylePart.CHARGING)
     }
 
+    @Test
+    fun lookOf_isWhatThePartReallyHas() {
+        assertThat(styles.lookOf(StylePart.QUICK_SETTINGS)).isEqualTo(SystemStyle.STOCK)
+        store.values[PANEL] = "7"
+        assertThat(styles.lookOf(StylePart.QUICK_SETTINGS)).isEqualTo(SystemStyle.ONE_UI)
+        store.values[PANEL] = "3"
+        assertThat(styles.lookOf(StylePart.QUICK_SETTINGS)).isNull()
+
+        styles.apply(SystemStyle.HYPER_OS, ticked)
+        assertThat(styles.lookOf(StylePart.QUICK_SETTINGS)).isEqualTo(SystemStyle.HYPER_OS)
+        // HyperOS has none of its own here.
+        assertThat(styles.lookOf(StylePart.SHORTCUTS)).isEqualTo(SystemStyle.STOCK)
+        assertThat(StylePart.entries.filter(styles::isOwn)).isEmpty()
+    }
+
+    @Test
+    fun set_onePartHasAnotherLookUntilItFollowsAgain() {
+        styles.apply(SystemStyle.HYPER_OS, ticked)
+        store.values[VOLUME] = "3"
+
+        styles.set(StylePart.QUICK_SETTINGS, SystemStyle.ONE_UI)
+        assertThat(styles.lookOf(StylePart.QUICK_SETTINGS)).isEqualTo(SystemStyle.ONE_UI)
+        assertThat(styles.isOwn(StylePart.QUICK_SETTINGS)).isTrue()
+        assertThat(styles.isMixed).isTrue()
+
+        styles.set(StylePart.QUICK_SETTINGS, null)
+        assertThat(styles.isOwn(StylePart.QUICK_SETTINGS)).isFalse()
+        // Only that part
+        assertThat(store.values[VOLUME]).isEqualTo("3")
+    }
+
+    @Test
+    fun set_canBeUndone() {
+        styles.apply(SystemStyle.HYPER_OS, ticked)
+        val before = withoutUndo()
+
+        styles.set(StylePart.CHARGING, SystemStyle.STOCK)
+        assertThat(styles.lookOf(StylePart.CHARGING)).isEqualTo(SystemStyle.STOCK)
+        styles.undo()
+
+        assertThat(store.values).isEqualTo(before)
+    }
+
+    @Test
+    fun restoreAll_givesEveryPartTheStyleAgain() {
+        styles.apply(SystemStyle.COLOR_OS, ticked)
+        styles.set(StylePart.QUICK_SETTINGS, SystemStyle.STOCK)
+        store.values[NewStylePart.DIALOGS.key] = "8"
+        val mixed = withoutUndo()
+
+        styles.restoreAll()
+        assertThat(styles.isMixed).isFalse()
+        assertThat(store.values).doesNotContainKey(NewStylePart.DIALOGS.key)
+
+        styles.undo()
+        assertThat(store.values).isEqualTo(mixed)
+    }
+
+    @Test
+    fun restoreAll_withoutAStyleIsStock() {
+        store.values[PANEL] = "7"
+        store.values[NewStylePart.TOAST.key] = "2"
+
+        styles.restoreAll()
+
+        assertThat(withoutUndo()).isEmpty()
+    }
+
+    @Test
+    fun pile_isNotMarkedWhileTheStyleLeavesItOut() {
+        styles.apply(SystemStyle.COLOR_OS, ticked)
+
+        assertThat(styles.isOwn(StylePart.NOTIFICATION_PILE)).isFalse()
+        assertThat(styles.isMixed).isFalse()
+    }
+
     private fun withoutUndo() = store.values - UNDO
 
     private companion object {

@@ -41,7 +41,7 @@ class HomepageLookHeader private constructor(private val activity: Activity) {
             .inflate(R.layout.homepage_look_header, appBar, false) as CollapsingToolbarLayout
         appBar.addView(title, 0)
         SettingsLookToolbar.applyTo(title, appBar)
-        styleSearch()
+        styleSearch(activity.requireViewById(R.id.search_action_bar))
         update()
     }
 
@@ -59,27 +59,6 @@ class HomepageLookHeader private constructor(private val activity: Activity) {
         search.updatePadding(
             top = 0,
             bottom = SettingsLook.sizeOf(activity, LookR.attr.settingsLookGroupGap, 0))
-    }
-
-    private fun styleSearch() {
-        val field = activity.requireViewById<View>(R.id.search_action_bar)
-        val card = field.parent as? MaterialCardView ?: return
-        val height = SettingsLook.sizeOf(activity, LookR.attr.settingsLookSearchHeight, 0)
-        card.radius = height / 2f
-        card.strokeWidth = 0
-        card.setCardBackgroundColor(
-            SettingsLook.colorOf(activity, LookR.attr.settingsLookSearchColor, Color.TRANSPARENT))
-        // The stock background of the field is darker than the page.
-        val ripple = activity.getColor(
-            com.android.settingslib.widget.theme.R.color.settingslib_preference_ripple_color)
-        field.background = RippleDrawable(
-            ColorStateList.valueOf(ripple), null, ColorDrawable(Color.WHITE))
-        field.minimumHeight = height
-        val padding = (SEARCH_PADDING_DP * activity.resources.displayMetrics.density).toInt()
-        field.setPaddingRelative(padding, 0, padding, 0)
-        activity.requireViewById<TextView>(R.id.search_bar_title).setTextColor(
-            SettingsLook.colorOf(activity, LookR.attr.settingsLookSecondaryTextColor, Color.GRAY))
-        SettingsLookFont.applyTo(field)
     }
 
     /** Keeps the title below the status bar, which is [inset] high. */
@@ -116,5 +95,30 @@ class HomepageLookHeader private constructor(private val activity: Activity) {
         fun install(activity: Activity): HomepageLookHeader? =
             if (SettingsLook.of(activity) == SettingsLook.STOCK) null
             else HomepageLookHeader(activity)
+
+        /** Draws the search field of search_bar.xml as the look has it, [field] is its inner part. */
+        fun styleSearch(field: View) {
+            val context = field.context
+            if (SettingsLook.of(context) == SettingsLook.STOCK) return
+            val card = field.parent as? MaterialCardView ?: return
+            val height = SettingsLook.sizeOf(context, LookR.attr.settingsLookSearchHeight, 0)
+            card.radius = height / 2f
+            card.strokeWidth = 0
+            card.setCardBackgroundColor(
+                SettingsLook.colorOf(
+                    context, LookR.attr.settingsLookSearchColor, Color.TRANSPARENT))
+            // The stock background of the field is darker than the page.
+            val ripple = context.getColor(
+                com.android.settingslib.widget.theme.R.color.settingslib_preference_ripple_color)
+            field.background = RippleDrawable(
+                ColorStateList.valueOf(ripple), null, ColorDrawable(Color.WHITE))
+            field.minimumHeight = height
+            val padding = (SEARCH_PADDING_DP * context.resources.displayMetrics.density).toInt()
+            field.setPaddingRelative(padding, 0, padding, 0)
+            field.requireViewById<TextView>(R.id.search_bar_title).setTextColor(
+                SettingsLook.colorOf(
+                    context, LookR.attr.settingsLookSecondaryTextColor, Color.GRAY))
+            SettingsLookFont.applyTo(field)
+        }
     }
 }
