@@ -375,6 +375,17 @@ class SystemStyleTest {
     }
 
     @Test
+    fun set_theStyleOfTheSystemIsNoChoiceOfItsOwn() {
+        styles.apply(SystemStyle.HYPER_OS, ticked - StylePart.QUICK_SETTINGS)
+        assertThat(styles.isOwn(StylePart.QUICK_SETTINGS)).isTrue()
+
+        styles.set(StylePart.QUICK_SETTINGS, SystemStyle.HYPER_OS)
+
+        assertThat(styles.isOwn(StylePart.QUICK_SETTINGS)).isFalse()
+        assertThat(styles.isMixed).isFalse()
+    }
+
+    @Test
     fun set_canBeUndone() {
         styles.apply(SystemStyle.HYPER_OS, ticked)
         val before = withoutUndo()
