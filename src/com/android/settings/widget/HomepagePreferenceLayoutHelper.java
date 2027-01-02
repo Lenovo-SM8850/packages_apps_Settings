@@ -16,7 +16,9 @@
 
 package com.android.settings.widget;
 
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.preference.Preference;
@@ -29,6 +31,7 @@ import com.android.settingslib.widget.SettingsThemeHelper;
 /** Helper for homepage preference to manage layout. */
 public class HomepagePreferenceLayoutHelper {
 
+    private final Preference mPreference;
     private View mIcon;
     private View mText;
     private View mAlertFrame;
@@ -47,6 +50,7 @@ public class HomepagePreferenceLayoutHelper {
     }
 
     public HomepagePreferenceLayoutHelper(Preference preference) {
+        mPreference = preference;
         preference.setLayoutResource(
                 SettingsThemeHelper.isExpressiveTheme(preference.getContext())
                         ? R.layout.homepage_preference_expressive
@@ -104,6 +108,16 @@ public class HomepagePreferenceLayoutHelper {
         }
     }
 
+    private void setBadge(ImageView icon) {
+        if (icon == null) {
+            return;
+        }
+        final Drawable badge = HomepageBadge.from(icon.getContext(), mPreference.getIcon());
+        if (badge != null) {
+            icon.setImageDrawable(badge);
+        }
+    }
+
     void onBindViewHolder(PreferenceViewHolder holder) {
         mIcon = holder.findViewById(R.id.icon_frame);
         mText = holder.findViewById(R.id.text_frame);
@@ -111,6 +125,7 @@ public class HomepagePreferenceLayoutHelper {
         mAlertUnnumbered = holder.findViewById(R.id.alert_unnumbered);
         mAlertNumberedFrame = holder.findViewById(R.id.alert_numbered_frame);
         mAlertNumberText = (TextView) holder.findViewById(R.id.alert_number_fg);
+        setBadge((ImageView) holder.findViewById(android.R.id.icon));
         setIconVisible(mIconVisible);
         setIconPaddingStart(mIconPaddingStart);
         setTextPaddingStart(mTextPaddingStart);
