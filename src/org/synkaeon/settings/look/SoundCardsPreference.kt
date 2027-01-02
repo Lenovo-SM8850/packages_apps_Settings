@@ -113,7 +113,7 @@ class SoundCardsPreference(
     }
 
     private fun bindCard(view: View, card: Card, row: Preference) {
-        view.requireViewById<TextView>(R.id.look_sound_title).text = row.title
+        view.requireViewById<TextView>(R.id.look_sound_title).text = titleOf(card, row)
         view.requireViewById<TextView>(R.id.look_sound_summary).apply {
             text = names[card.type] ?: row.summary
             visibility = if (text.isNullOrBlank()) View.GONE else View.VISIBLE
@@ -121,6 +121,15 @@ class SoundCardsPreference(
         view.requireViewById<ImageView>(R.id.look_sound_icon).setImageResource(iconOf(card.type))
         view.isEnabled = row.isEnabled
         view.setOnClickListener { row.performClick() }
+    }
+
+    /** The ringtone has a short name, and the number of its SIM card if another one is there. */
+    private fun titleOf(card: Card, row: Preference): CharSequence? {
+        if (card.type != RingtoneManager.TYPE_RINGTONE) return row.title
+        val name = context.getString(R.string.sim_ringtone_title)
+        val second = rest?.findPreference<Preference>(KEY_SECOND_RINGTONE)
+        return if (second == null || !second.isVisible || !second.isEnabled) name
+        else "$name - ${context.getString(R.string.sim_card_number_title, 1)}"
     }
 
     /** Puts the two small cards side by side or one above the other, with the same space. */
@@ -146,6 +155,9 @@ class SoundCardsPreference(
 
     companion object {
         private const val SPACE_DP = 12
+
+        // It has no card, so it stays in the list.
+        private const val KEY_SECOND_RINGTONE = "ringtone2"
 
         private val SLOTS =
             listOf(R.id.look_sound_large, R.id.look_sound_first, R.id.look_sound_second)
