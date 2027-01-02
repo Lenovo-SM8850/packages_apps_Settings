@@ -39,6 +39,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
 import com.android.settings.datetime.timezone.BaseTimeZonePicker.OnListItemClickListener;
+import com.android.settingslib.widget.SettingsLookRows;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
 import java.lang.annotation.Retention;
@@ -130,7 +131,8 @@ public class BaseTimeZoneAdapter<T extends BaseTimeZoneAdapter.AdapterItem>
 
             View itemView = holder.itemView;
             if (SettingsThemeHelper.isExpressiveTheme(itemView.getContext())) {
-                int backgroundRes = getBackgroundRes(position);
+                int backgroundRes = SettingsLookRows.backgroundFor(
+                        itemView.getContext(), getBackgroundRes(position));
                 itemView.setBackgroundResource(backgroundRes);
                 itemView.invalidate();
             }

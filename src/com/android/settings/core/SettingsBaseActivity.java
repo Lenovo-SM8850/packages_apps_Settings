@@ -21,6 +21,7 @@ import android.app.ActivityManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -51,6 +52,7 @@ import com.android.settingslib.collapsingtoolbar.widget.ScrollableToolbarItemLay
 import com.android.settingslib.core.lifecycle.HideNonSystemOverlayMixin;
 import com.android.settingslib.transition.SettingsTransitionHelper.TransitionType;
 import com.android.settingslib.widget.ExpressiveDesignEnabledProvider;
+import com.android.settingslib.widget.SettingsLookActivityController;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
 import com.google.android.material.appbar.AppBarLayout;
@@ -89,11 +91,24 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
     protected CollapsingToolbarLayout mCollapsingToolbarLayout;
     protected AppBarLayout mAppBarLayout;
 
+    private final SettingsLookActivityController mLookController =
+            new SettingsLookActivityController(this);
     private CollapsingToolbarDelegate mToolbarDelegate;
 
     @Override
     public CategoryMixin getCategoryMixin() {
         return mCategoryMixin;
+    }
+
+    @Override
+    protected void onApplyThemeResource(Resources.Theme theme, int resid, boolean first) {
+        super.onApplyThemeResource(theme, resid, first);
+        applyLook(theme);
+    }
+
+    /** Puts the look of Settings on the theme, after any style that an activity adds itself. */
+    protected final void applyLook(Resources.Theme theme) {
+        mLookController.applyTo(theme);
     }
 
     @Override

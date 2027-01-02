@@ -19,6 +19,7 @@ package com.android.settings.core;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
@@ -28,6 +29,7 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceViewHolder;
 
+import com.android.settingslib.widget.SettingsLookRows;
 import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.settingslib.widget.theme.R;
 
@@ -68,12 +70,25 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
     }
 
     @Override
+    @NonNull
+    public PreferenceViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        final PreferenceViewHolder holder = super.onCreateViewHolder(parent, viewType);
+        SettingsLookRows.adapt(holder.itemView);
+        return holder;
+    }
+
+    @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
         updateBackground(holder, position);
     }
 
     protected @DrawableRes int getRoundCornerDrawableRes(int position, boolean isSelected) {
+        return SettingsLookRows.backgroundFor(mPreferenceGroup.getContext(),
+                getStockDrawableRes(position, isSelected), getItem(position));
+    }
+
+    private @DrawableRes int getStockDrawableRes(int position, boolean isSelected) {
         int CornerType = mRoundCornerMappingList.get(position);
 
         if ((CornerType & ROUND_CORNER_CENTER) == 0) {

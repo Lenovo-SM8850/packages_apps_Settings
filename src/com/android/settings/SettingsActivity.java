@@ -80,6 +80,7 @@ import com.android.settingslib.RestrictedPreferenceHelperProvider;
 import com.android.settingslib.core.instrumentation.Instrumentable;
 import com.android.settingslib.core.instrumentation.SharedPreferencesLogger;
 import com.android.settingslib.drawer.DashboardCategory;
+import com.android.settingslib.look.SettingsLook;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
 import com.google.android.setupcompat.util.WizardManagerHelper;
@@ -325,9 +326,11 @@ public class SettingsActivity extends SettingsBaseActivity
             mMainSwitch.setMetricsCategory(lookupMetricsCategory());
             mMainSwitch.setTranslationZ(findViewById(R.id.main_content).getTranslationZ() + 1);
             if (SettingsThemeHelper.isExpressiveTheme(this)) {
-                final int paddingHorizontal = getResources().getDimensionPixelSize(
-                        com.android.settingslib.widget.theme
-                                .R.dimen.settingslib_expressive_space_small1);
+                final int paddingHorizontal = SettingsLook.sizeOf(this,
+                        com.android.settingslib.look.R.attr.settingsLookSideMargin,
+                        getResources().getDimensionPixelSize(
+                                com.android.settingslib.widget.theme
+                                        .R.dimen.settingslib_expressive_space_small1));
                 mMainSwitch.setPadding(paddingHorizontal, 0, paddingHorizontal, 0);
             }
         }
@@ -514,6 +517,7 @@ public class SettingsActivity extends SettingsBaseActivity
         if (!WizardManagerHelper.isAnySetupWizard(getIntent())
                 && SettingsThemeHelper.isExpressiveTheme(this)) {
             theme.applyStyle(R.style.Theme_SubSettings_Expressive, true);
+            applyLook(theme);
         }
     }
 

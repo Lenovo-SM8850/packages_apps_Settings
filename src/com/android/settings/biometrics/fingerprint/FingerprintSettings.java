@@ -117,6 +117,7 @@ import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.transition.SettingsTransitionHelper;
 import com.android.settingslib.widget.ButtonPreference;
 import com.android.settingslib.widget.FooterPreference;
+import com.android.settingslib.widget.SettingsLookRows;
 import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.settingslib.widget.TwoTargetPreference;
 
@@ -2297,6 +2298,11 @@ private void setupFingerprintUnlockCategoryPreferencesForScreenOffUnlock() {
         }
 
         @DrawableRes int getBackgroundRes(boolean isHighlighted) {
+            return SettingsLookRows.backgroundFor(
+                    getContext(), getStockBackgroundRes(isHighlighted), this);
+        }
+
+        private @DrawableRes int getStockBackgroundRes(boolean isHighlighted) {
             if (SettingsThemeHelper.isExpressiveTheme(getContext())) {
                 final int pos = getItemPosition();
                 if (pos == ITEM_POSITION_SINGLE) {

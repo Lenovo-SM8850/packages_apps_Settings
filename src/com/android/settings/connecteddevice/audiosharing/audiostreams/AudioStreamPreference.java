@@ -31,6 +31,7 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 import com.android.settingslib.utils.ThreadUtils;
+import com.android.settingslib.widget.SettingsLookRows;
 import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.settingslib.widget.TwoTargetPreference;
 
@@ -154,6 +155,12 @@ class AudioStreamPreference extends TwoTargetPreference {
     @VisibleForTesting
     @DrawableRes
     int getBackgroundRes(boolean isHighlighted) {
+        return SettingsLookRows.backgroundFor(
+                getContext(), getStockBackgroundRes(isHighlighted), this);
+    }
+
+    @DrawableRes
+    private int getStockBackgroundRes(boolean isHighlighted) {
         if (SettingsThemeHelper.isExpressiveTheme(getContext())) {
             final int pos = getItemPosition();
             if (pos == ITEM_POSITION_SINGLE) {

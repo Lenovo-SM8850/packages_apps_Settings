@@ -33,6 +33,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.PackageManager.ApplicationInfoFlags;
 import android.content.pm.UserInfo;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Process;
@@ -79,6 +80,7 @@ import com.android.settings.safetycenter.SafetyCenterManagerWrapper;
 import com.android.settings.search.SearchResultTrampoline;
 import com.android.settingslib.Utils;
 import com.android.settingslib.core.lifecycle.HideNonSystemOverlayMixin;
+import com.android.settingslib.widget.SettingsLookActivityController;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
 import com.google.android.setupcompat.util.WizardManagerHelper;
@@ -109,6 +111,8 @@ public class SettingsHomepageActivity extends FragmentActivity implements
     static final int DEFAULT_HIGHLIGHT_MENU_KEY = R.string.menu_key_aeonlab;
     private static final long HOMEPAGE_LOADING_TIMEOUT_MS = 300;
 
+    private final SettingsLookActivityController mLookController =
+            new SettingsLookActivityController(this);
     private TopLevelSettings mMainFragment;
     private View mHomepageView;
     private View mSuggestionView;
@@ -182,6 +186,12 @@ public class SettingsHomepageActivity extends FragmentActivity implements
     @Override
     public CategoryMixin getCategoryMixin() {
         return mCategoryMixin;
+    }
+
+    @Override
+    protected void onApplyThemeResource(Resources.Theme theme, int resid, boolean first) {
+        super.onApplyThemeResource(theme, resid, first);
+        mLookController.applyTo(theme);
     }
 
     @Override
