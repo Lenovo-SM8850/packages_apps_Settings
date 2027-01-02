@@ -45,4 +45,13 @@ class FirstPageTest {
         assertThat(FirstPage.iconColor(SettingsLook.HYPER_OS, "an.app", 0xFFFFD0CC.toInt()))
             .isEqualTo(0xFFE64B3B.toInt())
     }
+
+    @Test
+    fun isAlwaysDescribed_onlyForRowsWithoutAState() {
+        assertThat(FirstPage.isAlwaysDescribed("top_level_network")).isTrue()
+        assertThat(FirstPage.isAlwaysDescribed("top_level_aeonlab")).isTrue()
+        for (key in listOf("home_row_wifi", "top_level_battery", "top_level_storage", null)) {
+            assertThat(FirstPage.isAlwaysDescribed(key)).isFalse()
+        }
+    }
 }

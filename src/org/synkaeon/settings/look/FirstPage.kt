@@ -114,6 +114,18 @@ object FirstPage {
         }
     }
 
+    /** The card with the accounts that other apps add. */
+    const val KEY_ACCOUNTS = "top_level_account_category"
+
+    // Their controllers choose between texts that all only describe the page.
+    private val DESCRIBED =
+        setOf("top_level_network", "top_level_aeonlab", "top_level_display", "top_level_accounts",
+            "top_level_connected_devices")
+
+    /** Whether the summary of the row with [key] is never a state of the phone. */
+    @JvmStatic
+    fun isAlwaysDescribed(key: String?): Boolean = key in DESCRIBED
+
     private const val ORDER_FIRST_ROW = -1000
 
     private const val GROUP_LINK = 0

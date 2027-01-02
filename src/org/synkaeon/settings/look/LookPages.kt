@@ -40,7 +40,6 @@ object LookPages {
     private const val KEY_SOUND_CARDS = "look_sound_cards"
     private const val KEY_SOUND_HIDDEN = "look_sound_hidden_rows"
     private const val KEY_ACCOUNT_CARD = "look_account_card"
-    private const val KEY_ACCOUNTS = "top_level_account_category"
     private const val KEY_ABOUT_HEADER = "look_about_header"
     private const val KEY_ABOUT_STORAGE = "look_about_storage"
     private const val KEY_ABOUT_FIRST = "basic_info_category"
@@ -109,7 +108,7 @@ object LookPages {
     private fun prepareFirst(screen: PreferenceScreen) {
         val look = SettingsLook.of(screen.context)
         FirstPage.arrange(screen, look)
-        val accounts = screen.findPreference<PreferenceCategory>(KEY_ACCOUNTS) ?: return
+        val accounts = screen.findPreference<PreferenceCategory>(FirstPage.KEY_ACCOUNTS) ?: return
         val hasCard =
             look == SettingsLook.ONE_UI && AccountCardPreference.isUseful(screen.context)
         if (hasCard && accounts.findPreference<Preference>(KEY_ACCOUNT_CARD) == null) {

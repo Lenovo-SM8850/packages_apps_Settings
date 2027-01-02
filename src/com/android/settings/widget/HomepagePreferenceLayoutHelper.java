@@ -23,6 +23,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.preference.Preference;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
@@ -31,12 +32,14 @@ import com.android.settingslib.look.SettingsLook;
 import com.android.settingslib.widget.SettingsLookRows;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
+import org.synkaeon.settings.look.FirstPage;
+
 /** Helper for homepage preference to manage layout. */
 public class HomepagePreferenceLayoutHelper {
 
     private final Preference mPreference;
     // What the page is about, from the XML file. A controller sets the state of the phone later.
-    private final CharSequence mDescription;
+    private CharSequence mDescription;
     private View mIcon;
     private View mText;
     private View mAlertFrame;
@@ -114,12 +117,31 @@ public class HomepagePreferenceLayoutHelper {
         }
     }
 
+    /**
+     * Sets the summary that only says what the page is about, which a look does not show. Any other
+     * one is a state of the phone.
+     */
+    public void setDescription(CharSequence description) {
+        mDescription = description;
+    }
+
+    private boolean isDescription() {
+        // Accounts tell with an alert if something needs attention.
+        return isAccount() || FirstPage.isAlwaysDescribed(mPreference.getKey())
+                || TextUtils.equals(mDescription, mPreference.getSummary());
+    }
+
+    private boolean isAccount() {
+        final PreferenceGroup parent = mPreference.getParent();
+        return parent != null && TextUtils.equals(parent.getKey(), FirstPage.KEY_ACCOUNTS);
+    }
+
     private void setBadge(ImageView icon) {
         if (icon == null) {
             return;
         }
         final Drawable badge = HomepageBadge.from(icon.getContext(), mPreference.getIcon(),
-                mPreference.getKey());
+                mPreference.getKey(), isAccount());
         if (badge != null) {
             icon.setImageDrawable(badge);
         }
@@ -134,8 +156,7 @@ public class HomepagePreferenceLayoutHelper {
             title.setSingleLine(false);
             title.setMaxLines(2);
         }
-        SettingsLookRows.bindFirstPage(holder.itemView,
-                TextUtils.equals(mDescription, mPreference.getSummary()));
+        SettingsLookRows.bindFirstPage(holder.itemView, isDescription());
     }
 
     void onBindViewHolder(PreferenceViewHolder holder) {

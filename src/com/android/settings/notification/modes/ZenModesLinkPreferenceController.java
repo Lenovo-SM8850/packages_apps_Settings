@@ -24,10 +24,14 @@ import androidx.preference.PreferenceScreen;
 
 import com.android.settings.Utils;
 import com.android.settings.core.BasePreferenceController;
+import com.android.settings.widget.HomepagePreferenceLayoutHelper.HomepagePreferenceLayout;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnStart;
 import com.android.settingslib.core.lifecycle.events.OnStop;
+import com.android.settingslib.notification.modes.ZenMode;
 import com.android.settingslib.notification.modes.ZenModesBackend;
+
+import java.util.List;
 
 public class ZenModesLinkPreferenceController extends BasePreferenceController
         implements LifecycleObserver, OnStart, OnStop {
@@ -77,7 +81,14 @@ public class ZenModesLinkPreferenceController extends BasePreferenceController
     @Override
     public void updateState(Preference preference) {
         try {
-            preference.setSummary(mSummaryBuilder.getModesSummary(mBackend.getModes()));
+            final List<ZenMode> modes = mBackend.getModes();
+            final String summary = mSummaryBuilder.getModesSummary(modes);
+            if (preference instanceof HomepagePreferenceLayout row) {
+                // Without an active mode this is only a list of some of them.
+                final boolean isState = modes.stream().anyMatch(ZenMode::isActive);
+                row.getHelper().setDescription(isState ? null : summary);
+            }
+            preference.setSummary(summary);
         } catch (SecurityException e) {
             // Standard usage should have the correct permissions to read zen state. But if we don't
             // for whatever reason, don't crash.

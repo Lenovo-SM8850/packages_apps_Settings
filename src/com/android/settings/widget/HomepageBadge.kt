@@ -27,23 +27,29 @@ object HomepageBadge {
     private const val GLYPH = 0.62f
     private const val CORNER = 0.28f
 
+    private const val KEY_ACCOUNT = "top_level_accounts"
+
     private const val GRAY_ON_LIGHT = 0xFF404040.toInt()
     private const val GRAY_ON_DARK = 0xFFAAAAAA.toInt()
 
     /**
      * The icon of the row with [key] in the look, which takes the place of [icon]. If that comes
      * from an icon pack, it is made out of its parts, which are a glyph on a light shape. Returns
-     * null with the stock look and for a picture, such as that of an account.
+     * null with the stock look and for a picture, such as that of an account. An account without a
+     * picture, which [isAccount] says, has a person.
      */
     @JvmStatic
-    fun from(context: Context, icon: Drawable?, key: String?): Drawable? {
+    @JvmOverloads
+    fun from(
+        context: Context, icon: Drawable?, key: String?, isAccount: Boolean = false,
+    ): Drawable? {
         val look = SettingsLook.of(context)
         if (look == SettingsLook.STOCK) return null
         if (LookIcons.hasOwnIcon(key)) LookIcons.drawableFor(context, key)?.let { return it }
         if (icon !is LayerDrawable || icon.numberOfLayers != 2) return null
         val shape = icon.getDrawable(0) as? AdaptiveIconShapeDrawable ?: return null
         val own = (shape.paint.colorFilter as? PorterDuffColorFilter)?.color ?: shape.paint.color
-        LookIcons.drawableFor(context, key)?.let { return it }
+        LookIcons.drawableFor(context, if (isAccount) KEY_ACCOUNT else key)?.let { return it }
         val color = FirstPage.iconColor(look, key, own)
 
         val size = SettingsLook.sizeOf(
