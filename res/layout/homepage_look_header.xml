@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The title of the first page in a look of Settings, see HomepageLookHeader. -->
+<com.google.android.material.appbar.CollapsingToolbarLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/homepage_look_header"
+    style="@style/SettingsLibCollapsingToolbarLayoutStyle.Expressive"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:theme="@style/SettingsLibTheme.CollapsingToolbar.Expressive"
+    app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
+    app:title="@string/settings_label"
+    app:toolbarId="@id/homepage_look_toolbar">
+
+    <Toolbar
+        android:id="@+id/homepage_look_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?android:attr/actionBarSize"
+        app:layout_collapseMode="pin" />
+</com.google.android.material.appbar.CollapsingToolbarLayout>

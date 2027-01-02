@@ -113,6 +113,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
 
     private final SettingsLookActivityController mLookController =
             new SettingsLookActivityController(this);
+    private HomepageLookHeader mLookHeader;
     private TopLevelSettings mMainFragment;
     private View mHomepageView;
     private View mSuggestionView;
@@ -270,6 +271,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         mIsTwoPane = ActivityEmbeddingUtils.isAlreadyEmbedded(this);
 
         initHomepageContainer();
+        mLookHeader = HomepageLookHeader.install(this);
         updateHomepageBackground();
         mLoadedListeners = new ArraySet<>();
 
@@ -367,6 +369,9 @@ public class SettingsHomepageActivity extends FragmentActivity implements
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        if (mLookHeader != null) {
+            mLookHeader.update();
+        }
         updateHomepageUI();
     }
 
@@ -433,6 +438,11 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                     // Apply the insets paddings to the view.
                     v.setPadding(insets.left, 0, insets.right, insets.bottom);
 
+                    if (mLookHeader != null) {
+                        mLookHeader.setTopInset(insets.top);
+                        return WindowInsetsCompat.CONSUMED;
+                    }
+
                     // reset the top padding of search bar container to original top padding
                     // plus insets top.
                     View container = findViewById(R.id.app_bar_container);
@@ -465,6 +475,10 @@ public class SettingsHomepageActivity extends FragmentActivity implements
 
     private void updateHomepageBackground() {
         if (!mIsEmbeddingActivityEnabled) {
+            if (mLookHeader != null) {
+                mLookHeader.setBackgroundColor(Utils.getColorAttrDefaultColor(this,
+                        android.R.attr.colorBackground));
+            }
             return;
         }
 
@@ -479,6 +493,9 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         findViewById(android.R.id.content).setBackgroundColor(color);
         //Update search bar background
         findViewById(R.id.app_bar_container).setBackgroundColor(color);
+        if (mLookHeader != null) {
+            mLookHeader.setBackgroundColor(color);
+        }
     }
 
     private void showSuggestionFragment(boolean scrollNeeded) {
