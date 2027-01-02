@@ -6857,6 +6857,14 @@
                        android:value="org.synkaeon.settings.display.refreshrate.ScreenRefreshRateFragment"/>
         </activity>
 
+        <!-- Opened by Aeon Lab, and by SystemUI from the menu of the lock screen -->
+        <activity android:name="org.synkaeon.settings.fragments.lockscreen.editor.LockScreenEditorActivity"
+            android:label="@string/lock_editor_title"
+            android:theme="@style/Theme.SpaLib"
+            android:launchMode="singleTop"
+            android:taskAffinity="com.android.settings"
+            android:exported="false" />
+
         <!-- Smart Pixels -->
         <activity android:name=".Settings$SmartPixelsActivity"
             android:label="@string/smart_pixels_title"
