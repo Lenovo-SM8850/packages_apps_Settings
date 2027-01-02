@@ -77,6 +77,7 @@ import com.android.settings.wfd.WifiDisplaySettings;
 import com.android.settings.widget.SettingsMainSwitchBar;
 import com.android.settingslib.RestrictedPreferenceHelper;
 import com.android.settingslib.RestrictedPreferenceHelperProvider;
+import com.android.settingslib.collapsingtoolbar.SettingsLookToolbar;
 import com.android.settingslib.core.instrumentation.Instrumentable;
 import com.android.settingslib.core.instrumentation.SharedPreferencesLogger;
 import com.android.settingslib.drawer.DashboardCategory;
@@ -184,8 +185,6 @@ public class SettingsActivity extends SettingsBaseActivity
 
     private static final String EXTRA_UI_OPTIONS = "settings:ui_options";
 
-    private static final int EXPRESSIVE_BACK_ICON =
-            com.android.settingslib.collapsingtoolbar.R.drawable.settingslib_expressive_icon_back;
 
     private String mFragmentClass;
     private String mHighlightMenuKey;
@@ -412,7 +411,7 @@ public class SettingsActivity extends SettingsBaseActivity
             actionBar.setDisplayHomeAsUpEnabled(isActionBarButtonEnabled);
             actionBar.setHomeButtonEnabled(isActionBarButtonEnabled);
             if (SettingsThemeHelper.isExpressiveTheme(this)) {
-                actionBar.setHomeAsUpIndicator(EXPRESSIVE_BACK_ICON);
+                actionBar.setHomeAsUpIndicator(SettingsLookToolbar.backIconOf(this));
             }
             actionBar.setDisplayShowTitleEnabled(true);
         }

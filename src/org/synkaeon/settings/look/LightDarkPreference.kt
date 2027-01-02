@@ -14,6 +14,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.RadioButton
 import android.widget.TextView
 import androidx.annotation.StringRes
+import androidx.core.view.updatePadding
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
@@ -40,6 +41,11 @@ class LightDarkPreference(context: Context) :
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
+        // Without a card the pictures are further away from the title than other parts.
+        if (look == SettingsLook.HYPER_OS) {
+            holder.itemView.updatePadding(
+                top = (PAGE_PADDING_DP * context.resources.displayMetrics.density).toInt())
+        }
         val isDark =
             context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
                 Configuration.UI_MODE_NIGHT_YES
@@ -104,5 +110,6 @@ class LightDarkPreference(context: Context) :
     private companion object {
         const val DISABLED_ALPHA = 0.4f
         const val CARD_PADDING_DP = 24
+        const val PAGE_PADDING_DP = 8
     }
 }

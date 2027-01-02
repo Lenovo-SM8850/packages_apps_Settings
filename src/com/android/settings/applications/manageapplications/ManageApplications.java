@@ -181,6 +181,7 @@ import com.android.settingslib.applications.ApplicationsState.AppEntry;
 import com.android.settingslib.applications.ApplicationsState.AppFilter;
 import com.android.settingslib.applications.ApplicationsState.CompoundFilter;
 import com.android.settingslib.applications.ApplicationsState.VolumeFilter;
+import com.android.settingslib.collapsingtoolbar.SettingsLookToolbar;
 import com.android.settingslib.flags.Flags;
 import com.android.settingslib.fuelgauge.PowerAllowlistBackend;
 import com.android.settingslib.utils.ThreadUtils;
@@ -865,8 +866,7 @@ public class ManageApplications extends InstrumentedFragment
         final ImageButton btn = findToolbarBackButton(searchView);
         if (btn != null) {
             btn.setImageDrawable(getContext().getDrawable(
-                    com.android.settingslib.collapsingtoolbar.R.drawable
-                            .settingslib_expressive_icon_back));
+                    SettingsLookToolbar.backIconOf(getContext())));
             btn.setBackground(null);
         }
     }
