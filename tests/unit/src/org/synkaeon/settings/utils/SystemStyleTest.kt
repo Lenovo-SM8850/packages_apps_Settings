@@ -68,8 +68,8 @@ class SystemStyleTest {
 
         assertThat(styles.current).isEqualTo(SystemStyle.HYPER_OS)
         assertThat(store.values[STYLE]).isEqualTo("8")
-        assertThat(store.writes.first()).isEqualTo(BACKUP)
-        assertThat(store.writes.last()).isEqualTo(STYLE)
+        assertThat(store.writes.take(2)).containsExactly(UNDO, BACKUP).inOrder()
+        assertThat(store.writes.takeLast(2)).containsExactly(STYLE, UNDO).inOrder()
     }
 
     @Test
@@ -93,12 +93,13 @@ class SystemStyleTest {
     @Test
     fun settingsLook_hasTheValuesOfTheStyles() {
         assertThat(NewStylePart.SETTINGS_LOOK.setting).isEqualTo(SettingsLook.SETTING)
+        assertThat(NewStylePart.DIALOGS.setting).isEqualTo(SettingsLook.SETTING_DIALOGS)
         assertThat(SettingsLook.entries.map { it.value })
             .containsExactlyElementsIn(SystemStyle.entries.map { it.value })
     }
 
     @Test
-    fun undo_givesBackSetAndUnsetSettings() {
+    fun stock_givesBackSetAndUnsetSettings() {
         store.values[PANEL] = "3"
         store.values[COS_MEDIA] = "0"
         store.values[VOLUME] = ""
@@ -106,20 +107,9 @@ class SystemStyleTest {
 
         styles.apply(SystemStyle.COLOR_OS, StylePart.entries.toSet())
         assertThat(store.values).isNotEqualTo(before)
-        styles.undo()
-
-        assertThat(store.values).isEqualTo(before)
-    }
-
-    @Test
-    fun stock_isTheSameAsUndo() {
-        store.values[PANEL] = "4"
-        val before = store.values.toMap()
-
-        styles.apply(SystemStyle.HYPER_OS, ticked)
         styles.apply(SystemStyle.STOCK, ticked)
 
-        assertThat(store.values).isEqualTo(before)
+        assertThat(withoutUndo()).isEqualTo(before)
     }
 
     @Test
@@ -133,16 +123,16 @@ class SystemStyleTest {
     }
 
     @Test
-    fun undo_afterSeveralStylesGivesBackTheFirstState() {
+    fun stock_afterSeveralStylesGivesBackTheFirstState() {
         store.values[PANEL] = "3"
         val before = store.values.toMap()
 
         styles.apply(SystemStyle.COLOR_OS, StylePart.entries.toSet())
         styles.apply(SystemStyle.HYPER_OS, ticked)
         styles.apply(SystemStyle.ONE_UI, ticked)
-        styles.undo()
+        styles.apply(SystemStyle.STOCK, ticked)
 
-        assertThat(store.values).isEqualTo(before)
+        assertThat(withoutUndo()).isEqualTo(before)
     }
 
     @Test
@@ -156,16 +146,16 @@ class SystemStyleTest {
     }
 
     @Test
-    fun undo_keepsWhatWasChangedByHand() {
+    fun stock_keepsWhatWasChangedByHand() {
         store.values[PANEL] = "3"
         styles.apply(SystemStyle.HYPER_OS, ticked)
         store.values[PANEL] = "4"
         assertThat(styles.stateOf(StylePart.QUICK_SETTINGS)).isEqualTo(PartState.CHANGED_BY_HAND)
         assertThat(styles.stateOf(StylePart.CHARGING)).isEqualTo(PartState.APPLIED)
 
-        styles.undo()
+        styles.apply(SystemStyle.STOCK, ticked)
 
-        assertThat(store.values).containsExactly(PANEL, "4")
+        assertThat(withoutUndo()).containsExactly(PANEL, "4")
     }
 
     @Test
@@ -190,8 +180,8 @@ class SystemStyleTest {
         store.values[PANEL] = "5"
         styles.apply(SystemStyle.HYPER_OS, ticked)
         assertThat(store.values[PANEL]).isEqualTo("8")
-        styles.undo()
-        assertThat(store.values).containsExactly(PANEL, "5")
+        styles.apply(SystemStyle.STOCK, ticked)
+        assertThat(withoutUndo()).containsExactly(PANEL, "5")
     }
 
     @Test
@@ -201,9 +191,9 @@ class SystemStyleTest {
         store.values[STYLE] = "8"
         store.values[PANEL] = "8"
 
-        styles.undo()
+        styles.apply(SystemStyle.STOCK, ticked)
 
-        assertThat(store.values).isEmpty()
+        assertThat(withoutUndo()).isEmpty()
     }
 
     @Test
@@ -211,14 +201,154 @@ class SystemStyleTest {
         store.values[BACKUP] = "no json"
         store.values[STYLE] = "8"
 
+        styles.apply(SystemStyle.STOCK, ticked)
+
+        assertThat(withoutUndo()).isEmpty()
+    }
+
+    @Test
+    fun undo_bringsBackTheStyleBefore() {
+        store.values[PANEL] = "3"
+        styles.apply(SystemStyle.COLOR_OS, StylePart.entries.toSet())
+        val before = withoutUndo()
+
+        styles.apply(SystemStyle.HYPER_OS, ticked)
+        assertThat(styles.canUndo).isTrue()
+        styles.undo()
+
+        assertThat(store.values).isEqualTo(before)
+        assertThat(styles.current).isEqualTo(SystemStyle.COLOR_OS)
+        assertThat(styles.canUndo).isFalse()
+    }
+
+    @Test
+    fun undo_ofTheFirstStyleBringsBackSetAndUnsetSettings() {
+        store.values[PANEL] = "3"
+        store.values[VOLUME] = ""
+        val before = store.values.toMap()
+
+        styles.apply(SystemStyle.ONE_UI, ticked)
+        styles.undo()
+
+        assertThat(store.values).isEqualTo(before)
+    }
+
+    @Test
+    fun undo_ofStockBringsTheStyleBack() {
+        styles.apply(SystemStyle.ONE_UI, ticked)
+        val before = withoutUndo()
+
+        styles.apply(SystemStyle.STOCK, ticked)
+        styles.undo()
+
+        assertThat(store.values).isEqualTo(before)
+        assertThat(styles.stateOf(StylePart.VOLUME)).isEqualTo(PartState.APPLIED)
+    }
+
+    @Test
+    fun undo_bringsBackWhatWasChangedByHandBeforeTheStyle() {
+        styles.apply(SystemStyle.HYPER_OS, ticked)
+        store.values[PANEL] = "4"
+
+        styles.apply(SystemStyle.ONE_UI, ticked)
+        styles.undo()
+
+        assertThat(store.values[PANEL]).isEqualTo("4")
+        assertThat(styles.current).isEqualTo(SystemStyle.HYPER_OS)
+    }
+
+    @Test
+    fun undo_keepsPartsThatTheChangeDidNotTouch() {
+        styles.apply(SystemStyle.HYPER_OS, ticked - StylePart.VOLUME)
+        store.values[VOLUME] = "3"
+
+        styles.undo()
+
+        assertThat(store.values).containsExactly(VOLUME, "3")
+    }
+
+    @Test
+    fun undo_isNotLostIfTheSameStyleIsPickedAgain() {
+        store.values[PANEL] = "3"
+        val before = store.values.toMap()
+
+        styles.apply(SystemStyle.HYPER_OS, ticked)
+        styles.apply(SystemStyle.HYPER_OS, ticked)
+        styles.undo()
+
+        assertThat(store.values).isEqualTo(before)
+    }
+
+    @Test
+    fun undo_withoutAChangeDoesNothing() {
+        store.values[PANEL] = "3"
+        styles.apply(SystemStyle.STOCK, ticked)
+        assertThat(styles.canUndo).isFalse()
+
+        styles.undo()
+
+        assertThat(store.values).containsExactly(PANEL, "3")
+    }
+
+    @Test
+    fun undo_ignoresWhatIsNotInTheTable() {
+        store.values[UNDO] = """{"secure":{"adb_enabled":"1","system_style":"7"}}"""
+
+        styles.undo()
+
+        assertThat(store.values).containsExactly(STYLE, "7")
+    }
+
+    @Test
+    fun undo_thatCannotBeReadIsNoCrash() {
+        store.values[UNDO] = "no json"
+
+        assertThat(styles.canUndo).isFalse()
         styles.undo()
 
         assertThat(store.values).isEmpty()
     }
 
+    @Test
+    fun isMixed_onlyIfAPartHasAnotherLook() {
+        assertThat(styles.isMixed).isFalse()
+        styles.apply(SystemStyle.HYPER_OS, ticked)
+        assertThat(styles.isMixed).isFalse()
+
+        store.values[NewStylePart.DIALOGS.key] = "8"
+        assertThat(styles.isMixed).isFalse()
+        store.values[NewStylePart.DIALOGS.key] = "7"
+        assertThat(styles.isMixed).isTrue()
+        store.values[NewStylePart.DIALOGS.key] = "-1"
+
+        store.values[PANEL] = "4"
+        assertThat(styles.isMixed).isTrue()
+    }
+
+    @Test
+    fun isMixed_withoutAStyle() {
+        store.values[PANEL] = "0"
+        assertThat(styles.isMixed).isFalse()
+
+        store.values[PANEL] = "7"
+        assertThat(styles.isMixed).isTrue()
+    }
+
+    @Test
+    fun chosenParts_areThoseWithTheStyle() {
+        assertThat(styles.chosenParts).isEqualTo(ticked)
+
+        styles.apply(SystemStyle.HYPER_OS, ticked - StylePart.CHARGING)
+
+        assertThat(styles.chosenParts).isEqualTo(ticked - StylePart.CHARGING)
+    }
+
+    private fun withoutUndo() = store.values - UNDO
+
     private companion object {
         val STYLE = SettingKey.secure("system_style")
         val BACKUP = SettingKey.secure("system_style_backup")
+        val UNDO = SettingKey.secure("system_style_undo")
         val PANEL = SettingKey.system("qs_panel_style")
         val VOLUME = SettingKey.secure("volume_panel_style")
         val COS_VOLUME = SettingKey.secure("cos_volume")

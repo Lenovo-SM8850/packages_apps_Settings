@@ -53,6 +53,29 @@ class OptionCatalogTest {
     }
 
     @Test
+    fun theNumberOfChangesCountsEachOptionOnce() {
+        // On two pages, and a part of the style that is on two pages too.
+        store.values[EDGE_LIGHT] = "1"
+        store.values[SettingKey.secure("toast_style")] = "7"
+        store.values[SettingKey.secure("dialog_style")] = "8"
+        // The default, and what is no option.
+        store.values[SettingKey.secure("power_menu_style")] = "-1"
+        store.values[SettingKey.secure("system_style_undo")] = "{}"
+
+        assertThat(catalog.changed()).hasSize(3)
+    }
+
+    @Test
+    fun theNumberOfChangesIsNoneAfterAReset() {
+        store.values[EDGE_LIGHT] = "1"
+        store.values[SettingKey.secure("dialog_style")] = "8"
+
+        catalog.reset(catalog.changed().map { it.option })
+
+        assertThat(catalog.changed()).isEmpty()
+    }
+
+    @Test
     fun switchesCompareByMeaning() {
         val option = option(OptionKind.SWITCH, "true")
 
