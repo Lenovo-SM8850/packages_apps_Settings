@@ -21,9 +21,13 @@ import static android.bluetooth.BluetoothProfile.CONNECTION_POLICY_UNKNOWN;
 import static android.content.pm.PackageManager.FEATURE_PC;
 
 import android.app.settings.SettingsEnums;
+import android.bluetooth.BluetoothA2dp;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothProfile;
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.SystemProperties;
 import android.sysprop.BluetoothProperties;
 import android.text.TextUtils;
@@ -104,6 +108,15 @@ public class BluetoothDetailsProfilesController extends BluetoothDetailsControll
     private boolean mIsLeAudioToggleEnabled = false;
     private boolean mIsLeAudioOnlyDevice = false;
     private boolean mHasExtraSpace;
+    private boolean mCodecReceiverRegistered;
+
+    private final BroadcastReceiver mCodecReceiver =
+            new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    refresh();
+                }
+            };
 
     @VisibleForTesting
     PreferenceGroup mProfilesContainer;
@@ -200,6 +213,18 @@ public class BluetoothDetailsProfilesController extends BluetoothDetailsControll
                         TAG,
                         "Hide LeAudio toggle for LeAudio-only Device: "
                                 + mCachedDevice.getDevice().getAnonymizedAddress());
+            }
+            // SSC is a classic A2DP codec: switch to another one before LE Audio can be turned on,
+            // but keep the toggle whenever this page offers no way to do that.
+            A2dpProfile a2dpProfile = mProfileManager.getA2dpProfile();
+            if (showLeAudioToggle
+                    && !profile.isEnabled(device)
+                    && BluetoothDetailsCodecController.isSscInUse(a2dpProfile, device)) {
+                // The selector may not have handled the event behind this refresh yet.
+                refreshCodecController();
+                showLeAudioToggle =
+                        !BluetoothDetailsCodecController.canSelectOtherThanSsc(
+                                mProfilesContainer.getPreferenceManager(), a2dpProfile, device);
             }
             profilePref.setVisible(showLeAudioToggle);
         }
@@ -422,6 +447,7 @@ public class BluetoothDetailsProfilesController extends BluetoothDetailsControll
                 SettingsEnums.ACTION_BLUETOOTH_PROFILE_LE_AUDIO_OFF,
                 isCurrentDeviceInOrByPassAllowList());
         Utils.setLeAudioEnabled(mManager, List.copyOf(mCachedDeviceGroup), false);
+        refreshCodecController();
     }
 
     /**
@@ -440,6 +466,18 @@ public class BluetoothDetailsProfilesController extends BluetoothDetailsControll
                 SettingsEnums.ACTION_BLUETOOTH_PROFILE_LE_AUDIO_ON,
                 isCurrentDeviceInOrByPassAllowList());
         Utils.setLeAudioEnabled(mManager, List.copyOf(mCachedDeviceGroup), true);
+        refreshCodecController();
+    }
+
+    /**
+     * Refreshes the codec selector, which shows LC3 while LE Audio is on. Changing the LE Audio
+     * policy of a device that is not connected sends no broadcast to refresh it.
+     */
+    private void refreshCodecController() {
+        if (mFragment instanceof BluetoothDeviceDetailsFragment) {
+            ((BluetoothDeviceDetailsFragment) mFragment)
+                    .getController(BluetoothDetailsCodecController.class, c -> c.refresh());
+        }
     }
 
     /**
@@ -475,6 +513,10 @@ public class BluetoothDetailsProfilesController extends BluetoothDetailsControll
             item.unregisterCallback(this);
         }
         mProfileManager.removeServiceListener(this);
+        if (mCodecReceiverRegistered) {
+            mContext.unregisterReceiver(mCodecReceiver);
+            mCodecReceiverRegistered = false;
+        }
     }
 
     @Override
@@ -484,6 +526,14 @@ public class BluetoothDetailsProfilesController extends BluetoothDetailsControll
             item.registerCallback(this);
         }
         mProfileManager.addServiceListener(this);
+        if (!mCodecReceiverRegistered) {
+            // The LE Audio toggle depends on the codec the connected A2DP device uses.
+            IntentFilter filter = new IntentFilter(BluetoothA2dp.ACTION_CODEC_CONFIG_CHANGED);
+            filter.addAction(BluetoothA2dp.ACTION_ACTIVE_DEVICE_CHANGED);
+            filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED);
+            mContext.registerReceiver(mCodecReceiver, filter);
+            mCodecReceiverRegistered = true;
+        }
         refresh();
     }
 
@@ -540,6 +590,10 @@ public class BluetoothDetailsProfilesController extends BluetoothDetailsControll
     }
 
     private void refreshUi() {
+        if (mProfilesContainer.getParent() == null) {
+            // The page layout is being rebuilt and the list is not back on the page yet.
+            return;
+        }
         for (LocalBluetoothProfile profile : getProfiles()) {
             if (profile == null || !profile.isProfileReady()) {
                 continue;

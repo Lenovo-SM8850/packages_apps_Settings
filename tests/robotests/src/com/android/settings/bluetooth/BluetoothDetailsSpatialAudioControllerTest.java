@@ -22,6 +22,7 @@ import static android.media.Spatializer.SPATIALIZER_IMMERSIVE_LEVEL_NONE;
 import static com.google.common.truth.Truth.assertThat;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -33,6 +34,7 @@ import android.media.AudioDeviceAttributes;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.Spatializer;
+import android.os.Bundle;
 import android.platform.test.annotations.EnableFlags;
 import android.platform.test.flag.junit.SetFlagsRule;
 
@@ -118,6 +120,92 @@ public class BluetoothDetailsSpatialAudioControllerTest extends BluetoothDetails
                         AudioDeviceAttributes.ROLE_OUTPUT,
                         AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
                         MAC_ADDRESS);
+    }
+
+    private void showBudsPreferences() {
+        when(mCachedDevice.getBondState()).thenReturn(BluetoothDevice.BOND_BONDED);
+        when(mSpatializer.isAvailableForDevice(mAvailableDevice)).thenReturn(true);
+        mController.setAvailableDevice(mAvailableDevice);
+        Bundle state = new Bundle();
+        state.putBoolean("spatial", true);
+        state.putBoolean("tracking", true);
+        state.putBoolean("ready", true);
+        mController.updateBudsState(state);
+        mController.refreshUi(true, true);
+        assertThat(mSpatialAudioPref.isPersistent()).isFalse();
+        assertThat(mHeadTrackingPref.isPersistent()).isFalse();
+        assertThat(mSpatialAudioPref.isEnabled()).isTrue();
+        assertThat(mSpatialAudioPref.isChecked()).isTrue();
+        assertThat(mHeadTrackingPref.isVisible()).isTrue();
+        assertThat(mHeadTrackingPref.isChecked()).isTrue();
+    }
+
+    @Test
+    public void knownBondedBuds_outageDisablesBothRowsUntilUnpaired() {
+        showBudsPreferences();
+        mController.updateBudsState(null);
+        mController.refreshUi(true, true);
+        assertThat(mSpatialAudioPref.isEnabled()).isFalse();
+        assertThat(mHeadTrackingPref.isEnabled()).isFalse();
+        mSpatialAudioPref.setChecked(false);
+        mController.onPreferenceClick(mSpatialAudioPref);
+        mHeadTrackingPref.setChecked(false);
+        mController.onPreferenceClick(mHeadTrackingPref);
+        assertThat(mSpatialAudioPref.isChecked()).isTrue();
+        assertThat(mHeadTrackingPref.isChecked()).isTrue();
+        verify(mSpatializer, never()).removeCompatibleAudioDevice(any());
+        verify(mSpatializer, never()).setHeadTrackerEnabled(false, mAvailableDevice);
+
+        when(mCachedDevice.getBondState()).thenReturn(BluetoothDevice.BOND_NONE);
+        when(mSpatializer.getCompatibleAudioDevices()).thenReturn(List.of());
+        mController.updateBudsState(null);
+        mController.refreshUi(false, true);
+        assertThat(mSpatialAudioPref.isEnabled()).isTrue();
+        assertThat(mSpatialAudioPref.isChecked()).isFalse();
+    }
+
+    @Test
+    public void disconnectedBuds_withoutOutputKeepConfirmedRowsDisabled() {
+        showBudsPreferences();
+        mController.setAvailableDevice(null);
+        mController.refreshUi(false, false);
+        assertThat(mSpatialAudioPref.isEnabled()).isFalse();
+        assertThat(mSpatialAudioPref.isChecked()).isTrue();
+        assertThat(mHeadTrackingPref.isEnabled()).isFalse();
+        assertThat(mHeadTrackingPref.isVisible()).isTrue();
+        verify(mProfilesContainer, never()).removePreference(any());
+    }
+
+    @Test
+    public void connectedBuds_unsupportedOutputRemovesBothRows() {
+        showBudsPreferences();
+        mController.refreshUi(true, false);
+        verify(mProfilesContainer).removePreference(mSpatialAudioPref);
+        verify(mProfilesContainer).removePreference(mHeadTrackingPref);
+        assertThat(mController.mAudioDevice).isNull();
+    }
+
+    @Test
+    public void connectedSoftwareCodec_unsupportedWithoutBudsStateRemovesBothRows() {
+        mController.setAvailableDevice(mAvailableDevice);
+        when(mSpatializer.isAvailableForDevice(mAvailableDevice)).thenReturn(true);
+        mController.updateBudsState(null);
+        mController.refreshUi(true, false);
+        verify(mProfilesContainer).removePreference(mSpatialAudioPref);
+        verify(mProfilesContainer).removePreference(mHeadTrackingPref);
+        assertThat(mController.mAudioDevice).isNull();
+    }
+
+    @Test
+    public void unknownDevice_providerUnavailableUsesStockSpatializer() {
+        mController.setAvailableDevice(mAvailableDevice);
+        when(mSpatializer.isAvailableForDevice(mAvailableDevice)).thenReturn(true);
+        when(mSpatializer.getCompatibleAudioDevices()).thenReturn(List.of(mAvailableDevice));
+        mController.updateBudsState(null);
+        mController.refreshUi(false, false);
+        assertThat(mSpatialAudioPref.isChecked()).isTrue();
+        assertThat(mSpatialAudioPref.isEnabled()).isTrue();
+        verify(mSpatializer).getCompatibleAudioDevices();
     }
 
     @Test
