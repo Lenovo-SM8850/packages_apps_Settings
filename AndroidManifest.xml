@@ -4,6 +4,11 @@
           coreApp="true"
           android:sharedUserId="android.uid.system">
 
+    <uses-permission android:name="com.android.bluetooth.bthelper.permission.MOTION_SETTINGS" />
+    <queries>
+        <provider android:authorities="com.android.bluetooth.bthelper.motion" />
+    </queries>
+
     <original-package android:name="com.android.settings"/>
 
     <!-- Permissions for reading or writing battery-related data. -->

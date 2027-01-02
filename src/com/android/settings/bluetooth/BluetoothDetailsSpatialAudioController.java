@@ -24,6 +24,7 @@ import android.media.AudioDeviceAttributes;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.Spatializer;
+import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -57,6 +58,13 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
     private static final String KEY_SPATIAL_AUDIO = "spatial_audio";
     private static final String KEY_HEAD_TRACKING = "head_tracking";
 
+    private static final String KEY_MOTION = "airpods_alternate_tracking";
+    private final AirPodsMotionClient mMotion;
+    private final Spatializer.OnHeadTrackerAvailableListener mTrackerListener =
+            (spatializer, available) -> refresh();
+    private boolean mListening;
+    @Nullable private Bundle mMotionState;
+
     private final AudioManager mAudioManager;
     private final Spatializer mSpatializer;
 
@@ -73,9 +81,66 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
             CachedBluetoothDevice device,
             Lifecycle lifecycle) {
         super(context, fragment, device, lifecycle);
+        mMotion = new AirPodsMotionClient(context, device.getAddress(), this::onMotionState);
         mAudioManager = context.getSystemService(AudioManager.class);
         mSpatializer = FeatureFactory.getFeatureFactory().getBluetoothFeatureProvider()
                 .getSpatializer(context);
+    }
+
+    @Override
+    public void onResume() {
+        if (!mListening) {
+            mListening = true;
+            mSpatializer.addOnHeadTrackerAvailableListener(mContext.getMainExecutor(), mTrackerListener);
+            mMotion.start();
+        }
+        super.onResume();
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        if (mListening) {
+            mListening = false;
+            mMotion.stop();
+            mSpatializer.removeOnHeadTrackerAvailableListener(mTrackerListener);
+            onMotionState(null);
+        }
+    }
+
+    @VisibleForTesting
+    void onMotionState(@Nullable Bundle state) {
+        mMotionState = state;
+        refreshMotion();
+    }
+
+    private void refreshMotion() {
+        if (mProfilesContainer == null) {
+            return;
+        }
+        SwitchPreferenceCompat pref = mProfilesContainer.findPreference(KEY_MOTION);
+        if (mMotionState == null || mAudioDevice == null) {
+            if (pref != null) {
+                mProfilesContainer.removePreference(pref);
+            }
+            return;
+        }
+        if (pref == null) {
+            pref = new SwitchPreferenceCompat(mProfilesContainer.getContext());
+            pref.setKey(KEY_MOTION);
+            pref.setPersistent(false);
+            pref.setOnPreferenceChangeListener((row, value) -> {
+                row.setEnabled(false);
+                mMotion.setAlternate((Boolean) value);
+                // Keep the confirmed state until the provider accepts the change.
+                return false;
+            });
+            mProfilesContainer.addPreference(pref);
+        }
+        pref.setTitle(mMotionState.getString("title"));
+        pref.setSummary(mMotionState.getString("summary"));
+        pref.setChecked(mMotionState.getBoolean("alternate"));
+        pref.setEnabled(mMotionState.getBoolean("enabled"));
     }
 
     @Override
@@ -163,6 +228,9 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
     }
 
     private void refreshUi() {
+        if (mProfilesContainer == null) {
+            return;
+        }
         TwoStatePreference spatialAudioPref = mProfilesContainer.findPreference(KEY_SPATIAL_AUDIO);
         if (spatialAudioPref == null && mAudioDevice != null) {
             spatialAudioPref = createSpatialAudioPreference(mProfilesContainer.getContext());
@@ -177,6 +245,7 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
                 mProfilesContainer.removePreference(headTrackingPref);
             }
             mAudioDevice = null;
+            refreshMotion();
             return;
         }
 
@@ -195,6 +264,7 @@ public class BluetoothDetailsSpatialAudioController extends BluetoothDetailsCont
             mProfilesContainer.addPreference(headTrackingPref);
         }
         refreshHeadTracking(spatialAudioPref, headTrackingPref);
+        refreshMotion();
     }
 
     private void refreshHeadTracking(TwoStatePreference spatialAudioPref,

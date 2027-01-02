@@ -121,6 +121,31 @@ public class BluetoothDetailsSpatialAudioControllerTest extends BluetoothDetails
     }
 
     @Test
+    public void motionState_tracksEnabledStateAndRemovesUnsupportedRow() {
+        PreferenceCategory group = new PreferenceCategory(mContext);
+        new androidx.preference.PreferenceManager(mContext)
+                .createPreferenceScreen(mContext).addPreference(group);
+        mController.mProfilesContainer = group;
+        mController.setAvailableDevice(mAvailableDevice);
+        android.os.Bundle state = new android.os.Bundle();
+        state.putString("title", "Test");
+        state.putString("summary", "Summary");
+        state.putBoolean("alternate", true);
+        state.putBoolean("enabled", false);
+        mController.onMotionState(state);
+        TwoStatePreference row = group.findPreference("airpods_alternate_tracking");
+        assertThat(row.isPersistent()).isFalse();
+        assertThat(row.isChecked()).isTrue();
+        assertThat(row.isEnabled()).isFalse();
+        state.putBoolean("enabled", true);
+        mController.onMotionState(state);
+        assertThat(row.isEnabled()).isTrue();
+        assertThat(group.getPreferenceCount()).isEqualTo(1);
+        mController.onMotionState(null);
+        assertThat(group.getPreferenceCount()).isEqualTo(0);
+    }
+
+    @Test
     public void isAvailable_forSpatializerWithLevelNone_returnsFalse() {
         when(mSpatializer.getImmersiveAudioLevel()).thenReturn(SPATIALIZER_IMMERSIVE_LEVEL_NONE);
         assertThat(mController.isAvailable()).isFalse();
