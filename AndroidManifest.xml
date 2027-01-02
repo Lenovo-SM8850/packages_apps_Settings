@@ -6865,6 +6865,20 @@
             android:taskAffinity="com.android.settings"
             android:exported="false" />
 
+        <!-- Prompted from Default apps -> Home app to optionally switch recents provider -->
+        <activity android:name="org.synkaeon.settings.fragments.miscellaneous.RecentsProviderPromptActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:permission="android.permission.MANAGE_ROLE_HOLDERS"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.synkaeon.settings.ACTION_PROMPT_RECENTS_PROVIDER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- Smart Pixels -->
         <activity android:name=".Settings$SmartPixelsActivity"
             android:label="@string/smart_pixels_title"
