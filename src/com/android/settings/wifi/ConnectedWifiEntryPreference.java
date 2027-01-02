@@ -24,6 +24,8 @@ import androidx.preference.PreferenceViewHolder;
 import com.android.settings.R;
 import com.android.wifitrackerlib.WifiEntry;
 
+import org.synkaeon.settings.look.LookWifiCard;
+
 /**
  * An AP preference for the currently connected AP.
  */
@@ -57,6 +59,8 @@ public class ConnectedWifiEntryPreference extends LongPressWifiEntryPreference i
         final boolean canSignIn = getWifiEntry().canSignIn();
         holder.findViewById(com.android.settingslib.widget.preference.twotarget.R.id.two_target_divider).setVisibility(
                 canSignIn ? View.VISIBLE : View.INVISIBLE);
+        LookWifiCard.bind(holder.itemView,
+                getWifiEntry().getConnectedState() == WifiEntry.CONNECTED_STATE_CONNECTED);
     }
 
     @Override

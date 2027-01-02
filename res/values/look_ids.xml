@@ -5,4 +5,6 @@
 -->
 <resources>
     <item name="look_about_sky" type="id" />
+    <item name="look_own_color" type="id" />
+    <item name="look_own_color_saved" type="id" />
 </resources>

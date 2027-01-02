@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- A row with a bar below it, see StorageRowPreference. -->
+<com.android.settingslib.widget.DrawableStateLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:theme="?expressivePreferenceTheme"
+    style="?expressivePreferenceRootLayoutStyle">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:minHeight="72dp"
+        android:orientation="horizontal">
+
+        <include layout="@layout/settingslib_expressive_preference_text_frame" />
+    </LinearLayout>
+
+    <org.synkaeon.settings.look.BatteryBarView
+        android:id="@+id/look_storage_bar"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_marginBottom="16dp"
+        android:radius="4dp"
+        settings:lookBarOfStorage="true" />
+</com.android.settingslib.widget.DrawableStateLinearLayout>

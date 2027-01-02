@@ -475,4 +475,8 @@
     <string name="look_about_system" translatable="false">Synkaeon</string>
     <!-- The version of the system, such as "17.0" -->
     <string name="look_about_version">Version <xliff:g id="version" example="17.0">%1$s</xliff:g></string>
+
+    <!-- First page in the One UI look: the card of the user -->
+    <string name="look_account_title">Your profile</string>
+    <string name="look_account_summary">Change your name and picture</string>
 </resources>

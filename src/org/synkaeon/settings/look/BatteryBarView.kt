@@ -7,14 +7,17 @@ package org.synkaeon.settings.look
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.util.AttributeSet
 import android.view.View
 import androidx.annotation.VisibleForTesting
 import com.android.settings.R
+import com.android.settingslib.look.R as LookR
+import com.android.settingslib.look.SettingsLook
 
-/** A bar or card that is filled from its start up to the level of the battery. */
+/** A bar or card that is filled from its start up to the level of the battery, or the storage. */
 class BatteryBarView
 @JvmOverloads
 constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
@@ -28,19 +31,28 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
         }
 
     private val corner: Float
+    private val isStorage: Boolean
     private val empty = Paint()
     private val full = Paint()
     private val outline = Path()
 
     init {
-        val values = context.obtainStyledAttributes(attrs, intArrayOf(android.R.attr.radius))
-        corner = values.getDimension(0, 0f)
+        val values = context.obtainStyledAttributes(attrs, R.styleable.BatteryBarView)
+        corner = values.getDimension(R.styleable.BatteryBarView_android_radius, 0f)
+        isStorage = values.getBoolean(R.styleable.BatteryBarView_lookBarOfStorage, false)
         values.recycle()
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         updateColors()
     }
 
     private fun updateColors() {
+        if (isStorage) {
+            empty.color =
+                SettingsLook.colorOf(context, LookR.attr.settingsLookTrackColor, Color.LTGRAY)
+            full.color =
+                SettingsLook.colorOf(context, LookR.attr.settingsLookAccentColor, Color.BLUE)
+            return
+        }
         val isLow = percent <= LOW_PERCENT
         empty.color =
             context.getColor(if (isLow) R.color.look_battery_low_empty else R.color.look_battery_empty)

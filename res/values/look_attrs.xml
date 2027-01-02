@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <declare-styleable name="BatteryBarView">
+        <attr name="android:radius" />
+        <!-- Shows the storage, in the color of the look and without a warning at a low level -->
+        <attr name="lookBarOfStorage" format="boolean" />
+    </declare-styleable>
+</resources>

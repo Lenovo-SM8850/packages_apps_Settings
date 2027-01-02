@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- As settingslib_look_background, in the color of the look. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/settingslib_preference_ripple_color"
+    android:paddingStart="?attr/settingsLookRowPadding"
+    android:paddingEnd="?attr/settingsLookRowPadding">
+    <item
+        android:end="?attr/settingsLookSideMargin"
+        android:start="?attr/settingsLookSideMargin">
+        <shape android:shape="rectangle">
+            <corners android:radius="?attr/settingsLookCorner" />
+            <solid android:color="?attr/settingsLookAccentColor" />
+        </shape>
+    </item>
+</ripple>

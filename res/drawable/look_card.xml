@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/settingslib_preference_ripple_color">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="?attr/settingsLookCorner" />
+            <solid android:color="?attr/settingsLookCardColor" />
+        </shape>
+    </item>
+</ripple>

@@ -15,6 +15,7 @@ import androidx.preference.PreferenceScreen
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.android.settings.R
+import com.android.settingslib.deviceinfo.PrivateStorageInfo
 import com.android.settingslib.look.R as LookR
 import com.android.settingslib.widget.UsageProgressBarPreference
 import com.google.common.truth.Truth.assertThat
@@ -100,6 +101,49 @@ class LookPagesTest {
         assertThat(screen.findPreference<Preference>("build_number")).isNotNull()
         assertThat(details.findPreference<Preference>("imei_info")).isNotNull()
         assertThat(screen.hasRow("look_about_header")).isTrue()
+    }
+
+    private fun soundScreen(context: Context): PreferenceScreen {
+        val screen = screen(context, "sound_settings")
+        val sounds = PreferenceCategory(context).apply { key = "sound_patterns_category" }
+        screen.addPreference(sounds)
+        for (key in listOf("phone_ringtone", "ringtone2", "notification_ringtone", "alarm_ringtone")) {
+            sounds.addPreference(Preference(context).apply { this.key = key })
+        }
+        return screen
+    }
+
+    @Test
+    fun prepare_sound_hyperOsKeepsTheRowsBehindTheCards() {
+        val screen = soundScreen(look)
+
+        LookPages.prepare(screen)
+        LookPages.prepare(screen)
+
+        assertThat(screen.hasRow("look_sound_cards")).isTrue()
+        val hidden = screen.findPreference<PreferenceCategory>("look_sound_hidden_rows")!!
+        assertThat(hidden.isVisible).isFalse()
+        assertThat(hidden.preferenceCount).isEqualTo(3)
+        // The second SIM card has no card, so its row stays.
+        val rest = screen.findPreference<PreferenceCategory>("sound_patterns_category")!!
+        assertThat(rest.preferenceCount).isEqualTo(1)
+    }
+
+    @Test
+    fun prepare_sound_otherLooksKeepTheList() {
+        val screen = soundScreen(stock)
+
+        LookPages.prepare(screen)
+
+        assertThat(screen.hasRow("look_sound_cards")).isFalse()
+        assertThat(screen.preferenceCount).isEqualTo(1)
+    }
+
+    @Test
+    fun percentOf_isWhatIsUsed() {
+        assertThat(StorageRowPreference.percentOf(PrivateStorageInfo(25, 100))).isEqualTo(75)
+        // Without a size there is no bar.
+        assertThat(StorageRowPreference.percentOf(PrivateStorageInfo(0, 0))).isLessThan(0)
     }
 
     @Test

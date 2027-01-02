@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/look_about_card"
         android:gravity="center"
-        android:minHeight="240dp"
+        android:minHeight="325dp"
         android:orientation="vertical"
         android:padding="24dp">
 
