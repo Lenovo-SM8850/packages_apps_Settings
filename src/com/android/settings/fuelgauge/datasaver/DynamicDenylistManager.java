@@ -32,7 +32,6 @@ import androidx.annotation.VisibleForTesting;
 
 import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
@@ -113,7 +112,7 @@ public class DynamicDenylistManager {
             return;
         }
 
-        final ArraySet<Integer> failedUids = new ArraySet<>();
+        final ArraySet<Integer> skippedUids = new ArraySet<>();
         synchronized (mLock) {
             // Set new added UIDs into REJECT policy.
             for (Integer uidInteger : denylistTargetUids) {
@@ -123,10 +122,17 @@ public class DynamicDenylistManager {
                 final int uid = uidInteger.intValue();
                 if (!lastDynamicDenylistUids.contains(uid)) {
                     try {
-                        mNetworkPolicyManager.setUidPolicy(uid, POLICY_REJECT_METERED_BACKGROUND);
+                        // The user may have blocked it already, which is not ours to take back.
+                        if ((mNetworkPolicyManager.getUidPolicy(uid)
+                                & POLICY_REJECT_METERED_BACKGROUND) != 0) {
+                            skippedUids.add(uid);
+                            continue;
+                        }
+                        // The other policies of the app, such as its firewall, stay.
+                        mNetworkPolicyManager.addUidPolicy(uid, POLICY_REJECT_METERED_BACKGROUND);
                     } catch (Exception e) {
                         Log.e(TAG, "failed to setUidPolicy(REJECT) for " + uid, e);
-                        failedUids.add(uid);
+                        skippedUids.add(uid);
                     }
                 }
             }
@@ -134,9 +140,10 @@ public class DynamicDenylistManager {
             for (int uid : lastDynamicDenylistUids) {
                 if (!denylistTargetUids.contains(uid)) {
                     try {
-                        mNetworkPolicyManager.setUidPolicy(uid, POLICY_NONE);
+                        mNetworkPolicyManager.removeUidPolicy(
+                                uid, POLICY_REJECT_METERED_BACKGROUND);
                     } catch (Exception e) {
-                        Log.e(TAG, "failed to setUidPolicy(NONE) for " + uid, e);
+                        Log.e(TAG, "failed to removeUidPolicy(REJECT) for " + uid, e);
                     }
                 }
             }
@@ -146,7 +153,7 @@ public class DynamicDenylistManager {
         final SharedPreferences.Editor editor = getDynamicDenylistPref().edit();
         editor.clear();
         denylistTargetUids.forEach(uid -> {
-            if (!failedUids.contains(uid)) {
+            if (!skippedUids.contains(uid)) {
                 editor.putInt(String.valueOf(uid), POLICY_REJECT_METERED_BACKGROUND);
             }
         });
@@ -165,14 +172,12 @@ public class DynamicDenylistManager {
             return;
         }
         synchronized (mLock) {
-            final int[] uids = mNetworkPolicyManager
-                    .getUidsWithPolicy(POLICY_REJECT_METERED_BACKGROUND);
-            if (uids != null && uids.length != 0) {
-                Log.i(TAG, "resetDenylistIfNeeded: " + Arrays.toString(uids));
+            // Only what was blocked here. The user's own choices do not go through this class.
+            final Set<Integer> uids = getDenylistAllUids(getDynamicDenylistPref());
+            if (!uids.isEmpty()) {
+                Log.i(TAG, "resetDenylistIfNeeded: " + uids);
                 for (int uid : uids) {
-                    if (!getDenylistAllUids(getManualDenylistPref()).contains(uid)) {
-                        mNetworkPolicyManager.setUidPolicy(uid, POLICY_NONE);
-                    }
+                    mNetworkPolicyManager.removeUidPolicy(uid, POLICY_REJECT_METERED_BACKGROUND);
                 }
             } else {
                 Log.w(TAG, "resetDenylistIfNeeded: there is no valid UIDs");

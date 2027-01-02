@@ -3373,7 +3373,7 @@
             android:screenOrientation="portrait"/>
 
         <activity android:name=".biometrics.face.FaceEnrollFinish"
-            android:exported="true"
+            android:exported="false"
             android:theme="@style/GlifV4Theme.DayNight"
             android:screenOrientation="portrait"/>
 
@@ -4826,13 +4826,6 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.bluetooth.intent.DISCOVERABLE_TIMEOUT" />
-            </intent-filter>
-        </receiver>
-
-        <receiver android:name="com.android.settingslib.bluetooth.BluetoothTimeoutReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.bluetooth.intent.TIMEOUT" />
             </intent-filter>
         </receiver>
 
@@ -6318,6 +6311,7 @@
 
         <receiver
             android:name="com.android.settings.fuelgauge.batterydata.BatteryDataBroadcastReceiver"
+            android:permission="android.permission.BATTERY_STATS"
             android:exported="true">
             <intent-filter>
                  <action android:name="settings.intelligence.battery.action.FETCH_BATTERY_USAGE_DATA"/>
@@ -6830,13 +6824,8 @@
         <!-- Face enroll -->
         <activity android:theme="@style/SudThemeGlif.Light"
                   android:name="com.google.android.settings.biometrics.face.FaceEnrollActivityDirector"
-                  android:exported="true"
-                  android:screenOrientation="portrait">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
+                  android:exported="false"
+                  android:screenOrientation="portrait" />
 
         <activity android:theme="@style/SudThemeGlif.Light"
                   android:name="com.google.android.settings.biometrics.face.FaceEnrollConfirmation"
