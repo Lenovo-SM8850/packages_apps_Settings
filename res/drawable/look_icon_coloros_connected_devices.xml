@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/look_icon_coloros_blue"
+        android:pathData="M15.1,12C15.1,13.71 13.71,15.1 12,15.1C10.29,15.1 8.9,13.71 8.9,12C8.9,10.29 10.29,8.9 12,8.9C13.71,8.9 15.1,10.29 15.1,12Z" />
+    <group>
+        <clip-path android:pathData="M-2,-2L32,-2L32,32L-2,32ZM20.1,9C20.1,7.48 18.87,6.25 17.35,6.25C15.83,6.25 14.6,7.48 14.6,9C14.6,10.52 15.83,11.75 17.35,11.75C18.87,11.75 20.1,10.52 20.1,9Z" />
+        <path
+            android:pathData="M18.4,12C18.4,15.53 15.53,18.4 12,18.4C8.47,18.4 5.6,15.53 5.6,12C5.6,8.47 8.47,5.6 12,5.6C15.53,5.6 18.4,8.47 18.4,12Z"
+            android:strokeColor="@color/look_icon_coloros_blue_soft"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="1.65" />
+    </group>
+    <group>
+        <clip-path android:pathData="M-2,-2L32,-2L32,32L-2,32ZM7.5,4.85C7.5,3.41 6.34,2.25 4.9,2.25C3.46,2.25 2.3,3.41 2.3,4.85C2.3,6.29 3.46,7.45 4.9,7.45C6.34,7.45 7.5,6.29 7.5,4.85ZM7.5,19.1C7.5,17.66 6.34,16.5 4.9,16.5C3.46,16.5 2.3,17.66 2.3,19.1C2.3,20.54 3.46,21.7 4.9,21.7C6.34,21.7 7.5,20.54 7.5,19.1Z" />
+        <path
+            android:pathData="M21.95,12C21.95,17.5 17.5,21.95 12,21.95C6.5,21.95 2.05,17.5 2.05,12C2.05,6.5 6.5,2.05 12,2.05C17.5,2.05 21.95,6.5 21.95,12Z"
+            android:strokeColor="@color/look_icon_coloros_blue_soft"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="1.7" />
+    </group>
+    <path
+        android:fillColor="@color/look_icon_coloros_blue"
+        android:pathData="M19,9C19,9.91 18.26,10.65 17.35,10.65C16.44,10.65 15.7,9.91 15.7,9C15.7,8.09 16.44,7.35 17.35,7.35C18.26,7.35 19,8.09 19,9Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_blue"
+        android:pathData="M6.55,4.85C6.55,5.76 5.81,6.5 4.9,6.5C3.99,6.5 3.25,5.76 3.25,4.85C3.25,3.94 3.99,3.2 4.9,3.2C5.81,3.2 6.55,3.94 6.55,4.85Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_blue"
+        android:pathData="M6.55,19.1C6.55,20.01 5.81,20.75 4.9,20.75C3.99,20.75 3.25,20.01 3.25,19.1C3.25,18.19 3.99,17.45 4.9,17.45C5.81,17.45 6.55,18.19 6.55,19.1Z" />
+</vector>

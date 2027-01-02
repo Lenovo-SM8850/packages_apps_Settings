@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/look_icon_coloros_yellow"
+        android:pathData="M16.9,12C16.9,14.71 14.71,16.9 12,16.9C9.29,16.9 7.1,14.71 7.1,12C7.1,9.29 9.29,7.1 12,7.1C14.71,7.1 16.9,9.29 16.9,12Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_yellow"
+        android:pathData="M11.99,5.7C11.61,5.7 11.3,5.39 11.3,5.01L11.3,1.69C11.3,1.31 11.61,1 11.99,1L12.01,1C12.39,1 12.7,1.31 12.7,1.69L12.7,5.01C12.7,5.39 12.39,5.7 12.01,5.7Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_yellow"
+        android:pathData="M16.45,7.54C16.18,7.27 16.18,6.83 16.45,6.56L18.8,4.21C19.06,3.95 19.5,3.95 19.77,4.21L19.79,4.23C20.05,4.5 20.05,4.94 19.79,5.2L17.44,7.55C17.17,7.82 16.73,7.82 16.46,7.55Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_yellow"
+        android:pathData="M18.3,11.99C18.3,11.61 18.61,11.3 18.99,11.3L22.31,11.3C22.69,11.3 23,11.61 23,11.99L23,12.01C23,12.39 22.69,12.7 22.31,12.7L18.99,12.7C18.61,12.7 18.3,12.39 18.3,12.01Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_yellow"
+        android:pathData="M16.46,16.45C16.73,16.18 17.17,16.18 17.44,16.45L19.79,18.8C20.05,19.06 20.05,19.5 19.79,19.77L19.77,19.79C19.5,20.05 19.06,20.05 18.8,19.79L16.45,17.44C16.18,17.17 16.18,16.73 16.45,16.46Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_yellow"
+        android:pathData="M12.01,18.3C12.39,18.3 12.7,18.61 12.7,18.99L12.7,22.31C12.7,22.69 12.39,23 12.01,23L11.99,23C11.61,23 11.3,22.69 11.3,22.31L11.3,18.99C11.3,18.61 11.61,18.3 11.99,18.3Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_yellow"
+        android:pathData="M7.55,16.46C7.82,16.73 7.82,17.17 7.55,17.44L5.2,19.79C4.94,20.05 4.5,20.05 4.23,19.79L4.21,19.77C3.95,19.5 3.95,19.06 4.21,18.8L6.56,16.45C6.83,16.18 7.27,16.18 7.54,16.45Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_yellow"
+        android:pathData="M5.7,12.01C5.7,12.39 5.39,12.7 5.01,12.7L1.69,12.7C1.31,12.7 1,12.39 1,12.01L1,11.99C1,11.61 1.31,11.3 1.69,11.3L5.01,11.3C5.39,11.3 5.7,11.61 5.7,11.99Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_yellow"
+        android:pathData="M7.54,7.55C7.27,7.82 6.83,7.82 6.56,7.55L4.21,5.2C3.95,4.94 3.95,4.5 4.21,4.23L4.23,4.21C4.5,3.95 4.94,3.95 5.2,4.21L7.55,6.56C7.82,6.83 7.82,7.27 7.55,7.54Z" />
+</vector>

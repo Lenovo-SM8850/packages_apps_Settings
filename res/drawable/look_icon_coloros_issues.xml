@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/look_icon_coloros_red"
+        android:pathData="M7,12.2C7,11.1 7.9,10.2 9,10.2L15,10.2C16.1,10.2 17,11.1 17,12.2L17,16.12C17,17 16.62,17.83 15.96,18.4L13.7,20.34C12.72,21.18 11.28,21.18 10.3,20.34L8.04,18.4C7.38,17.83 7,17 7,16.12Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_red"
+        android:pathData="M7.9,8.8C7.9,6.54 9.74,4.7 12,4.7C14.26,4.7 16.1,6.54 16.1,8.8Z" />
+    <path
+        android:pathData="M6.2,11.6L3.4,9.4"
+        android:strokeColor="@color/look_icon_coloros_red_soft"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M17.8,11.6L20.6,9.4"
+        android:strokeColor="@color/look_icon_coloros_red_soft"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M6.2,15L2.8,15"
+        android:strokeColor="@color/look_icon_coloros_red_soft"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M17.8,15L21.2,15"
+        android:strokeColor="@color/look_icon_coloros_red_soft"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M6.9,18.2L4,20.6"
+        android:strokeColor="@color/look_icon_coloros_red_soft"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M17.1,18.2L20,20.6"
+        android:strokeColor="@color/look_icon_coloros_red_soft"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M9.3,4.2L8.1,2.6"
+        android:strokeColor="@color/look_icon_coloros_red"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.7" />
+    <path
+        android:pathData="M14.7,4.2L15.9,2.6"
+        android:strokeColor="@color/look_icon_coloros_red"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.7" />
+</vector>

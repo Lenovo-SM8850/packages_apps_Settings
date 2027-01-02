@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/look_icon_coloros_blue"
+        android:pathData="M1.36,7.83C7.53,2.72 16.47,2.72 22.64,7.83L21.63,9.07C16.04,4.44 7.96,4.44 2.37,9.07Z"
+        android:strokeColor="@color/look_icon_coloros_blue"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.1" />
+    <path
+        android:fillColor="@color/look_icon_coloros_blue"
+        android:pathData="M4.42,11.27C8.85,7.71 15.15,7.71 19.58,11.27L18.58,12.52C14.74,9.43 9.26,9.43 5.42,12.52Z"
+        android:strokeColor="@color/look_icon_coloros_blue"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.1" />
+    <path
+        android:fillColor="@color/look_icon_coloros_blue"
+        android:pathData="M7.59,14.82C10.2,12.86 13.8,12.86 16.41,14.82L15.48,16.06C13.42,14.51 10.58,14.51 8.52,16.06Z"
+        android:strokeColor="@color/look_icon_coloros_blue"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.1" />
+    <path
+        android:fillColor="@color/look_icon_coloros_blue"
+        android:pathData="M12,19.9L9.99,18.61C11.11,17.53 12.89,17.53 14.01,18.61Z"
+        android:strokeColor="@color/look_icon_coloros_blue"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1" />
+</vector>

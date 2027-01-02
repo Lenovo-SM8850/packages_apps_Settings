@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="look_icon_coloros_blue">#0080FF</color>
+    <color name="look_icon_coloros_green">#00BD13</color>
+    <color name="look_icon_coloros_yellow">#FFB200</color>
+    <color name="look_icon_coloros_orange">#FF7700</color>
+    <color name="look_icon_coloros_red">#EB3B2F</color>
+    <color name="look_icon_coloros_gray">#404040</color>
+    <color name="look_icon_coloros_blue_soft">#660080FF</color>
+    <color name="look_icon_coloros_green_soft">#6600BD13</color>
+    <color name="look_icon_coloros_yellow_soft">#66FFB200</color>
+    <color name="look_icon_coloros_orange_soft">#66FF7700</color>
+    <color name="look_icon_coloros_red_soft">#66EB3B2F</color>
+    <color name="look_icon_coloros_gray_soft">#33000000</color>
+    <color name="look_icon_coloros_hole">@color/settings_look_coloros_card</color>
+</resources>

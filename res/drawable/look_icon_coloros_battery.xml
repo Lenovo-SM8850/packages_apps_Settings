@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M0.7,9.31C0.7,7.16 1.86,6 4.01,6L17.04,6C19.19,6 20.35,7.16 20.35,9.31L20.35,14.69C20.35,16.84 19.19,18 17.04,18L4.01,18C1.86,18 0.7,16.84 0.7,14.69Z"
+        android:strokeColor="@color/look_icon_coloros_green"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.35" />
+    <path
+        android:fillColor="@color/look_icon_coloros_green"
+        android:pathData="M2.7,9.25C2.7,8.56 3.26,8 3.95,8L17.15,8C17.84,8 18.4,8.56 18.4,9.25L18.4,14.75C18.4,15.44 17.84,16 17.15,16L3.95,16C3.26,16 2.7,15.44 2.7,14.75Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_green"
+        android:pathData="M22.65,9.91C22.65,9.55 22.95,9.25 23.31,9.25L23.34,9.25C23.7,9.25 24,9.55 24,9.91L24,14.09C24,14.45 23.7,14.75 23.34,14.75L23.31,14.75C22.95,14.75 22.65,14.45 22.65,14.09Z" />
+</vector>

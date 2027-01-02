@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/look_icon_coloros_blue"
+        android:pathData="M12.6,6.3C12.6,8.29 10.99,9.9 9,9.9C7.01,9.9 5.4,8.29 5.4,6.3C5.4,4.31 7.01,2.7 9,2.7C10.99,2.7 12.6,4.31 12.6,6.3Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_blue"
+        android:pathData="M2,20.4C2,15.3 4.8,12 9,12C11.2,12 13,12.9 14.3,14.4C12.6,15.7 11.8,17.8 11.8,20.4C11.8,21.3 11.4,21.7 10.6,21.7L3.2,21.7C2.4,21.7 2,21.3 2,20.4Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_blue_soft"
+        android:pathData="M20.1,13.1C20.1,14.48 18.98,15.6 17.6,15.6C16.22,15.6 15.1,14.48 15.1,13.1C15.1,11.72 16.22,10.6 17.6,10.6C18.98,10.6 20.1,11.72 20.1,13.1Z" />
+    <path
+        android:fillColor="@color/look_icon_coloros_blue_soft"
+        android:pathData="M13.4,20.6C13.4,18.2 15,16.8 17.7,16.8C20.4,16.8 22,18.2 22,20.6C22,21.3 21.6,21.7 20.9,21.7L14.5,21.7C13.8,21.7 13.4,21.3 13.4,20.6Z" />
+</vector>
