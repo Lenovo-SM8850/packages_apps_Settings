@@ -57,6 +57,9 @@ class HomepageLookHeader private constructor(private val activity: Activity) {
     private val title: CollapsingToolbarLayout
     private var topInset = 0
 
+    /** Of the fade around a field at the bottom. */
+    private val fadeHeight = searchHeight + 2 * dp(FLOATING_MARGIN_DP)
+
     /** Lets the rows fade out behind the search field. */
     private var fade: View? = null
 
@@ -80,7 +83,7 @@ class HomepageLookHeader private constructor(private val activity: Activity) {
     }
 
     private fun placeInPage(appBar: AppBarLayout) {
-        search.updatePadding(top = 0, bottom = 0)
+        search.updatePadding(top = dp(PAGE_SEARCH_TOP_DP), bottom = 0)
         content.addView(
             search, 0,
             ViewGroup.LayoutParams(
@@ -102,7 +105,7 @@ class HomepageLookHeader private constructor(private val activity: Activity) {
             CollapsingToolbarLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, barHeight, Gravity.BOTTOM))
         title.setCollapsedTitleTextColor(Color.TRANSPARENT)
-        title.expandedTitleMarginBottom += barHeight - space
+        title.expandedTitleMarginBottom += barHeight - space + dp(TITLE_LIFT_DP)
         content.updateLayoutParams<ViewGroup.MarginLayoutParams> {
             topMargin = -dp(CONTENT_OVERLAP_DP)
         }
@@ -125,7 +128,7 @@ class HomepageLookHeader private constructor(private val activity: Activity) {
             page.addView(
                 it,
                 CoordinatorLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, searchHeight + 2 * margin
+                    ViewGroup.LayoutParams.MATCH_PARENT, fadeHeight
                 ).apply { gravity = Gravity.BOTTOM })
         }
         page.addView(
@@ -173,9 +176,16 @@ class HomepageLookHeader private constructor(private val activity: Activity) {
                 if (canBlur) GLASS_ALPHA else SOLID_ALPHA))
     }
 
-    /** Keeps the title below the status bar, which is [inset] high. */
-    fun setTopInset(inset: Int) {
-        topInset = inset
+    /** Keeps the title below the status bar, which is [top] high, and covers the last [bottom]. */
+    fun setInsets(top: Int, bottom: Int) {
+        topInset = top
+        if (searchPlace == SearchPlace.BOTTOM) {
+            // Rows are also seen behind the navigation bar, where the page itself does not reach.
+            fade?.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                height = fadeHeight + bottom
+                bottomMargin = -bottom
+            }
+        }
         update()
     }
 
@@ -206,13 +216,15 @@ class HomepageLookHeader private constructor(private val activity: Activity) {
         if (isSearchInBar) reachBehindBar(topInset + barHeight)
     }
 
-    /** Moves the list up by the [height] of the bar, and its rows down by the same. */
+    /**
+     * Moves the list up by the [height] of the bar, and its rows down by the same. This is done with
+     * the margin, as the behavior of the list takes back a translation.
+     */
     private fun reachBehindBar(height: Int) {
         val list = activity.requireViewById<ViewGroup>(R.id.main_content_scrollable_container)
         list.clipToPadding = false
         list.updatePadding(top = height)
-        list.translationY = -height.toFloat()
-        list.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = -height }
+        list.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = -height }
         fade?.updateLayoutParams { this.height = height }
     }
 
@@ -240,6 +252,9 @@ class HomepageLookHeader private constructor(private val activity: Activity) {
     companion object {
         private const val BAR_DP = 56
         private const val BAR_SPACE_DP = 8
+        // The title is further away from the field than from the cards of other pages.
+        private const val TITLE_LIFT_DP = 10
+        private const val PAGE_SEARCH_TOP_DP = 8
         private const val SEARCH_LINE_SP = 26
         private const val SEARCH_PADDING_DP = 14
         private const val CONTENT_OVERLAP_DP = 6

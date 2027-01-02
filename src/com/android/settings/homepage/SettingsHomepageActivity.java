@@ -440,7 +440,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                     v.setPadding(insets.left, 0, insets.right, insets.bottom);
 
                     if (mLookHeader != null) {
-                        mLookHeader.setTopInset(insets.top);
+                        mLookHeader.setInsets(insets.top, insets.bottom);
                         return WindowInsetsCompat.CONSUMED;
                     }
 
