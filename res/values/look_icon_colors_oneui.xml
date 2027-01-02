@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="look_icon_oneui_blue">#387AFF</color>
+    <color name="look_icon_oneui_violet">#715AFF</color>
+    <color name="look_icon_oneui_orange">#E65B17</color>
+    <color name="look_icon_oneui_lime">#A4D925</color>
+    <color name="look_icon_oneui_green">#65C23B</color>
+    <color name="look_icon_oneui_pink">#EC5881</color>
+    <color name="look_icon_oneui_red">#D93E36</color>
+    <color name="look_icon_oneui_yellow">#FDBE4E</color>
+    <color name="look_icon_oneui_slate">#6868A3</color>
+    <color name="look_icon_oneui_sky">#7BA2F1</color>
+    <color name="look_icon_oneui_a11y_vision">#6658DE</color>
+    <color name="look_icon_oneui_a11y_screen">#6F46BC</color>
+    <color name="look_icon_oneui_a11y_hearing">#12AD9B</color>
+    <color name="look_icon_oneui_a11y_touch">#EC5881</color>
+    <color name="look_icon_oneui_glyph">#FCFCFF</color>
+    <color name="look_icon_oneui_soft">#B3FCFCFF</color>
+</resources>

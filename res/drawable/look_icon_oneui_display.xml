@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:fillColor="@color/look_icon_oneui_lime"
+        android:pathData="M26,13C26,20.18 20.18,26 13,26C5.82,26 0,20.18 0,13C0,5.82 5.82,0 13,0C20.18,0 26,5.82 26,13Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M16.22,13C16.22,14.78 14.78,16.22 13,16.22C11.22,16.22 9.78,14.78 9.78,13C9.78,11.22 11.22,9.78 13,9.78C14.78,9.78 16.22,11.22 16.22,13Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M12.99,8.25C12.69,8.25 12.45,8.01 12.45,7.71L12.45,6.54C12.45,6.24 12.69,6 12.99,6L13.01,6C13.31,6 13.55,6.24 13.55,6.54L13.55,7.71C13.55,8.01 13.31,8.25 13.01,8.25Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M16.35,9.63C16.14,9.42 16.14,9.08 16.35,8.87L17.18,8.04C17.39,7.83 17.73,7.83 17.94,8.04L17.96,8.06C18.17,8.27 18.17,8.61 17.96,8.82L17.13,9.65C16.92,9.86 16.58,9.86 16.37,9.65Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M17.75,12.99C17.75,12.69 17.99,12.45 18.29,12.45L19.46,12.45C19.76,12.45 20,12.69 20,12.99L20,13.01C20,13.31 19.76,13.55 19.46,13.55L18.29,13.55C17.99,13.55 17.75,13.31 17.75,13.01Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M16.37,16.35C16.58,16.14 16.92,16.14 17.13,16.35L17.96,17.18C18.17,17.39 18.17,17.73 17.96,17.94L17.94,17.96C17.73,18.17 17.39,18.17 17.18,17.96L16.35,17.13C16.14,16.92 16.14,16.58 16.35,16.37Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M13.01,17.75C13.31,17.75 13.55,17.99 13.55,18.29L13.55,19.46C13.55,19.76 13.31,20 13.01,20L12.99,20C12.69,20 12.45,19.76 12.45,19.46L12.45,18.29C12.45,17.99 12.69,17.75 12.99,17.75Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M9.65,16.37C9.86,16.58 9.86,16.92 9.65,17.13L8.82,17.96C8.61,18.17 8.27,18.17 8.06,17.96L8.04,17.94C7.83,17.73 7.83,17.39 8.04,17.18L8.87,16.35C9.08,16.14 9.42,16.14 9.63,16.35Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M8.25,13.01C8.25,13.31 8.01,13.55 7.71,13.55L6.54,13.55C6.24,13.55 6,13.31 6,13.01L6,12.99C6,12.69 6.24,12.45 6.54,12.45L7.71,12.45C8.01,12.45 8.25,12.69 8.25,12.99Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M9.63,9.65C9.42,9.86 9.08,9.86 8.87,9.65L8.04,8.82C7.83,8.61 7.83,8.27 8.04,8.06L8.06,8.04C8.27,7.83 8.61,7.83 8.82,8.04L9.65,8.87C9.86,9.08 9.86,9.42 9.65,9.63Z" />
+</vector>

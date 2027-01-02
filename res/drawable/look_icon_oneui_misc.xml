@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:fillColor="@color/look_icon_oneui_slate"
+        android:pathData="M26,13C26,20.18 20.18,26 13,26C5.82,26 0,20.18 0,13C0,5.82 5.82,0 13,0C20.18,0 26,5.82 26,13Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M6.93,8.45C6.93,7.61 7.61,6.93 8.45,6.93L10.76,6.93C11.59,6.93 12.27,7.61 12.27,8.45L12.27,10.76C12.27,11.59 11.59,12.27 10.76,12.27L8.45,12.27C7.61,12.27 6.93,11.59 6.93,10.76Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_soft"
+        android:pathData="M19.04,9.63C19.04,11.11 17.84,12.31 16.37,12.31C14.89,12.31 13.69,11.11 13.69,9.63C13.69,8.16 14.89,6.96 16.37,6.96C17.84,6.96 19.04,8.16 19.04,9.63Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M6.93,15.24C6.93,14.41 7.61,13.73 8.45,13.73L10.76,13.73C11.59,13.73 12.27,14.41 12.27,15.24L12.27,17.55C12.27,18.39 11.59,19.07 10.76,19.07L8.45,19.07C7.61,19.07 6.93,18.39 6.93,17.55Z" />
+    <path
+        android:pathData="M16.37,14.25L16.37,18.54"
+        android:strokeColor="@color/look_icon_oneui_glyph"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.39" />
+    <path
+        android:pathData="M14.25,16.37L18.48,16.37"
+        android:strokeColor="@color/look_icon_oneui_glyph"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.39" />
+</vector>

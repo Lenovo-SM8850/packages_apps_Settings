@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:fillColor="@color/look_icon_oneui_violet"
+        android:pathData="M26,13C26,20.18 20.18,26 13,26C5.82,26 0,20.18 0,13C0,5.82 5.82,0 13,0C20.18,0 26,5.82 26,13Z" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M14.12,16.7C14.12,17.97 13.09,19.01 11.81,19.01C10.54,19.01 9.5,17.97 9.5,16.7C9.5,15.42 10.54,14.39 11.81,14.39C13.09,14.39 14.12,15.42 14.12,16.7Z" />
+    <path
+        android:pathData="M13.46,16.43L13.46,8.12"
+        android:strokeColor="@color/look_icon_oneui_glyph"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.32" />
+    <path
+        android:fillColor="@color/look_icon_oneui_glyph"
+        android:pathData="M12.8,8.11C12.8,7.68 13.21,7.36 13.62,7.47L17.52,8.45C17.81,8.53 18.02,8.79 18.02,9.09L18.02,10.44C18.02,10.87 17.61,11.18 17.19,11.08L12.95,10C12.86,9.98 12.8,9.9 12.8,9.81Z" />
+    <path
+        android:pathData="M7.06,9.83L10.36,9.83"
+        android:strokeColor="@color/look_icon_oneui_soft"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.25" />
+    <path
+        android:pathData="M6.53,12.87L9.17,12.87"
+        android:strokeColor="@color/look_icon_oneui_soft"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.25" />
+</vector>
