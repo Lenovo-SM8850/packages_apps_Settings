@@ -17,6 +17,7 @@
 package com.android.settings.widget;
 
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -26,12 +27,16 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 import com.android.settings.flags.Flags;
+import com.android.settingslib.look.SettingsLook;
+import com.android.settingslib.widget.SettingsLookRows;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
 /** Helper for homepage preference to manage layout. */
 public class HomepagePreferenceLayoutHelper {
 
     private final Preference mPreference;
+    // What the page is about, from the XML file. A controller sets the state of the phone later.
+    private final CharSequence mDescription;
     private View mIcon;
     private View mText;
     private View mAlertFrame;
@@ -51,6 +56,7 @@ public class HomepagePreferenceLayoutHelper {
 
     public HomepagePreferenceLayoutHelper(Preference preference) {
         mPreference = preference;
+        mDescription = preference.getSummary();
         preference.setLayoutResource(
                 SettingsThemeHelper.isExpressiveTheme(preference.getContext())
                         ? R.layout.homepage_preference_expressive
@@ -118,6 +124,19 @@ public class HomepagePreferenceLayoutHelper {
         }
     }
 
+    private void bindLook(PreferenceViewHolder holder) {
+        if (SettingsLook.of(holder.itemView.getContext()) == SettingsLook.STOCK) {
+            return;
+        }
+        final TextView title = (TextView) holder.findViewById(android.R.id.title);
+        if (title != null) {
+            title.setSingleLine(false);
+            title.setMaxLines(2);
+        }
+        SettingsLookRows.bindFirstPage(holder.itemView,
+                TextUtils.equals(mDescription, mPreference.getSummary()));
+    }
+
     void onBindViewHolder(PreferenceViewHolder holder) {
         mIcon = holder.findViewById(R.id.icon_frame);
         mText = holder.findViewById(R.id.text_frame);
@@ -130,5 +149,6 @@ public class HomepagePreferenceLayoutHelper {
         setIconPaddingStart(mIconPaddingStart);
         setTextPaddingStart(mTextPaddingStart);
         setAlert(mAlertValue);
+        bindLook(holder);
     }
 }

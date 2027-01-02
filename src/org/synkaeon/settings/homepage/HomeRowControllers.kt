@@ -15,15 +15,21 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
+import com.android.settings.R
 import com.android.settings.activityembedding.ActivityEmbeddingRulesController
 import com.android.settings.bluetooth.TopLevelBluetoothDashboardController
 import com.android.settings.core.BasePreferenceController
 import com.android.settings.wifi.WifiSummaryRepository
+import com.android.settingslib.look.SettingsLook
+import com.android.settingslib.look.SettingsLookChoice
 import com.android.settingslib.spa.framework.util.collectLatestWithLifecycle
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 
-/** A row that is only there while the user wants more rows on the first page of Settings. */
+/**
+ * A row that is only there while the user wants more rows on the first page of Settings. Without a
+ * choice of the user, a look has the rows that its system has.
+ */
 abstract class HomeRowController(context: Context, preferenceKey: String) :
     BasePreferenceController(context, preferenceKey), DefaultLifecycleObserver {
 
@@ -46,12 +52,21 @@ abstract class HomeRowController(context: Context, preferenceKey: String) :
         preference?.isVisible = isAvailable
     }
 
-    private fun areRowsOn(): Boolean =
-        Settings.Secure.getInt(mContext.contentResolver, SETTING, 0) != 0
+    private fun areRowsOn(): Boolean {
+        val readSetting = { key: String, default: Int ->
+            Settings.Secure.getInt(mContext.contentResolver, key, default)
+        }
+        return when (readSetting(SETTING, NOT_SET)) {
+            NOT_SET -> SettingsLookChoice.read(readSetting).look != SettingsLook.STOCK
+            0 -> false
+            else -> true
+        }
+    }
 
     companion object {
         /** A secure setting of each user. */
         const val SETTING = "settings_home_rows"
+        private const val NOT_SET = -1
     }
 }
 
@@ -65,7 +80,11 @@ class HomeWifiController(context: Context, preferenceKey: String) :
     override fun onViewCreated(viewLifecycleOwner: LifecycleOwner) {
         // Starts anew with the page, and listens to nothing while the row is hidden.
         flow { if (isAvailable) emitAll(WifiSummaryRepository(mContext).summaryFlow()) }
-            .collectLatestWithLifecycle(viewLifecycleOwner) { preference?.summary = it }
+            .collectLatestWithLifecycle(viewLifecycleOwner) {
+                // The name of the network is not known without the permission for the location.
+                preference?.summary =
+                    it.ifBlank { mContext.getString(R.string.wifi_display_status_connected) }
+            }
     }
 }
 

@@ -14,14 +14,15 @@ import android.graphics.drawable.LayerDrawable
 import android.view.Gravity
 import androidx.annotation.ColorInt
 import androidx.core.graphics.ColorUtils
+import com.android.settingslib.look.R as LookR
 import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.widget.AdaptiveIconShapeDrawable
 
 /** The icon of a homepage row in a [SettingsLook]: a filled badge with a white glyph. */
 object HomepageBadge {
-    private const val SIZE_DP = 32
-    private const val GLYPH_DP = 19
-    private const val CORNER_DP = 10f
+    // Parts of the size of the badge.
+    private const val GLYPH = 0.6f
+    private const val CORNER = 0.3f
 
     // White on this tone has a contrast of 4.5:1.
     private const val TONE = 50f
@@ -40,16 +41,16 @@ object HomepageBadge {
         val shape = icon.getDrawable(0) as? AdaptiveIconShapeDrawable ?: return null
         val light = (shape.paint.colorFilter as? PorterDuffColorFilter)?.color ?: shape.paint.color
 
-        val density = context.resources.displayMetrics.density
+        val size = SettingsLook.sizeOf(
+            context, LookR.attr.settingsLookIconSize, icon.intrinsicWidth)
         val badge = GradientDrawable().apply {
             setColor(strong(light))
             if (look == SettingsLook.ONE_UI) this.shape = GradientDrawable.OVAL
-            else cornerRadius = CORNER_DP * density
+            else cornerRadius = CORNER * size
         }
         val glyph = icon.getDrawable(1).mutate().apply { setTint(Color.WHITE) }
         return LayerDrawable(arrayOf(badge, glyph)).apply {
-            val size = (SIZE_DP * density).toInt()
-            val glyphSize = (GLYPH_DP * density).toInt()
+            val glyphSize = (GLYPH * size).toInt()
             setLayerSize(0, size, size)
             setLayerSize(1, glyphSize, glyphSize)
             setLayerGravity(1, Gravity.CENTER)
