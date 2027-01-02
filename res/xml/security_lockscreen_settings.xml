@@ -186,6 +186,21 @@
 
     </PreferenceCategory>
 
+    <!-- Only with settings_home_rows -->
+    <PreferenceCategory
+        android:key="lock_screen_aeonlab_category"
+        android:title="@string/aeonlab_dashboard_title"
+        android:order="1002"
+        settings:controller="org.synkaeon.settings.homepage.LockScreenRowController">
+
+        <Preference
+            android:key="lock_screen_aeonlab_link"
+            android:title="@string/lock_screen_aeonlab_link_title"
+            android:summary="@string/lock_screen_aeonlab_link_summary"
+            android:fragment="org.synkaeon.settings.fragments.lockscreen.LockScreen"
+            settings:searchable="false" />
+    </PreferenceCategory>
+
     <!-- Work profile settings are at the bottom with high order value to avoid users thinking that
          any of the above settings (including dynamic) are specific to the work profile. -->
     <PreferenceCategory

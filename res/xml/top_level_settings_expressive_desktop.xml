@@ -41,6 +41,17 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-125"
         android:key="top_level_connectivity_category">
+        <!-- Only with settings_home_rows, see HomeRowControllers.kt -->
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.network.NetworkProviderSettings"
+            android:icon="@drawable/ic_homepage_wifi"
+            android:key="home_row_wifi"
+            android:order="-50"
+            android:title="@string/wifi_settings"
+            android:summary="@string/summary_placeholder"
+            settings:highlightableMenuKey="@string/menu_home_row_wifi"
+            settings:controller="org.synkaeon.settings.homepage.HomeWifiController"/>
+
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.network.NetworkDashboardFragment"
             android:icon="@drawable/ic_homepage_network"
@@ -121,6 +132,26 @@
             android:summary="@string/wallpaper_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_wallpaper"
             settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController"/>
+
+        <!-- Only with settings_home_rows, see HomeRowControllers.kt -->
+        <com.android.settings.widget.HomepagePreference
+            android:icon="@drawable/ic_homepage_home_screen"
+            android:key="home_row_home_screen"
+            android:order="-8"
+            android:title="@string/home_row_home_screen_title"
+            android:summary="@string/home_row_home_screen_summary"
+            settings:highlightableMenuKey="@string/menu_home_row_home_screen"
+            settings:controller="org.synkaeon.settings.homepage.HomeScreenController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.security.LockscreenDashboardFragment"
+            android:icon="@drawable/ic_homepage_lock_screen"
+            android:key="home_row_lock_screen"
+            android:order="-6"
+            android:title="@string/lockscreen_settings_title"
+            android:summary="@string/home_row_lock_screen_summary"
+            settings:highlightableMenuKey="@string/menu_home_row_lock_screen"
+            settings:controller="org.synkaeon.settings.homepage.LockScreenRowController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory

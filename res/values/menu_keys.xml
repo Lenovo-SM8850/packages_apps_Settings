@@ -44,4 +44,8 @@
     <string name="menu_key_supervision" translatable="false">top_level_supervision</string>
     <string name="menu_key_personal_context" translatable="false">top_level_personal_context</string>
 
+    <string name="menu_home_row_wifi" translatable="false">home_row_wifi</string>
+    <string name="menu_home_row_bluetooth" translatable="false">home_row_bluetooth</string>
+    <string name="menu_home_row_home_screen" translatable="false">home_row_home_screen</string>
+    <string name="menu_home_row_lock_screen" translatable="false">home_row_lock_screen</string>
 </resources>
