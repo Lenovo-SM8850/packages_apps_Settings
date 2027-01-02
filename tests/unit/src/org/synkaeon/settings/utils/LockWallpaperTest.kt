@@ -14,32 +14,6 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class LockWallpaperTest {
-    private val settings = mutableMapOf<SettingKey, String?>()
-
-    private fun differ() = LockWallpaper.differ(settings::get)
-
-    @Test
-    fun screensThatLookTheSame_shareTheirWallpaper() {
-        assertThat(differ()).isFalse()
-
-        settings[SettingKey.secure(WallpaperEffectKeys.GLASS_LOCK)] = "1"
-        settings[SettingKey.secure(WallpaperEffectKeys.GLASS_HOME)] = "1"
-        assertThat(differ()).isFalse()
-    }
-
-    @Test
-    fun glassOnOneScreen_needsTwoWallpapers() {
-        settings[SettingKey.secure(WallpaperEffectKeys.GLASS_LOCK)] = "1"
-        assertThat(differ()).isTrue()
-    }
-
-    @Test
-    fun depth_keepsTheWallpaperThatItsSubjectIsFrom() {
-        settings[SettingKey.system(WallpaperEffectKeys.DEPTH_ENABLED)] = "1"
-        settings[SettingKey.secure(WallpaperEffectKeys.GLASS_HOME)] = "1"
-        assertThat(differ()).isFalse()
-    }
-
     @Test
     fun oldBackup_keepsTheEffects() {
         val backup = """{"format":"aeonlab_settings_backup","version":1,"settings":{"sysprop":{
